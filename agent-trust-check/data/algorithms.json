@@ -1,0 +1,523 @@
+{
+  "asOf": "2026-12-08",
+  "statuses": {
+    "safe": {
+      "label": "Safe",
+      "rank": 0
+    },
+    "watch": {
+      "label": "Watch",
+      "rank": 1
+    },
+    "weak": {
+      "label": "Weakened",
+      "rank": 2
+    },
+    "risk": {
+      "label": "At risk",
+      "rank": 3
+    },
+    "broken": {
+      "label": "Broken",
+      "rank": 4
+    },
+    "na": {
+      "label": "Not applicable",
+      "rank": -1
+    }
+  },
+  "evidence": {
+    "conf": "Confirmed: published and checked",
+    "off": "Official guidance or action",
+    "inf": "Expert inference",
+    "unc": "Unconfirmed",
+    "std": "Standing standard"
+  },
+  "sources": {
+    "js": {
+      "title": "Anthropic and OpenAI, joint statement on recent advances in cryptography",
+      "date": "Dec 5, 2026",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    "frt": {
+      "title": "Anthropic Frontier Red Team, Discovering cryptographic weaknesses with Claude",
+      "date": "Jul 28, 2026",
+      "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+    },
+    "thn": {
+      "title": "The Hacker News, details of the HAWK and 7-round AES attacks",
+      "date": "Jul 2026",
+      "url": "https://thehackernews.com/2026/07/claude-ai-just-cracked-post-quantum.html"
+    },
+    "lat": {
+      "title": "Anthropic, lattice cryptography papers (formal-math repository)",
+      "date": "Nov 30, 2026",
+      "url": "https://github.com/anthropics/formal-math/tree/main/lattices"
+    },
+    "cirg": {
+      "title": "CSO Online, Cryptography Incident Review Group assessment of the lattice results",
+      "date": "Dec 2026",
+      "url": "https://www.csoonline.com/article/4255093/anthropics-ai-driven-cryptography-breakthrough-puts-enterprise-crypto-agility-to-the-test.html"
+    },
+    "tob": {
+      "title": "Trail of Bits, answering questions about the lattice results",
+      "date": "Dec 1, 2026",
+      "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/"
+    },
+    "nsa": {
+      "title": "CSO Online, NSA urges immediate post-quantum shift (advisory PP-26-4956)",
+      "date": "Dec 3, 2026",
+      "url": "https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html"
+    },
+    "chr": {
+      "title": "Cloud Security Alliance, Chrome P-256 CA distrust research note",
+      "date": "Dec 5, 2026",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-chrome-p256-ca-distrust-pki-dependency-202/"
+    },
+    "bit": {
+      "title": "Bitsight, plenty of smoke around NIST P-256",
+      "date": "Dec 2026",
+      "url": "https://www.bitsight.com/blog/is-nist-p-256-elliptic-curve-broken"
+    },
+    "giz": {
+      "title": "Gizmodo, best guesses about the undisclosed flaws",
+      "date": "Dec 2026",
+      "url": "https://gizmodo.com/here-are-the-best-guesses-about-the-undisclosed-encryption-flaws-found-by-anthropic-and-openai-2000849470"
+    },
+    "pq": {
+      "title": "PostQuantum.com, is P-256 broken? (planning assumption)",
+      "date": "Dec 2026",
+      "url": "https://postquantum.com/post-quantum/is-p256-broken/"
+    },
+    "ir": {
+      "title": "Cloud Security Alliance, NIST IR 8547 final: post-quantum deadlines",
+      "date": "Oct 30, 2026",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/"
+    },
+    "eo": {
+      "title": "White House fact sheet, executive order on advanced cryptographic attacks",
+      "date": "Jun 2026",
+      "url": "https://www.whitehouse.gov/fact-sheets/2026/06/fact-sheet-president-donald-j-trump-secures-the-nation-against-advanced-cryptographic-attacks/"
+    },
+    "cnsa": {
+      "title": "NSA, CNSA 2.0 FAQ",
+      "date": "Sep 2022",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF"
+    },
+    "f197": {
+      "title": "NIST FIPS 197, Advanced Encryption Standard",
+      "date": "2001, updated 2023",
+      "url": "https://csrc.nist.gov/pubs/fips/197/final"
+    },
+    "f180": {
+      "title": "NIST FIPS 180-4, Secure Hash Standard",
+      "date": "2015",
+      "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+    },
+    "f203": {
+      "title": "NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "date": "Aug 13, 2024",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final"
+    },
+    "f205": {
+      "title": "NIST FIPS 205, Stateless Hash-Based Digital Signature Standard",
+      "date": "Aug 13, 2024",
+      "url": "https://csrc.nist.gov/pubs/fips/205/final"
+    },
+    "shat": {
+      "title": "SHAttered, the first practical SHA-1 collision",
+      "date": "2017",
+      "url": "https://shattered.io/"
+    }
+  },
+  "families": [
+    [
+      "all",
+      "All"
+    ],
+    [
+      "pk",
+      "Classical public key"
+    ],
+    [
+      "pq",
+      "Post-quantum"
+    ],
+    [
+      "sym",
+      "Symmetric and hash"
+    ],
+    [
+      "old",
+      "Legacy"
+    ]
+  ],
+  "algorithms": [
+    {
+      "id": "ecc256",
+      "family": "pk",
+      "name": "ECC 256-bit",
+      "aka": "P-256, X25519, Ed25519, secp256k1",
+      "classical": {
+        "status": "risk",
+        "evidence": "inf",
+        "text": "No public attack exists. But NSA's Dec 2 advisory names P-384 or stronger as the classical fallback, and Chrome will distrust P-256 CA keys from Mar 15, 2027. Many cryptographers read this as pointing at 256-bit curves; others call that unproven."
+      },
+      "quantum": {
+        "status": "risk",
+        "evidence": "off",
+        "text": "Shor's algorithm breaks it on a large quantum computer. NIST IR 8547 (final): deprecated after 2030, disallowed after 2035."
+      },
+      "action": "Top priority. Move CA chains off P-256 before Mar 15, 2027. Use hybrid key exchange (X25519 plus ML-KEM) rather than X25519 alone, then move signatures to ML-DSA.",
+      "sources": [
+        "nsa",
+        "chr",
+        "bit",
+        "giz",
+        "ir"
+      ]
+    },
+    {
+      "id": "rsa",
+      "family": "pk",
+      "name": "RSA and finite-field DH",
+      "aka": "RSA-2048, RSA-3072, DH groups",
+      "classical": {
+        "status": "watch",
+        "evidence": "unc",
+        "text": "No public result. The Dec 5 statement names no algorithm. Cloudflare's CEO briefly said to assume RSA was affected, then softened; most credible guesses point to elliptic curves instead."
+      },
+      "quantum": {
+        "status": "risk",
+        "evidence": "off",
+        "text": "Shor's algorithm breaks it. NIST IR 8547 (final) deprecates it after 2030 and disallows it after 2035 at every key size."
+      },
+      "action": "Inventory every use now. Move key exchange to ML-KEM hybrids first, since recorded traffic can be decrypted later.",
+      "sources": [
+        "js",
+        "giz",
+        "ir"
+      ]
+    },
+    {
+      "id": "ecc384",
+      "family": "pk",
+      "name": "ECC P-384 and P-521",
+      "aka": "secp384r1, secp521r1",
+      "classical": {
+        "status": "watch",
+        "evidence": "off",
+        "text": "Named by NSA and Chrome as the interim classical choice. No public weakness."
+      },
+      "quantum": {
+        "status": "risk",
+        "evidence": "off",
+        "text": "Still broken by Shor's algorithm; NIST IR 8547 dates apply."
+      },
+      "action": "A stopgap while you move to post-quantum, not a destination.",
+      "sources": [
+        "nsa",
+        "chr",
+        "ir"
+      ]
+    },
+    {
+      "id": "mlkem",
+      "family": "pq",
+      "name": "ML-KEM and ML-DSA",
+      "aka": "FIPS 203 and FIPS 204, formerly Kyber and Dilithium",
+      "classical": {
+        "status": "safe",
+        "evidence": "conf",
+        "text": "The Dec 5 joint statement says the new findings do not affect NIST's post-quantum standards."
+      },
+      "quantum": {
+        "status": "safe",
+        "evidence": "conf",
+        "text": "The Nov 30 lattice papers give a quantum speedup on related problems, but only at key sizes far beyond the standards. The 21-member review group says it falls far short of a break. Anthropic says it lowers long-term confidence in structured lattices."
+      },
+      "action": "The migration target. Deploy as hybrids during transition and keep crypto-agility, since lattice confidence is under active study.",
+      "sources": [
+        "js",
+        "lat",
+        "cirg",
+        "tob",
+        "f203"
+      ]
+    },
+    {
+      "id": "slh",
+      "family": "pq",
+      "name": "SLH-DSA",
+      "aka": "FIPS 205, formerly SPHINCS+",
+      "classical": {
+        "status": "safe",
+        "evidence": "std",
+        "text": "Security rests only on hash functions."
+      },
+      "quantum": {
+        "status": "safe",
+        "evidence": "std",
+        "text": "No structured math for a quantum algorithm to exploit beyond generic search."
+      },
+      "action": "Conservative backup for signatures where larger signatures and slower signing are acceptable.",
+      "sources": [
+        "f205"
+      ]
+    },
+    {
+      "id": "hawk",
+      "family": "pq",
+      "name": "HAWK",
+      "aka": "NIST additional signatures, round 3 candidate",
+      "classical": {
+        "status": "weak",
+        "evidence": "conf",
+        "text": "An AI-assisted attack cut the HAWK-256 challenge key from 2^64 to 2^38 work, under 4 hours on a 96-core server. HAWK-512 fell from 2^150 to 2^108 and HAWK-1024 from 2^288 to 2^182; both remain impractical to attack."
+      },
+      "quantum": {
+        "status": "na",
+        "evidence": "std",
+        "text": "Designed as post-quantum. Not standardized or deployed."
+      },
+      "action": "Do not deploy. Watch the NIST process for how the scheme is revised.",
+      "sources": [
+        "frt",
+        "thn"
+      ]
+    },
+    {
+      "id": "aes256",
+      "family": "sym",
+      "name": "AES-256",
+      "aka": "Symmetric encryption",
+      "classical": {
+        "status": "safe",
+        "evidence": "conf",
+        "text": "The July 2026 AI-found attack targets 7-round AES-128 only. No public attack on full AES-256."
+      },
+      "quantum": {
+        "status": "safe",
+        "evidence": "std",
+        "text": "Grover's algorithm leaves about 128-bit strength. Required for all classification levels in CNSA 2.0."
+      },
+      "action": "Default for data that must stay secret past 2035.",
+      "sources": [
+        "frt",
+        "thn",
+        "f197",
+        "cnsa"
+      ]
+    },
+    {
+      "id": "aes128",
+      "family": "sym",
+      "name": "AES-128 and AES-192",
+      "aka": "Symmetric encryption",
+      "classical": {
+        "status": "safe",
+        "evidence": "conf",
+        "text": "AI found a 200 to 800-fold speedup against 7 of 10 rounds, needing about 2^105 chosen plaintexts. Full AES-128 is untouched."
+      },
+      "quantum": {
+        "status": "watch",
+        "evidence": "std",
+        "text": "Grover's algorithm halves effective key length in theory. Fine for most uses today."
+      },
+      "action": "Keep, but choose AES-256 for long-lived secrets.",
+      "sources": [
+        "frt",
+        "thn",
+        "f197"
+      ]
+    },
+    {
+      "id": "sha",
+      "family": "sym",
+      "name": "SHA-2 and SHA-3",
+      "aka": "Hash functions",
+      "classical": {
+        "status": "safe",
+        "evidence": "std",
+        "text": "No practical attacks on full SHA-256, SHA-384, SHA-512 or SHA-3."
+      },
+      "quantum": {
+        "status": "safe",
+        "evidence": "std",
+        "text": "Quantum search gives only modest speedups. CNSA 2.0 uses SHA-384 or SHA-512."
+      },
+      "action": "Keep. They also underpin hash-based signatures.",
+      "sources": [
+        "f180",
+        "cnsa"
+      ]
+    },
+    {
+      "id": "legacy",
+      "family": "old",
+      "name": "MD5, SHA-1, 3DES, RC4",
+      "aka": "Legacy primitives",
+      "classical": {
+        "status": "broken",
+        "evidence": "std",
+        "text": "Practical SHA-1 collisions since 2017, and NIST retired SHA-1 in 2022. MD5, RC4 and 3DES have long been deprecated."
+      },
+      "quantum": {
+        "status": "broken",
+        "evidence": "std",
+        "text": "Already broken or retired classically."
+      },
+      "action": "Remove. These should not appear in any current inventory.",
+      "sources": [
+        "shat"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "Jun 22, 2026",
+      "text": "Executive order speeds the federal move to post-quantum cryptography",
+      "source": "eo"
+    },
+    {
+      "date": "Jul 28, 2026",
+      "text": "Anthropic publishes AI-found attacks on HAWK and 7-round AES-128",
+      "source": "frt"
+    },
+    {
+      "date": "Oct 27, 2026",
+      "text": "NIST IR 8547 final: all quantum-vulnerable public key deprecated after 2030",
+      "source": "ir"
+    },
+    {
+      "date": "Nov 30, 2026",
+      "text": "Anthropic lattice papers; review group finds no practical break of ML-KEM or ML-DSA",
+      "source": "cirg"
+    },
+    {
+      "date": "Dec 2, 2026",
+      "text": "NSA, CISA and ONCD advise immediate acceleration; P-384 named as fallback",
+      "source": "nsa"
+    },
+    {
+      "date": "Dec 3, 2026",
+      "text": "Chrome announces distrust of P-256 CA keys",
+      "source": "chr"
+    },
+    {
+      "date": "Dec 5, 2026",
+      "text": "Anthropic and OpenAI joint statement; own migration moved to first half of 2027",
+      "source": "js"
+    },
+    {
+      "date": "Mar 15, 2027",
+      "text": "Chrome P-256 CA distrust takes effect",
+      "source": "chr",
+      "upcoming": true
+    },
+    {
+      "date": "After 2030",
+      "text": "RSA and ECC deprecated under NIST standards",
+      "source": "ir",
+      "upcoming": true
+    },
+    {
+      "date": "After 2035",
+      "text": "RSA and ECC disallowed under NIST standards",
+      "source": "ir",
+      "upcoming": true
+    }
+  ],
+  "moscaPresets": [
+    {
+      "label": "256-bit ECC planning case: mid-2027",
+      "years": 0.5,
+      "source": "pq",
+      "note": "A planning assumption, explicitly not a forecast, that a well-funded state could forge 256-bit elliptic-curve signatures by mid-2027."
+    },
+    {
+      "label": "NIST deprecation: after 2030",
+      "years": 4,
+      "source": "ir",
+      "note": "Quantum-vulnerable algorithms become deprecated under NIST IR 8547 after 2030, about 4 years from now."
+    },
+    {
+      "label": "NIST disallowance: after 2035",
+      "years": 9,
+      "source": "ir",
+      "note": "Quantum-vulnerable algorithms are disallowed under NIST standards after 2035, about 9 years from now."
+    }
+  ],
+  "matchers": [
+    {
+      "pattern": "(x25519|secp\\d+r1|p-?\\d+).?ml-?kem|ml-?kem.?(x25519|p-?\\d+)|hybrid",
+      "id": "mlkem",
+      "note": "Hybrid key exchange"
+    },
+    {
+      "pattern": "(^|[^a-z0-9])md5|sha-?1(?![0-9])|3des|tdea|triple.?des|(^|[^a-z])rc4|(^|[^a-z])des([^a-z]|$)",
+      "id": "legacy"
+    },
+    {
+      "pattern": "hawk",
+      "id": "hawk"
+    },
+    {
+      "pattern": "ml-?kem|kyber|ml-?dsa|dilithium",
+      "id": "mlkem"
+    },
+    {
+      "pattern": "slh-?dsa|sphincs",
+      "id": "slh"
+    },
+    {
+      "pattern": "p-?384|secp384|p-?521|secp521",
+      "id": "ecc384"
+    },
+    {
+      "pattern": "448",
+      "id": "ecc384",
+      "note": "Ed448 or X448: larger curve, not named in the Dec 2026 guidance"
+    },
+    {
+      "pattern": "p-?256|secp256|prime256|25519",
+      "id": "ecc256"
+    },
+    {
+      "pattern": "ecdsa|ecdh|eddsa|\\becc\\b|elliptic",
+      "id": "ecc256",
+      "note": "Curve size not stated; rated as 256-bit"
+    },
+    {
+      "pattern": "(^|[^a-z])es256([^0-9]|$)",
+      "id": "ecc256",
+      "note": "JWS ES256: ECDSA on P-256"
+    },
+    {
+      "pattern": "(^|[^a-z])es(384|512)([^0-9]|$)",
+      "id": "ecc384",
+      "note": "JWS ES384 or ES512"
+    },
+    {
+      "pattern": "(^|[^a-z])(rs|ps)(256|384|512)([^0-9]|$)",
+      "id": "rsa",
+      "note": "JWS RSA signature"
+    },
+    {
+      "pattern": "(^|[^a-z])rsa|withrsa|rsa(?=[^a-z]|$)|rsaencryption|diffie|\\bdh\\b|ffdh",
+      "id": "rsa"
+    },
+    {
+      "pattern": "aes.?256",
+      "id": "aes256"
+    },
+    {
+      "pattern": "(^|[^a-z])aes",
+      "id": "aes128"
+    },
+    {
+      "pattern": "sha-?(2|224|256|384|512)|sha3",
+      "id": "sha"
+    }
+  ]
+}

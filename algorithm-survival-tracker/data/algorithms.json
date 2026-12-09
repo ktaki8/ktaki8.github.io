@@ -455,7 +455,7 @@
       "note": "Hybrid key exchange"
     },
     {
-      "pattern": "\\bmd5\\b|sha-?1(?![0-9])|3des|tdea|triple.?des|\\brc4\\b|\\bdes\\b",
+      "pattern": "(^|[^a-z0-9])md5|sha-?1(?![0-9])|3des|tdea|triple.?des|(^|[^a-z])rc4|(^|[^a-z])des([^a-z]|$)",
       "id": "legacy"
     },
     {
@@ -489,6 +489,21 @@
       "note": "Curve size not stated; rated as 256-bit"
     },
     {
+      "pattern": "(^|[^a-z])es256([^0-9]|$)",
+      "id": "ecc256",
+      "note": "JWS ES256: ECDSA on P-256"
+    },
+    {
+      "pattern": "(^|[^a-z])es(384|512)([^0-9]|$)",
+      "id": "ecc384",
+      "note": "JWS ES384 or ES512"
+    },
+    {
+      "pattern": "(^|[^a-z])(rs|ps)(256|384|512)([^0-9]|$)",
+      "id": "rsa",
+      "note": "JWS RSA signature"
+    },
+    {
       "pattern": "(^|[^a-z])rsa|withrsa|rsa(?=[^a-z]|$)|rsaencryption|diffie|\\bdh\\b|ffdh",
       "id": "rsa"
     },
@@ -497,7 +512,7 @@
       "id": "aes256"
     },
     {
-      "pattern": "\\baes",
+      "pattern": "(^|[^a-z])aes",
       "id": "aes128"
     },
     {

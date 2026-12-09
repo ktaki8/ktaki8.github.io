@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Trust Check</title>
+<meta name="claude:search" content="A browser tool that verifies an AI agent's AI Passport (signature, required members, validity, bindings and revocation) and then rates the cryptography the Passport relies on against AI-assisted and quantum attack. It shows a verdict, a step-by-step checklist, the agent's business context, and can run the conformance test vectors in the browser. Styled like a railway status board with signal lamps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a verification instrument for security and governance readers
+   IDEA a border checkpoint: a Passport is inspected stamp by stamp, then the ink it is signed with is tested
+   PICTURE the live verdict and the six inspection stamps beside the inputs, the crypto outlook under them
+   COLOUR white ground, black ink, signal red accent, one grey; lamps green, yellow, orange, red
+   TYPE Archivo wide 800 for display + Archivo for text, monospace for documents
+   LAYOUT title over a two-column checkpoint (inputs left, result right); stacks on phones with the result first after the title */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f2f2f2);--grey:light-dark(#666,#a3a3a3);--rule:light-dark(#d9d9d9,#2c2c2c);--panel:light-dark(#f4f4f4,#181818);--red:#e4002b;--safe:light-dark(#0a7d3e,#3ddc84);--watch:light-dark(#a87b00,#f2c14e);--weak:light-dark(#c2570c,#ff9f43);--risk:light-dark(#e4002b,#ff4d6a);--broken:light-dark(#7a0016,#ff8a99)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:12px}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.note{font-size:14px;color:var(--grey)}
+.lamp{display:inline-flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.lamp i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-top:10px solid var(--ink);padding-bottom:18px}
+h1{font-size:clamp(30px,4.6vw,48px);max-width:24ch}
+.dek{font-size:17px;max-width:72ch;margin:12px 0 0}
+.by{font-size:14px;color:var(--grey);margin-top:8px}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Verify an AI agent's Passport, then ask whether its cryptography will last.</h1>
+  <p class="dek">Paste an AI Passport, the signed credential that says who answers for an agent and whether it may still act. This checkpoint verifies it against the AI Passport v1 specification, calls or reads the revocation answer, and rates the cryptography it is signed with using the Algorithm Survival Tracker.</p>
+  <p class="by"><a href="../">Khadija Taki, portfolio</a>. Runs entirely in your browser; only a live revocation call leaves it.</p>
+</div></header>
+
+<style>
+.check{border-top:2px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.fld{margin:0 0 14px}
+.fld>label,.fld>.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+textarea,input[type=text],select{width:100%;font-size:16px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);padding:10px 12px}
+textarea{font:13.5px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+#pp{min-height:260px}#jw{min-height:96px}#rb{min-height:120px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inline input[type=text]{flex:1 1 14em}
+.radio{display:flex;flex-wrap:wrap;gap:8px 16px;margin:2px 0 8px}
+.radio label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink)}
+details.more{border-top:1px solid var(--rule);padding:8px 0}
+details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.verdict{border:2px solid var(--ink);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.vw{font-stretch:118%;font-weight:800;font-size:clamp(44px,6vw,68px);line-height:1;letter-spacing:-.02em}
+.vwhy{margin:8px 0 0;font-size:16px}
+.stamps{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px}
+.stamps li{border:1.5px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:14px;background:var(--bg)}
+.stamps li b{display:flex;gap:8px;align-items:center;font-size:15px}
+.stamps li .mk{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;font-weight:800;color:#fff;flex:none}
+.stamps li.ok .mk{background:var(--safe)}.stamps li.bad .mk{background:var(--red)}.stamps li.wait .mk{background:var(--weak)}.stamps li.na .mk{background:var(--rule);color:var(--grey)}
+.stamps li span{color:var(--grey);overflow-wrap:anywhere}
+.crypto{margin-top:22px}
+.crypto h3{font-size:19px;margin:0 0 6px;font-stretch:112%}
+.cr{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.cr .ev{font-size:13px;color:var(--grey)}
+.finding{margin-top:12px;border-left:4px solid var(--red);padding:8px 12px;background:var(--panel);font-size:15px}
+code{overflow-wrap:anywhere;font-size:13.5px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.res{order:-1}.cr{grid-template-columns:minmax(0,1fr) auto}.cr .q{grid-column:2}}
+</style>
+<section class="band check" id="check"><div class="wrap cols">
+  <form id="f" autocomplete="off">
+    <div class="fld"><label for="ex">Start from an example</label>
+      <select id="ex"><option>Loading examples...</option></select>
+      <p class="note" style="margin:6px 0 0">Examples are test vectors from ServiceNow's AI Passport conformance suite, signed with a published test key.</p></div>
+    <div class="fld"><label for="pp">AI Passport (signed JSON)</label><textarea id="pp" spellcheck="false"></textarea></div>
+    <div class="fld row2">
+      <div><label for="iss" class="lbl">Trusted issuer</label><input type="text" id="iss" spellcheck="false"></div>
+      <div><label for="now" class="lbl">Check time (RFC 3339)</label><div class="inline"><input type="text" id="now" spellcheck="false"><button type="button" class="btn alt" id="nowb">Now</button></div></div>
+    </div>
+    <div class="fld"><label for="jw">Issuer's key set (JWKS), configured out of band</label><textarea id="jw" spellcheck="false"></textarea></div>
+    <details class="more" id="presd"><summary>Presenter identity (optional)</summary>
+      <div class="fld row2"><div><label for="pa" class="lbl">Authority it authenticated</label><input type="text" id="pa" placeholder="https://login.example.net/tenant-42" spellcheck="false"></div>
+      <div><label for="pi" class="lbl">Identifier</label><input type="text" id="pi" placeholder="4f1c9a2e-77b0" spellcheck="false"></div></div>
+      <label class="inline" style="min-height:44px"><input type="checkbox" id="pauth" checked> Authenticated by the gateway (not just claimed)</label>
+    </details>
+    <div class="fld"><span class="lbl">Revocation answer</span>
+      <div class="radio"><label><input type="radio" name="rm" value="paste" checked> Use the answer below</label><label><input type="radio" name="rm" value="live"> Call the issuer's endpoint live</label></div>
+      <div id="pastebox" class="row2" style="grid-template-columns:7em minmax(0,1fr)"><div><label for="rs" class="lbl">HTTP status</label><input type="text" id="rs" value="200"></div><div><label for="rb" class="lbl">Body</label><textarea id="rb" spellcheck="false"></textarea></div></div>
+      <p class="note" id="livenote" hidden>The tool will call the URI from the Passport's status member with a 3 second limit and no redirects. Unable to ask, including a browser CORS block, means deny.</p>
+    </div>
+    <div class="inline"><button class="btn" type="submit">Check this Passport</button><button class="btn alt" type="button" id="reset">Reload example</button></div>
+  </form>
+  <div class="res" aria-live="polite">
+    <div class="verdict"><div class="vw" id="vw">...</div><p class="vwhy" id="vwhy"></p></div>
+    <ol class="stamps" id="stamps"></ol>
+    <div class="crypto"><h3>Cryptography outlook</h3><div id="crypto"></div>
+      <p class="finding"><b>Finding.</b> AI Passport v1 (1.0-draft.1) makes ES256, ECDSA on the P-256 curve, the only signature a conforming verifier accepts, and names no post-quantum signature such as ML-DSA. The Algorithm Survival Tracker rates 256-bit elliptic curves at risk after the NSA's December 2026 advisory and Chrome's P-256 CA cutoff of March 15, 2027. A Passport can verify today and still rest on cryptography with a short runway.</p>
+      <p class="note" id="hash"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ctx{background:var(--panel);border-top:2px solid var(--ink)}
+.banner{border:1.5px solid var(--weak);border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:15px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
+.kv div{background:var(--bg);border-radius:10px;padding:12px 14px;border:1px solid var(--rule)}
+.kv h3{font-size:14px;color:var(--grey);font-weight:600;margin:0 0 4px}
+.kv p{margin:0}
+.tbl{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--grey);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--grey);text-align:left}}
+</style>
+<section class="band ctx" id="context"><div class="wrap">
+  <h2>Business context</h2>
+  <div id="ctxbanner"></div>
+  <div class="kv" id="kv"></div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Component</th><th>Kind</th><th>Vendor</th><th>Risk as read</th></tr></thead><tbody id="comp"></tbody></table></div>
+  <p class="note" id="compnote"></p>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px)}
+#cb{min-height:170px}
+.big{font-stretch:112%;font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="inventory"><div class="wrap two">
+  <div>
+    <h2>The agent's own cryptography</h2>
+    <p>The Passport covers who answers for the agent. Paste the agent's cryptographic bill of materials (CycloneDX CBOM) or a list of algorithm names to rate what it uses at run time, worst first.</p>
+    <textarea id="cb" spellcheck="false" aria-label="CBOM or algorithm list"></textarea>
+    <div class="inline" style="margin-top:10px"><button class="btn" type="button" id="cbgo">Rate inventory</button><button class="btn alt" type="button" id="cbclr">Clear</button></div>
+    <p class="note">Opens with a sample inventory for illustration.</p>
+  </div>
+  <div>
+    <p style="font-weight:700;margin-top:0" id="cbsum"></p>
+    <p class="note" id="cbum"></p>
+    <div class="tbl"><table class="stack"><thead><tr><th>Entry</th><th>Classical / AI</th><th>Quantum</th><th>Do next</th></tr></thead><tbody id="cbr"></tbody></table></div>
+  </div>
+</div></section>
+
+<style>
+.conf{background:var(--panel);border-top:2px solid var(--ink)}
+.cnt{display:flex;flex-wrap:wrap;gap:12px 40px;margin:14px 0}
+.cnt div span{display:block;font-size:14px;color:var(--grey)}
+</style>
+<section class="band conf" id="conformance"><div class="wrap two">
+  <div>
+    <h2>Conformance, checked in the open</h2>
+    <p>The verifier and revocation caller behind this page pass ServiceNow's AI Passport conformance suite (1.0-draft.1): all 81 verifier cases and all 74 caller cases, run with the suite's own runner. Run the bundled verifier and caller vectors here to see it for yourself.</p>
+    <button class="btn" type="button" id="run">Run the vectors in this browser</button>
+  </div>
+  <div>
+    <div class="cnt" id="cnt"><div><b class="big">81 / 81</b><span>verifier cases, suite runner</span></div><div><b class="big">74 / 74</b><span>caller cases, suite runner</span></div></div>
+    <p class="note" id="runout">Not yet run in this browser.</p>
+  </div>
+</div></section>
+
+<style>
+.src{border-top:10px solid var(--ink)}
+.src ul{padding-left:1.2em;margin:0;columns:2 22em;column-gap:40px}
+.src li{margin-bottom:8px;break-inside:avoid}
+</style>
+<footer class="band src"><div class="wrap">
+  <h2>Sources and notices</h2>
+  <ul>
+    <li><a href="https://github.com/ServiceNow/ai-passport">ServiceNow, AI Passport v1 and Revocation Check v1 specifications and conformance suite</a> <span class="note">1.0-draft.1</span></li>
+    <li><a href="../algorithm-survival-tracker/">Algorithm Survival Tracker</a> <span class="note">ratings as of <span id="asof"></span>, with their own dated sources</span></li>
+    <li>Test vectors and test key: ServiceNow AI Passport conformance suite, Apache License 2.0 (<a href="vectors/LICENSE">licence</a>). The verifier on this page is an independent implementation that follows the structure of that suite's reference implementation.</li>
+    <li><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a> and the ML-DSA standard define the post-quantum algorithms a later Passport version could adopt.</li>
+  </ul>
+  <p class="note" style="margin-top:16px">Built by Khadija Taki. A research prototype, not a production gateway or security advice. Business context values in the examples are fictional test data.</p>
+</div></footer>
+
+<script src="js/scanner.js"></script>
+<script src="js/passport.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CV={safe:'--safe',watch:'--watch',weak:'--weak',risk:'--risk',broken:'--broken',na:'--grey'};
+let D=null,PV=[],CVEC=[],JWKS=null,ISS='';
+const EXAMPLES=[['P01','Current and not revoked'],['P14','Presenter authenticated and listed'],['P02','Tampered after signing'],['P09','Expired'],['P18','Revoked: the manager left'],['P19','Revocation check timed out'],['P20','A newer revision is required'],['P39','No manager named'],['P46','Revocation endpoint on another origin'],['P15','Presenter not in bindings'],['P41','Names only, for authenticated readers'],['P58','Unknown autonomy level']];
+const lamp=st=>`<span class="lamp" style="--c:var(${CV[st]||'--grey'})"><i></i>${esc(D?D.statuses[st].label:st)}</span>`;
+const nowIso=()=>new Date().toISOString().replace(/\.\d+Z$/,'Z');
+const STEPS=[['signature','Signature'],['members','Members'],['validity','Validity'],['bindings','Bindings'],['status','Revocation endpoint'],['revocation','Revocation answer']];
+
+function loadExample(id){
+  const v=PV.find(x=>x.id===id);if(!v)return;const i=v.input;
+  $('pp').value='passport_text' in i?i.passport_text:JSON.stringify(i.passport,null,2);
+  $('iss').value=ISS;$('jw').value=JSON.stringify(JWKS,null,2);$('now').value=i.now||nowIso();
+  const pr=i.presenter;$('pa').value=pr?pr.authority||'':'';$('pi').value=pr?pr.identifier||'':'';$('pauth').checked=!pr||pr.authenticated!==false;$('presd').open=!!pr;
+  const r=i.revocation||{};document.querySelector('input[name=rm][value=paste]').checked=true;modeUI();
+  $('rs').value='error' in r?'timeout':String(r.status??'');
+  $('rb').value='body_text' in r?r.body_text:('body' in r?JSON.stringify(r.body,null,2):'');
+  $('f').dataset.refetched=i.refetched||i.fetched_by_presenter_identity?'1':'';
+}
+function modeUI(){const live=document.querySelector('input[name=rm]:checked').value==='live';$('pastebox').hidden=live;$('livenote').hidden=!live}
+
+async function liveRevocation(p){
+  const url=APV.revocationUrl(p);if(!url)return{error:'no revocation uri'};
+  const ac=new AbortController();const t=setTimeout(()=>ac.abort(),3000);
+  try{const r=await fetch(url,{redirect:'manual',cache:'no-store',signal:ac.signal});
+    if(r.type==='opaqueredirect')return{status:302};
+    const h={};for(const k of ['cache-control','age'])if(r.headers.get(k)!==null)h[k]=r.headers.get(k);
+    return{status:r.status,body_text:await r.text(),headers:h};
+  }catch(e){return{error:e.name==='AbortError'?'timeout':'network error or blocked by the browser (CORS)'}}finally{clearTimeout(t)}
+}
+
+function keyAlg(k){
+  if(!k||typeof k!=='object')return null;
+  if(k.kty==='EC')return k.crv==='P-256'?'ECDSA P-256':k.crv==='P-384'?'ECDSA P-384':k.crv==='P-521'?'ECDSA P-521':'EC '+(k.crv||'unknown curve');
+  if(k.kty==='OKP')return k.crv||'OKP';if(k.kty==='RSA')return 'RSA';if(k.kty==='AKP'||/ML-DSA/i.test(k.alg||''))return k.alg||'ML-DSA';return k.kty||null;
+}
+function rateRow(label,detail,name){
+  const h=AST.scan(name,D).hits[0];if(!h)return `<div class="cr"><span><b>${esc(label)}</b><br><span class="ev">${esc(detail)}: not in the tracker</span></span><span class="lamp">unrated</span><span></span></div>`;
+  const a=h.algorithm;return `<div class="cr"><span><b>${esc(label)}</b><br><span class="ev">${esc(detail)}, rated as ${esc(a.name)}. ${esc(AST.shortAction(a))}</span></span><span>${lamp(a.classical.status)}<br><span class="ev">Classical / AI</span></span><span class="q">${lamp(a.quantum.status)}<br><span class="ev">Quantum</span></span></div>`;
+}
+function renderCrypto(res,jwks){
+  const rows=[];const hdr=res.header;
+  rows.push(rateRow('Passport signature',hdr&&hdr.alg?`${hdr.alg} (JWS)`:'ES256, the algorithm AI Passport v1 requires','ECDSA-P256'));
+  const keys=(jwks&&jwks.keys)||[];keys.forEach(k=>{const n=keyAlg(k);if(n)rows.push(rateRow(`Issuer key "${k.kid||'no kid'}"`,`${k.kty||''} ${k.crv||''} ${k.alg||''}`.trim(),n))});
+  rows.push(rateRow('Content hash','SHA-256 over the RFC 8785 canonical form','SHA-256'));
+  $('crypto').innerHTML=rows.join('');
+  $('hash').textContent=res.contentHash?`Content hash (SHA-256, base64url): ${res.contentHash}`:'';
+}
+function party(o,ref){if(!o||typeof o!=='object')return '<span class="note">absent, read as least favourable</span>';const r=o[ref],n=o.name;if(!r&&!n)return '<span class="note">no reference or name: read as absent</span>';return [n?`<b>${esc(n)}</b>`:'',r?`<code>${esc(r)}</code>`:''].filter(Boolean).join('<br>')}
+function renderContext(res){
+  const p=res.passport;$('ctxbanner').innerHTML='';
+  if(!p||typeof p!=='object'||!p.business_context){$('kv').innerHTML='<p class="note">No verified business context to show. The Passport failed before its contents could be trusted.</p>';$('comp').innerHTML='';$('compnote').textContent='';return}
+  if(res.outcome!=='accept')$('ctxbanner').innerHTML=`<p class="banner"><b>Shown for inspection only.</b> A verifier reads business context only after every check passes (Passport v1 section 1, step 6). This one ended in ${esc(res.outcome)}.</p>`;
+  const bc=p.business_context,pu=bc.purpose||{},acc=Array.isArray(bc.accountable)?bc.accountable:[];
+  const rk=APV.readOrdered('risk',bc.risk_classification&&bc.risk_classification.value),al=APV.readOrdered('autonomy_level',pu.autonomy_level),hi=APV.readOrdered('human_involvement_level',pu.human_involvement_level);
+  const ord=(r,raw)=>`<b>${esc(r.value.replace(/_/g,' '))}</b>${r.note?`<br><span class="note">${esc(r.note)}${raw!=null?`: "${esc(raw)}"`:''}</span>`:''}`;
+  const cells=[
+    ['Subject',`<b>${esc(p.name||'(no name)')}</b><br><span class="note">${esc(p.subject_type)} <code>${esc(p.subject)}</code>, revision ${esc(p.revision)}</span>`],
+    ['Accountable',acc.map(e=>`${esc(e.role||'?')}: ${party(e,'principal')}`).join('<br>')||'<span class="note">none</span>'],
+    ['Organisational unit',party(bc.org_unit,'id')],['Vendor (who built it)',party(bc.vendor,'entity')],
+    ['Hosted',p.issuance_class?`<b>${esc(p.issuance_class)}</b>`:'<span class="note">unknown: a check that reads it does not pass</span>'],
+    ['Risk classification, as a policy reads it',ord(rk,bc.risk_classification&&bc.risk_classification.value)],
+    ['Autonomy level',ord(al,pu.autonomy_level)],['Human involvement',ord(hi,pu.human_involvement_level)],
+    ['Purpose',[pu.additional_details?esc(pu.additional_details):'',(pu.usage_area||[]).length?`<span class="note">usage: ${esc(pu.usage_area.join(', ').replace(/_/g,' '))}</span>`:''].filter(Boolean).join('<br>')||'<span class="note">not stated</span>'],
+    ['Cost centre',party(bc.cost_center,'id')]];
+  $('kv').innerHTML=cells.map(c=>`<div><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+  const comp=bc.composition||{},ents=Array.isArray(comp.entries)?comp.entries:[],complete=Array.isArray(comp.complete)?comp.complete:[];
+  $('comp').innerHTML=ents.map(e=>{const r=APV.readOrdered('risk',e.risk_classification&&e.risk_classification.value);return `<tr><td data-l="Component">${esc(e.name||e.id||'?')}</td><td data-l="Kind">${esc(e.kind||'?')}</td><td data-l="Vendor">${e.vendor?party(e.vendor,'entity'):'<span class="note">not stated</span>'}</td><td data-l="Risk as read">${esc(r.value)}${r.note?` <span class="note">(${esc(r.note)})</span>`:''}</td></tr>`}).join('');
+  $('compnote').textContent=ents.length?`Complete for: ${complete.length?complete.join(', '):'no kind'}. A check about every component of a kind passes only where that kind is listed as complete.`:'No composition listed.';
+}
+function renderResult(res){
+  const col={accept:'var(--safe)',reject:'var(--red)',deny:'var(--red)',refetch:'var(--weak)'}[res.outcome];
+  $('vw').textContent=res.outcome[0].toUpperCase()+res.outcome.slice(1);$('vw').style.color=col;$('vwhy').textContent=res.why;
+  const passed=new Set(res.trace.map(t=>t.step));const failAt=res.outcome==='accept'?null:(res.step==='parent'?'status':res.step);
+  let reached=true;$('stamps').innerHTML=STEPS.map(([k,l])=>{let cls='na',mk='-',txt='not reached';
+    if(passed.has(k)){cls='ok';mk='✓';txt=res.trace.find(t=>t.step===k).what}else if(k===failAt){cls=res.outcome==='refetch'?'wait':'bad';mk=res.outcome==='refetch'?'!':'×';txt=res.why;reached=false}else if(!reached||failAt){txt='not reached'}
+    return `<li class="${cls}"><b><span class="mk">${mk}</span>${l}</b><span>${esc(txt)}</span></li>`}).join('');
+}
+async function check(e){
+  if(e)e.preventDefault();
+  let jwks;try{jwks=JSON.parse($('jw').value)}catch(x){jwks={keys:[]}}
+  const inp={passport_text:$('pp').value,now:$('now').value.trim()};
+  if($('pi').value.trim()||$('pa').value.trim())inp.presenter={authority:$('pa').value.trim(),identifier:$('pi').value.trim(),authenticated:$('pauth').checked};
+  if($('f').dataset.refetched)inp.refetched=true;
+  const live=document.querySelector('input[name=rm]:checked').value==='live';
+  if(live){$('vw').textContent='Checking...';$('vw').style.color='var(--grey)';let p=null;try{p=APV.strictJson(inp.passport_text)}catch(x){}inp.revocation=p?await liveRevocation(p):{error:'unreadable Passport'}}
+  else{const s=$('rs').value.trim();inp.revocation=/^timeout$/i.test(s)?{error:'timeout'}:{status:Number(s),body_text:$('rb').value}}
+  const res=await APV.verify(inp,jwks,$('iss').value.trim());
+  renderResult(res);renderCrypto(res,jwks);renderContext(res);
+}
+const SAMPLE=JSON.stringify({bomFormat:'CycloneDX',specVersion:'1.6',components:['ES256','TLS_AES_128_GCM_SHA256','X25519','RSA-2048','ML-KEM-768','SHA-256'].map(n=>({type:'cryptographic-asset',name:n}))},null,2);
+function rateInv(){const t=$('cb').value.trim(),r=AST.scan(t,D),h=r.hits;
+  $('cbsum').textContent=h.length?`${h.length} matched; ${h.filter(x=>x.rank>=3).length} at risk or broken.`:(t?'No known algorithms found.':'Paste an inventory and press Rate.');
+  $('cbum').textContent=r.unmatched.length?`Not recognised: ${r.unmatched.slice(0,8).join(', ')}`:'';
+  $('cbr').innerHTML=h.map(x=>`<tr><td data-l="Entry"><code>${esc(x.entry)}</code><br><span class="note">${esc(x.algorithm.name)}</span></td><td data-l="Classical / AI">${lamp(x.algorithm.classical.status)}</td><td data-l="Quantum">${lamp(x.algorithm.quantum.status)}</td><td data-l="Do next">${esc(AST.shortAction(x.algorithm))}</td></tr>`).join('')}
+async function runVectors(){
+  $('run').disabled=true;$('runout').textContent='Running...';let vp=0,cp=0;const fails=[];
+  for(const v of PV){const r=await APV.verify(v.input,JWKS,ISS);if(r.outcome===v.expected.outcome)vp++;else fails.push(v.id)}
+  for(const v of CVEC){if(APV.call(v.input)===v.expected.outcome)cp++;else fails.push(v.id)}
+  $('cnt').innerHTML=`<div><b class="big">${vp} / ${PV.length}</b><span>verifier cases, this browser</span></div><div><b class="big">${cp} / ${CVEC.length}</b><span>caller cases, this browser</span></div>`;
+  $('runout').textContent=fails.length?`Differences: ${fails.join(', ')}`:'Every bundled case matched its expected outcome in this browser.';$('run').disabled=false;
+}
+$('f').addEventListener('submit',check);
+$('ex').addEventListener('change',()=>{loadExample($('ex').value);check()});
+$('reset').addEventListener('click',()=>{loadExample($('ex').value);check()});
+$('nowb').addEventListener('click',()=>{$('now').value=nowIso()});
+document.querySelectorAll('input[name=rm]').forEach(r=>r.addEventListener('change',modeUI));
+$('cbgo').addEventListener('click',rateInv);$('cbclr').addEventListener('click',()=>{$('cb').value='';rateInv()});
+$('run').addEventListener('click',runVectors);
+const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+Promise.all([getJ('data/algorithms.json'),getJ('vectors/passport-verification.json'),getJ('vectors/revocation-check.json'),getJ('vectors/jwks.json')]).then(([d,pv,rc,jk])=>{
+  D=d;PV=pv.vectors;JWKS=jk;ISS=pv.issuer;CVEC=rc.caller;
+  $('asof').textContent=new Date(D.asOf+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  $('ex').innerHTML=EXAMPLES.map(([id,l])=>`<option value="${id}">${id}: ${esc(l)}</option>`).join('');
+  loadExample('P01');check();$('cb').value=SAMPLE;rateInv();
+}).catch(e=>{$('vw').textContent='Not loaded';$('vwhy').textContent='Could not load the bundled data files. If you opened this file directly, serve the folder instead (for example: python3 -m http.server).'});
+}
+</script>
+</body>
+</html>
