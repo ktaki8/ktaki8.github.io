@@ -253,7 +253,7 @@
       ],
       "uncertainty": {
         "level": "moderate",
-        "text": "Rated Watch because it is the named interim fallback during an unexplained disclosure, not because of a known weakness. The quantum rating is settled by NIST dates."
+        "text": "Rated Watch because it is one of the two curves the NSA's Dec 2 advisory does not ask organizations to flag, during a disclosure that names no algorithm, not because of a known weakness. The quantum rating is settled by NIST dates."
       }
     },
     {
