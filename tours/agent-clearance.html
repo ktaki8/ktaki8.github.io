@@ -13,7 +13,19 @@
 <style>body{margin:0;background:#0b1220;color:#eef2f7;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1040px;margin:0 auto;padding:32px 20px 48px}
 h1{font-size:clamp(24px,4vw,34px);margin:0 0 8px}p{color:#b8c3d4;line-height:1.5;margin:0 0 20px;max-width:720px}
 video{width:100%;height:auto;aspect-ratio:1920/1004;display:block;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#000}
-.r{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}a{color:#0b1220;background:#5eead4;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}a.s{background:transparent;color:#eef2f7;border:1px solid rgba(255,255,255,.25)}a:focus-visible{outline:2px solid #fff;outline-offset:2px}</style></head>
+.r{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}a{color:#0b1220;background:#5eead4;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}a.s{background:transparent;color:#eef2f7;border:1px solid rgba(255,255,255,.25)}a:focus-visible{outline:2px solid #fff;outline-offset:2px}</style><script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
 <body><main><h1>Agent Clearance</h1><p>Checks whether an AI agent is cleared to act, and how long the cryptography behind its credential will hold.</p>
 <video controls autoplay muted loop playsinline poster="/assets/tours/agent-clearance.jpg" aria-label="12-second silent tour of Agent Clearance"><source src="/assets/tours/agent-clearance.mp4" type="video/mp4"></video>
-<div class="r"><a href="/agent-trust-check/">Open the live tool</a><a class="s" href="/">Khadija Taki's portfolio</a></div></main></body></html>
+<div class="r"><a href="/agent-trust-check/">Open the live tool</a><a class="s" href="/">Khadija Taki's portfolio</a></div></main><script>
+/* GoatCounter link events: downloads, outbound links, email clicks (counts only, no personal data) */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.goatcounter||!goatcounter.count)return;
+  var h=a.getAttribute('href'),n=null;
+  if(/^mailto:/i.test(h))n='email-click';
+  else if(/\.pdf(\?|#|$)/i.test(h))n='download-'+h.split('/').pop().split(/[?#]/)[0];
+  else if(/^https?:/i.test(h)&&a.hostname!==location.hostname)n='outbound-'+a.hostname.replace(/^www\./,'');
+  if(n)goatcounter.count({path:n,title:a.textContent.trim().slice(0,80)||n,event:true});
+},true);
+</script>
+</body></html>

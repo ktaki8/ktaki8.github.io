@@ -156,6 +156,7 @@
       .dropzone{padding:32px 20px}
     }
   </style>
+<script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -955,6 +956,17 @@ function showResults(score, metrics) {
 
 function prog(pct, msg) { progressFill.style.width = pct + '%'; progressStat.textContent = msg; }
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+</script>
+<script>
+/* GoatCounter link events: downloads, outbound links, email clicks (counts only, no personal data) */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.goatcounter||!goatcounter.count)return;
+  var h=a.getAttribute('href'),n=null;
+  if(/^mailto:/i.test(h))n='email-click';
+  else if(/\.pdf(\?|#|$)/i.test(h))n='download-'+h.split('/').pop().split(/[?#]/)[0];
+  else if(/^https?:/i.test(h)&&a.hostname!==location.hostname)n='outbound-'+a.hostname.replace(/^www\./,'');
+  if(n)goatcounter.count({path:n,title:a.textContent.trim().slice(0,80)||n,event:true});
+},true);
 </script>
 </body>
 </html>

@@ -193,6 +193,7 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
 }
 @media (max-width:420px){.facts{grid-template-columns:1fr}.fact{border-left:0!important;border-top:1px solid var(--border)}.fact:first-child{border-top:0}}
 </style>
+<script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -422,6 +423,17 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
   els.forEach(function(el){io.observe(el);});
   setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},4000);
 })();
+</script>
+<script>
+/* GoatCounter link events: downloads, outbound links, email clicks (counts only, no personal data) */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.goatcounter||!goatcounter.count)return;
+  var h=a.getAttribute('href'),n=null;
+  if(/^mailto:/i.test(h))n='email-click';
+  else if(/\.pdf(\?|#|$)/i.test(h))n='download-'+h.split('/').pop().split(/[?#]/)[0];
+  else if(/^https?:/i.test(h)&&a.hostname!==location.hostname)n='outbound-'+a.hostname.replace(/^www\./,'');
+  if(n)goatcounter.count({path:n,title:a.textContent.trim().slice(0,80)||n,event:true});
+},true);
 </script>
 </body>
 </html>
