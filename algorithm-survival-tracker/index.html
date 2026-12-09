@@ -59,7 +59,7 @@ p{margin:0}
     <h1>Algorithm Survival Tracker</h1>
     <p class="lede">Common cryptography rated against AI and quantum attack, with evidence grades and dated sources.</p>
   </div>
-  <p class="meta"><span>By <a href="../">Khadija Taki</a></span><span>As of <time id="asof" class="mono" datetime="2026-12-08">Dec 8, 2026</time></span></p>
+  <p class="meta"><span>By <a href="../">Khadija Taki</a></span><span>As of <time id="asof" class="mono" datetime="2026-12-08">Dec 8, 2026</time></span><button type="button" class="mt" id="mt" aria-pressed="true">Motion on</button></p>
 </div></header>
 
 <style>
@@ -142,7 +142,7 @@ a.tag:hover{background:var(--bg3);border-color:var(--accent)}
       <div class="filters" id="filters" role="group" aria-label="Filter algorithms by family"></div>
     </div>
     <div class="cols" aria-hidden="true"><span>Algorithm</span><span>Classical and AI attack</span><span>Quantum attack</span><span></span></div>
-    <ul class="rows" id="rows" aria-label="Algorithms. Select a row for its assessment, evidence and sources."></ul>
+    <div class="rwrap"><ul class="rows" id="rows" aria-label="Algorithms. Select a row for its assessment, evidence and sources."></ul><span class="sweep" aria-hidden="true"></span></div>
     <p class="note legend" id="legend"></p>
   </section>
 
@@ -151,6 +151,7 @@ a.tag:hover{background:var(--bg3);border-color:var(--accent)}
     <h2 id="lt-h">256-bit elliptic curves are the weak spot. Post-quantum standards hold.</h2>
     <p class="lt-sum" id="lt-s"></p>
     <ul class="claims" id="lt-c"></ul>
+    <div class="hz" id="hz"></div>
     <dl class="facts" id="figs"></dl>
   </section>
 
@@ -313,6 +314,51 @@ td code{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
   <p class="note" id="foot" style="margin-top:22px">Built by Khadija Taki. <a href="../">More work in my portfolio</a>. This is a research prototype, not security advice. Ratings reflect public information as of the date above and will change as findings are disclosed.</p>
 </div></footer>
 
+<style id="motion-css">
+/* Motion layer: meaningful movement only. Off when the reader prefers reduced motion or turns it off. */
+.mt{height:26px;padding:0 10px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--mute);font-size:12px;cursor:pointer}
+.mt:hover{color:var(--ink);background:var(--bg3)}
+.hz{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.hz ol{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:10px;position:relative}
+.hz ol::before{content:"";position:absolute;left:6px;right:12%;top:5px;height:2px;background:var(--line2);border-radius:1px}
+.hz ol::after{content:"";position:absolute;left:6px;top:5px;height:2px;width:56px;border-radius:1px;background:linear-gradient(90deg,transparent,var(--accent));opacity:0}
+.hz li{position:relative;display:flex;flex-direction:column;gap:1px;padding-top:18px;font-size:12px;color:var(--mute)}
+.hz li b{font-weight:500;color:var(--ink);font-size:11.5px;white-space:nowrap}
+.hz li i{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--bg2);border:2px solid var(--mute)}
+.hz li.now i{border-color:var(--accent);background:var(--accent)}
+.hz li.cut i{border-color:var(--risk)}
+.hz li.nist i{border-color:var(--watch)}
+.hz li.cut span:not(.vh){color:var(--risk)}
+.hzn{margin-top:10px;font-size:12px}
+.rwrap{position:relative;overflow:hidden}
+.sweep{position:absolute;left:0;right:0;top:0;height:64px;pointer-events:none;opacity:0;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 7%,transparent));border-bottom:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.rb .chev{transition:transform .2s,color .2s}
+.rb:hover .chev{transform:translateX(3px);color:var(--ink)}
+@media (max-width:760px){.rb:hover .chev{transform:none}.rb[aria-expanded=true] .chev{transform:rotate(90deg)}}
+.rb{transition:background .2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}70%{transform:scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+@keyframes travel{0%{left:6px;opacity:0}10%{opacity:1}80%{opacity:1}100%{left:calc(88% - 56px);opacity:0}}
+@keyframes sweep{0%{top:-64px;opacity:0}4%{opacity:1}34%{top:100%;opacity:1}35%,100%{top:100%;opacity:0}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.anim .hdr .wrap>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.anim .hdr .meta{animation-delay:.12s}
+.anim .latest,.anim .bhead,.anim .cols{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:.08s}
+.anim .rv{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms + 120ms)}
+.anim .rv .chip{animation:pop .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms + 300ms)}
+.anim .hz ol::before{transform-origin:left;animation:draw 1.1s cubic-bezier(.2,.7,.2,1) .3s both}
+.anim .hz ol::after{animation:travel 3.6s ease-in-out 1.4s infinite}
+.anim .hz li.now i{animation:ping 2.2s ease-out infinite}
+.anim .hz li{animation:rise .5s both;animation-delay:calc(var(--i,0) * 120ms + .5s)}
+.anim .sweep{animation:sweep 9s ease-in-out 1.6s infinite}
+.anim .ev section,.anim .ev>h3,.anim .ev>.aka{animation:rise .35s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
+.anim .claims li{animation:rise .45s both;animation-delay:calc(var(--i,0) * 90ms + .35s)}
+.anim .band .wrap{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.anim .band.in .wrap{opacity:1;transform:none}
+.anim .br .tk div{transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.anim .verdict{transition:color .3s}
+</style>
 <script src="js/scanner.js"></script>
 <script>
 {
@@ -336,7 +382,15 @@ const d=new Date(D.asOf+'T12:00:00');$('asof').textContent=d.toLocaleDateString(
 const L=D.latest;$('lt-h').textContent=L.title;$('lt-s').textContent=L.summary;
 $('lt-c').innerHTML=L.claims.map(c=>{const{a,axis}=ref(c.ref),x=a[axis];return `<li><a href="#a/${a.id}/${axis}"><span>${esc(c.label)}</span><span style="display:flex;gap:6px;flex-wrap:wrap">${chip(x.status)}${badge(x.evidence)}</span></a></li>`}).join('');
 const bad=A.filter(a=>AST.worstRank(a,D)>=3).length;
-$('figs').innerHTML=[[`${bad} of ${A.length}`,'rated at risk or broken'],['Mar 15, 2027','Chrome P-256 CA cutoff'],['2030 / 2035','NIST deprecate / disallow']].map(f=>`<div><dt>${f[1]}</dt><dd>${f[0]}</dd></div>`).join('');
+$('figs').innerHTML=[[`${bad} of ${A.length}`,'algorithm families rated at risk or broken']].map(f=>`<div><dt>${f[1]}</dt><dd>${f[0]}</dd></div>`).join('');
+
+/* Deadline countdown, from the upcoming timeline entries */
+const now=new Date(),when=t=>{const m=/^After (\d{4})$/.exec(t.date);return m?new Date(+m[1]+1,0,1):new Date(t.date)};
+const until=d=>{const n=Math.ceil((d-now)/864e5);return n<=0?'passed':n<=120?`in ${n} days`:`in ~${Math.round(n/365.25)} years`};
+const shortD=t=>/^After/.test(t.date)?t.date:when(t).toLocaleDateString('en-US',{month:'short',year:'numeric'});
+const ups=D.timeline.filter(t=>t.upcoming);
+$('hz').innerHTML=`<p class="eyebrow">Deadlines ahead</p><ol>`+`<li class="now"><i aria-hidden="true"></i><b>Today</b><span class="mono">${now.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span></li>`+
+  ups.map((t,i)=>`<li class="${i?'nist':'cut'}"><i aria-hidden="true"></i><b class="mono">${esc(shortD(t))}</b><span>${until(when(t))}</span><span class="vh">: ${esc(t.text)}</span></li>`).join('')+`</ol><p class="note hzn">${ups.map(t=>esc(t.text)).join(' · ')}</p>`;
 
 /* Status matrix */
 let cur='all';try{cur=localStorage.getItem('ast-f')||'all'}catch(e){}
@@ -453,6 +507,34 @@ const t0=parse(location.hash);if(t0)show(t0.id,t0.axis,null);
 };
 const SAMPLE=JSON.stringify({bomFormat:'CycloneDX',specVersion:'1.6',components:['RSA-2048','ECDSA-P256','X25519MLKEM768','AES-128-GCM','AES-256-GCM','SHA-256','SHA-1','ML-DSA-65','secp384r1'].map(n=>({type:'cryptographic-asset',name:n}))},null,2);
 fetch('data/algorithms.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(e=>{console.error(e);$('rows').innerHTML='<li class="note" style="padding:14px">Could not load data/algorithms.json. If you opened this file directly, serve the folder instead (for example: python3 -m http.server).</li>'});
+}
+</script>
+<script>
+/* Motion layer for the Algorithm Survival Tracker. */
+{
+const root=document.documentElement,btn=document.getElementById('mt');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let on;try{const v=localStorage.getItem('ast-motion');on=v?v==='on':!reduce.matches}catch(e){on=!reduce.matches}
+const apply=()=>{root.classList.toggle('anim',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Motion on':'Motion off'};
+btn.addEventListener('click',()=>{on=!on;try{localStorage.setItem('ast-motion',on?'on':'off')}catch(e){}apply()});
+/* Index new children so they arrive one after another. */
+const tag=(list,sel)=>{let i=0;list.querySelectorAll(sel).forEach(el=>{el.style.setProperty('--i',i++);el.classList.add('rv')})};
+const idx=(el,sel)=>{let i=0;el.querySelectorAll(sel).forEach(c=>c.style.setProperty('--i',i++))};
+const watch=(id,fn)=>{const el=document.getElementById(id);if(el)new MutationObserver(()=>fn(el)).observe(el,{childList:true})};
+let armed=false;
+watch('rows',el=>{tag(el,':scope>.row');if(!armed&&io){armed=true;requestAnimationFrame(()=>document.querySelectorAll('.band').forEach(b=>io.observe(b)))}});
+['tl','tl-up'].forEach(id=>watch(id,el=>tag(el,':scope>li')));
+watch('pbody',el=>idx(el,'.ev>*'));
+watch('lt-c',el=>idx(el,':scope>li'));
+watch('hz',el=>idx(el,'li'));
+document.getElementById('rows').addEventListener('click',e=>{const b=e.target.closest('.rb');if(!b)return;const r=document.getElementById('ex-'+b.dataset.id);if(r)setTimeout(()=>idx(r,'.ev>*'),0)});
+/* Sections below the fold rise in as they come into view. */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+if(!io)document.querySelectorAll('.band').forEach(b=>b.classList.add('in'));
+/* Jumping to a section (a source link, the scanner) should never land on a hidden one. */
+addEventListener('hashchange',()=>{const t=document.querySelector(location.hash.startsWith('#src-')?'#sources':'#__none');if(t)t.classList.add('in')});
+document.addEventListener('focusin',e=>{const b=e.target.closest&&e.target.closest('.band');if(b)b.classList.add('in')});
+apply();
 }
 </script>
 </body>
