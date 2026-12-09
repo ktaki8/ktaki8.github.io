@@ -1,5 +1,19 @@
 {
   "asOf": "2026-12-08",
+  "latest": {
+    "title": "256-bit elliptic curves are the weak spot. Post-quantum standards hold.",
+    "summary": "After the July to December 2026 AI cryptanalysis disclosures, official action points away from P-256 while NIST post-quantum standards are reported unaffected.",
+    "claims": [
+      {
+        "label": "256-bit curves at risk",
+        "ref": "ecc256/classical"
+      },
+      {
+        "label": "Post-quantum standards hold",
+        "ref": "mlkem/classical"
+      }
+    ]
+  },
   "statuses": {
     "safe": {
       "label": "Safe",
@@ -65,9 +79,9 @@
       "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/"
     },
     "nsa": {
-      "title": "CSO Online, NSA urges immediate post-quantum shift (advisory PP-26-4956)",
-      "date": "Dec 3, 2026",
-      "url": "https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html"
+      "title": "NSA, NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems (press release, with the advisory \"Immediate Actions to Push Toward Post-Quantum\")",
+      "date": "Dec 2, 2026",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
     },
     "chr": {
       "title": "Cloud Security Alliance, Chrome P-256 CA distrust research note",
@@ -128,6 +142,11 @@
       "title": "SHAttered, the first practical SHA-1 collision",
       "date": "2017",
       "url": "https://shattered.io/"
+    },
+    "cso": {
+      "title": "CSO Online, NSA urges immediate post-quantum shift after AI labs report cryptography breakthroughs",
+      "date": "Dec 3, 2026",
+      "url": "https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html"
     }
   },
   "families": [
@@ -157,11 +176,12 @@
       "id": "ecc256",
       "family": "pk",
       "name": "ECC 256-bit",
+      "short": "ECC-256",
       "aka": "P-256, X25519, Ed25519, secp256k1",
       "classical": {
         "status": "risk",
         "evidence": "inf",
-        "text": "No public attack exists. But NSA's Dec 2 advisory names P-384 or stronger as the classical fallback, and Chrome will distrust P-256 CA keys from Mar 15, 2027. Many cryptographers read this as pointing at 256-bit curves; others call that unproven."
+        "text": "No public attack exists. NSA's Dec 2 advisory asks organizations to flag elliptic curves other than P-384 or P-521 during inventory, without naming P-256, and Chrome will distrust P-256 CA keys from Mar 15, 2027. Many cryptographers read this as pointing at 256-bit curves; others call that unproven."
       },
       "quantum": {
         "status": "risk",
@@ -171,16 +191,22 @@
       "action": "Top priority. Move CA chains off P-256 before Mar 15, 2027. Use hybrid key exchange (X25519 plus ML-KEM) rather than X25519 alone, then move signatures to ML-DSA.",
       "sources": [
         "nsa",
+        "cso",
         "chr",
         "bit",
         "giz",
         "ir"
-      ]
+      ],
+      "uncertainty": {
+        "level": "high",
+        "text": "The classical rating rests on official action, not a published attack, and cryptographers disagree about what that action points to. It would move if a disclosure names or clears 256-bit curves. The quantum rating is settled by NIST dates."
+      }
     },
     {
       "id": "rsa",
       "family": "pk",
       "name": "RSA and finite-field DH",
+      "short": "RSA/DH",
       "aka": "RSA-2048, RSA-3072, DH groups",
       "classical": {
         "status": "watch",
@@ -197,17 +223,22 @@
         "js",
         "giz",
         "ir"
-      ]
+      ],
+      "uncertainty": {
+        "level": "high",
+        "text": "The Dec 5 statement names no algorithm, so RSA is neither cleared nor implicated. Most credible guesses point elsewhere. The quantum rating is settled by NIST dates."
+      }
     },
     {
       "id": "ecc384",
       "family": "pk",
       "name": "ECC P-384 and P-521",
+      "short": "P-384/521",
       "aka": "secp384r1, secp521r1",
       "classical": {
         "status": "watch",
         "evidence": "off",
-        "text": "Named by NSA and Chrome as the interim classical choice. No public weakness."
+        "text": "With P-521, the only elliptic curves NSA's Dec 2 advisory does not ask organizations to flag during inventory. No public weakness."
       },
       "quantum": {
         "status": "risk",
@@ -217,14 +248,19 @@
       "action": "A stopgap while you move to post-quantum, not a destination.",
       "sources": [
         "nsa",
-        "chr",
+        "cso",
         "ir"
-      ]
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "text": "Rated Watch because it is the named interim fallback during an unexplained disclosure, not because of a known weakness. The quantum rating is settled by NIST dates."
+      }
     },
     {
       "id": "mlkem",
       "family": "pq",
       "name": "ML-KEM and ML-DSA",
+      "short": "ML-KEM/DSA",
       "aka": "FIPS 203 and FIPS 204, formerly Kyber and Dilithium",
       "classical": {
         "status": "safe",
@@ -243,12 +279,17 @@
         "cirg",
         "tob",
         "f203"
-      ]
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "text": "Low for a practical break today, per the joint statement and the review group. Long-term confidence in structured lattices is under active study, so this row is checked first when new lattice results appear."
+      }
     },
     {
       "id": "slh",
       "family": "pq",
       "name": "SLH-DSA",
+      "short": "SLH-DSA",
       "aka": "FIPS 205, formerly SPHINCS+",
       "classical": {
         "status": "safe",
@@ -263,12 +304,17 @@
       "action": "Conservative backup for signatures where larger signatures and slower signing are acceptable.",
       "sources": [
         "f205"
-      ]
+      ],
+      "uncertainty": {
+        "level": "low",
+        "text": "Rests on standing standards and hash-function security. No 2026 result touches it."
+      }
     },
     {
       "id": "hawk",
       "family": "pq",
       "name": "HAWK",
+      "short": "HAWK",
       "aka": "NIST additional signatures, round 3 candidate",
       "classical": {
         "status": "weak",
@@ -284,12 +330,17 @@
       "sources": [
         "frt",
         "thn"
-      ]
+      ],
+      "uncertainty": {
+        "level": "low",
+        "text": "The measured attack is published and checked. What remains open is how NIST revises the scheme."
+      }
     },
     {
       "id": "aes256",
       "family": "sym",
       "name": "AES-256",
+      "short": "AES-256",
       "aka": "Symmetric encryption",
       "classical": {
         "status": "safe",
@@ -307,12 +358,17 @@
         "thn",
         "f197",
         "cnsa"
-      ]
+      ],
+      "uncertainty": {
+        "level": "low",
+        "text": "The 2026 result applies only to reduced-round AES-128."
+      }
     },
     {
       "id": "aes128",
       "family": "sym",
       "name": "AES-128 and AES-192",
+      "short": "AES-128",
       "aka": "Symmetric encryption",
       "classical": {
         "status": "safe",
@@ -329,12 +385,17 @@
         "frt",
         "thn",
         "f197"
-      ]
+      ],
+      "uncertainty": {
+        "level": "low",
+        "text": "The classical result is limited to 7 of 10 rounds. The quantum Watch is theoretical and matters only for long-lived secrets."
+      }
     },
     {
       "id": "sha",
       "family": "sym",
       "name": "SHA-2 and SHA-3",
+      "short": "SHA-2/3",
       "aka": "Hash functions",
       "classical": {
         "status": "safe",
@@ -350,12 +411,17 @@
       "sources": [
         "f180",
         "cnsa"
-      ]
+      ],
+      "uncertainty": {
+        "level": "low",
+        "text": "Standing standards with no 2026 result against them."
+      }
     },
     {
       "id": "legacy",
       "family": "old",
       "name": "MD5, SHA-1, 3DES, RC4",
+      "short": "Legacy",
       "aka": "Legacy primitives",
       "classical": {
         "status": "broken",
@@ -370,62 +436,105 @@
       "action": "Remove. These should not appear in any current inventory.",
       "sources": [
         "shat"
-      ]
+      ],
+      "uncertainty": {
+        "level": "low",
+        "text": "Long settled. These ratings will not change."
+      }
     }
   ],
   "timeline": [
     {
       "date": "Jun 22, 2026",
       "text": "Executive order speeds the federal move to post-quantum cryptography",
-      "source": "eo"
+      "source": "eo",
+      "affects": []
     },
     {
       "date": "Jul 28, 2026",
       "text": "Anthropic publishes AI-found attacks on HAWK and 7-round AES-128",
-      "source": "frt"
+      "source": "frt",
+      "affects": [
+        "hawk/classical",
+        "aes128/classical",
+        "aes256/classical"
+      ]
     },
     {
       "date": "Oct 27, 2026",
       "text": "NIST IR 8547 final: all quantum-vulnerable public key deprecated after 2030",
-      "source": "ir"
+      "source": "ir",
+      "affects": [
+        "ecc256/quantum",
+        "rsa/quantum",
+        "ecc384/quantum"
+      ]
     },
     {
       "date": "Nov 30, 2026",
       "text": "Anthropic lattice papers; review group finds no practical break of ML-KEM or ML-DSA",
-      "source": "cirg"
+      "source": "cirg",
+      "affects": [
+        "mlkem/quantum"
+      ]
     },
     {
       "date": "Dec 2, 2026",
-      "text": "NSA, CISA and ONCD advise immediate acceleration; P-384 named as fallback",
-      "source": "nsa"
+      "text": "NSA advises immediate acceleration; its inventory step flags elliptic curves other than P-384 and P-521",
+      "source": "nsa",
+      "affects": [
+        "ecc256/classical",
+        "ecc384/classical"
+      ]
     },
     {
       "date": "Dec 3, 2026",
       "text": "Chrome announces distrust of P-256 CA keys",
-      "source": "chr"
+      "source": "chr",
+      "affects": [
+        "ecc256/classical",
+        "ecc384/classical"
+      ]
     },
     {
       "date": "Dec 5, 2026",
       "text": "Anthropic and OpenAI joint statement; own migration moved to first half of 2027",
-      "source": "js"
+      "source": "js",
+      "affects": [
+        "rsa/classical",
+        "mlkem/classical"
+      ]
     },
     {
       "date": "Mar 15, 2027",
       "text": "Chrome P-256 CA distrust takes effect",
       "source": "chr",
-      "upcoming": true
+      "upcoming": true,
+      "affects": [
+        "ecc256/classical"
+      ]
     },
     {
       "date": "After 2030",
       "text": "RSA and ECC deprecated under NIST standards",
       "source": "ir",
-      "upcoming": true
+      "upcoming": true,
+      "affects": [
+        "ecc256/quantum",
+        "rsa/quantum",
+        "ecc384/quantum"
+      ]
     },
     {
       "date": "After 2035",
       "text": "RSA and ECC disallowed under NIST standards",
       "source": "ir",
-      "upcoming": true
+      "upcoming": true,
+      "affects": [
+        "ecc256/quantum",
+        "rsa/quantum",
+        "ecc384/quantum"
+      ]
     }
   ],
   "moscaPresets": [
@@ -434,18 +543,6 @@
       "years": 0.5,
       "source": "pq",
       "note": "A planning assumption, explicitly not a forecast, that a well-funded state could forge 256-bit elliptic-curve signatures by mid-2027."
-    },
-    {
-      "label": "NIST deprecation: after 2030",
-      "years": 4,
-      "source": "ir",
-      "note": "Quantum-vulnerable algorithms become deprecated under NIST IR 8547 after 2030, about 4 years from now."
-    },
-    {
-      "label": "NIST disallowance: after 2035",
-      "years": 9,
-      "source": "ir",
-      "note": "Quantum-vulnerable algorithms are disallowed under NIST standards after 2035, about 9 years from now."
     }
   ],
   "matchers": [
@@ -518,6 +615,26 @@
     {
       "pattern": "sha-?(2|224|256|384|512)|sha3",
       "id": "sha"
+    }
+  ],
+  "deadlines": [
+    {
+      "label": "Chrome P-256 CA cutoff",
+      "date": "2027-03-15",
+      "source": "chr",
+      "note": "Chrome stops trusting certificate authority keys on P-256."
+    },
+    {
+      "label": "NIST deprecation",
+      "date": "2031-01-01",
+      "source": "ir",
+      "note": "Quantum-vulnerable public-key algorithms deprecated after 2030 (NIST IR 8547)."
+    },
+    {
+      "label": "NIST disallowance",
+      "date": "2036-01-01",
+      "source": "ir",
+      "note": "Quantum-vulnerable public-key algorithms disallowed after 2035 (NIST IR 8547)."
     }
   ]
 }

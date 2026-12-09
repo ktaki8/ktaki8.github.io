@@ -31,7 +31,12 @@
     const t = String(text || '').trim();
     if (!t) return [];
     if (t[0] === '{' || t[0] === '[') {
-      try { return collectCbom(JSON.parse(t), []); } catch (e) { /* fall through to plain text */ }
+      let j; try { j = JSON.parse(t); } catch (e) { j = undefined; /* fall through to plain text */ }
+      if (j !== undefined) {
+        // A bare list of names, or {"algorithms": [...]} (the Rego export's input), as well as a CycloneDX CBOM.
+        const names = Array.isArray(j) ? j : (j && Array.isArray(j.algorithms) ? j.algorithms : []);
+        return names.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim()).concat(collectCbom(j, []));
+      }
     }
     return t.split('\n')
       .filter(line => !line.trim().startsWith('#'))

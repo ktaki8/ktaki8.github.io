@@ -2,7 +2,7 @@
 
 A browser tool that checks whether an AI agent is cleared to act. It verifies the agent's signed credential (an open draft standard for AI agent credentials), reads its revocation answer and business context, rates the cryptography the credential relies on, and turns the result into an advisory brief with a Now, Next, Later roadmap. An animated fountain shows requests rising through the six checkpoints.
 
-- **Verifier and revocation caller** (`js/passport.js`): an independent JavaScript implementation of the verifier and revocation-caller roles of that standard (draft 1.0). It passes the standard's own conformance suite: 81 of 81 verifier cases and 74 of 74 caller cases, run with the suite's own runner through `conformance/adapter.js`.
+- **Verifier and revocation caller** (`js/verifier.js`): an independent JavaScript implementation of the verifier and revocation-caller roles of that standard (draft 1.0). It passes the standard's own conformance suite: 81 of 81 verifier cases and 74 of 74 caller cases, run with the suite's own runner through `conformance/adapter.js`.
 - **Cryptography outlook**: the credential's signature algorithm, the issuer's keys and the content hash are rated with the Algorithm Survival Tracker ratings in `data/algorithms.json`.
 - **Inventory rating**: paste the agent's CycloneDX CBOM to rate the algorithms it uses at run time.
 - **Policy gate**: limits on risk, autonomy, human involvement, model composition, hosting, read with the specification's least-favourable rule, data used and people affected, plus a generated Rego policy. The `policy/` folder holds the default and strict policies with OPA test files: 17 of 17 and 27 of 27 passing in OPA 1.23.0 on December 9, 2026.

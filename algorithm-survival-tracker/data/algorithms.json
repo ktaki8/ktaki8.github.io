@@ -79,9 +79,9 @@
       "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/"
     },
     "nsa": {
-      "title": "CSO Online, NSA urges immediate post-quantum shift (advisory PP-26-4956)",
-      "date": "Dec 3, 2026",
-      "url": "https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html"
+      "title": "NSA, NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems (press release, with the advisory \"Immediate Actions to Push Toward Post-Quantum\")",
+      "date": "Dec 2, 2026",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
     },
     "chr": {
       "title": "Cloud Security Alliance, Chrome P-256 CA distrust research note",
@@ -142,6 +142,11 @@
       "title": "SHAttered, the first practical SHA-1 collision",
       "date": "2017",
       "url": "https://shattered.io/"
+    },
+    "cso": {
+      "title": "CSO Online, NSA urges immediate post-quantum shift after AI labs report cryptography breakthroughs",
+      "date": "Dec 3, 2026",
+      "url": "https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html"
     }
   },
   "families": [
@@ -176,7 +181,7 @@
       "classical": {
         "status": "risk",
         "evidence": "inf",
-        "text": "No public attack exists. But NSA's Dec 2 advisory names P-384 or stronger as the classical fallback, and Chrome will distrust P-256 CA keys from Mar 15, 2027. Many cryptographers read this as pointing at 256-bit curves; others call that unproven."
+        "text": "No public attack exists. NSA's Dec 2 advisory asks organizations to flag elliptic curves other than P-384 or P-521 during inventory, without naming P-256, and Chrome will distrust P-256 CA keys from Mar 15, 2027. Many cryptographers read this as pointing at 256-bit curves; others call that unproven."
       },
       "quantum": {
         "status": "risk",
@@ -186,6 +191,7 @@
       "action": "Top priority. Move CA chains off P-256 before Mar 15, 2027. Use hybrid key exchange (X25519 plus ML-KEM) rather than X25519 alone, then move signatures to ML-DSA.",
       "sources": [
         "nsa",
+        "cso",
         "chr",
         "bit",
         "giz",
@@ -232,7 +238,7 @@
       "classical": {
         "status": "watch",
         "evidence": "off",
-        "text": "Named by NSA and Chrome as the interim classical choice. No public weakness."
+        "text": "With P-521, the only elliptic curves NSA's Dec 2 advisory does not ask organizations to flag during inventory. No public weakness."
       },
       "quantum": {
         "status": "risk",
@@ -242,7 +248,7 @@
       "action": "A stopgap while you move to post-quantum, not a destination.",
       "sources": [
         "nsa",
-        "chr",
+        "cso",
         "ir"
       ],
       "uncertainty": {
@@ -474,7 +480,7 @@
     },
     {
       "date": "Dec 2, 2026",
-      "text": "NSA, CISA and ONCD advise immediate acceleration; P-384 named as fallback",
+      "text": "NSA advises immediate acceleration; its inventory step flags elliptic curves other than P-384 and P-521",
       "source": "nsa",
       "affects": [
         "ecc256/classical",
@@ -537,18 +543,6 @@
       "years": 0.5,
       "source": "pq",
       "note": "A planning assumption, explicitly not a forecast, that a well-funded state could forge 256-bit elliptic-curve signatures by mid-2027."
-    },
-    {
-      "label": "NIST deprecation: after 2030",
-      "years": 4,
-      "source": "ir",
-      "note": "Quantum-vulnerable algorithms become deprecated under NIST IR 8547 after 2030, about 4 years from now."
-    },
-    {
-      "label": "NIST disallowance: after 2035",
-      "years": 9,
-      "source": "ir",
-      "note": "Quantum-vulnerable algorithms are disallowed under NIST standards after 2035, about 9 years from now."
     }
   ],
   "matchers": [
@@ -621,6 +615,26 @@
     {
       "pattern": "sha-?(2|224|256|384|512)|sha3",
       "id": "sha"
+    }
+  ],
+  "deadlines": [
+    {
+      "label": "Chrome P-256 CA cutoff",
+      "date": "2027-03-15",
+      "source": "chr",
+      "note": "Chrome stops trusting certificate authority keys on P-256."
+    },
+    {
+      "label": "NIST deprecation",
+      "date": "2031-01-01",
+      "source": "ir",
+      "note": "Quantum-vulnerable public-key algorithms deprecated after 2030 (NIST IR 8547)."
+    },
+    {
+      "label": "NIST disallowance",
+      "date": "2036-01-01",
+      "source": "ir",
+      "note": "Quantum-vulnerable public-key algorithms disallowed after 2035 (NIST IR 8547)."
     }
   ]
 }

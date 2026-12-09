@@ -46,7 +46,7 @@ h1{font-size:clamp(32px,4.8vw,52px)}
 </style>
 <header class="band top"><div class="wrap hero">
   <div>
-    <p class="kick">AI agent governance, post-quantum ready</p>
+    <p class="kick">AI agent governance, with a post-quantum risk outlook</p>
     <h1>Clear an AI agent to act, then see how long its cryptography will hold.</h1>
     <p class="dek">Paste an agent's signed credential. Agent Clearance checks it the way a gateway should, reads who answers for the agent, and rates the cryptography it is signed with. Every result becomes an advisory brief you can act on.</p>
     <div class="heroact"><a class="btn" href="#check">Run a clearance check</a><a class="btn alt" href="#advisory">Read the advisory brief</a></div>
@@ -126,7 +126,7 @@ code{overflow-wrap:anywhere;font-size:13.5px}
     <ol class="stamps" id="stamps"></ol>
     <div id="chain"></div>
     <div class="crypto"><h3>Cryptography outlook</h3><div id="crypto"></div>
-      <p class="finding"><b>Finding.</b> The open credential standard this tool implements (draft 1.0) makes ES256, ECDSA on the P-256 curve, its one mandatory signature algorithm and names no other, post-quantum or classical; its reference verifier accepts ES256 only. The Algorithm Survival Tracker rates 256-bit elliptic curves at risk after the NSA's December 2026 advisory and Chrome's P-256 CA cutoff of March 15, 2027. A credential can verify today and still rest on cryptography with a short runway.</p>
+      <p class="finding"><b>Finding.</b> The open credential standard this tool implements (draft 1.0) makes ES256, ECDSA on the P-256 curve, its one mandatory signature algorithm and names no other, post-quantum or classical; its reference verifier accepts ES256 only. The Algorithm Survival Tracker rates 256-bit elliptic curves at risk, graded as expert inference rather than confirmed: the NSA's December 2026 advisory asks organizations to flag elliptic curves other than P-384 or P-521 without naming P-256, and Chrome will distrust P-256 CA keys from March 15, 2027. A credential can verify today and still rest on cryptography with a short runway.</p>
       <p class="note" id="hash"></p>
     </div>
   </div>
@@ -204,7 +204,7 @@ pre.rego{background:rgba(4,8,16,.85);border:1px solid var(--rule);border-radius:
   </div>
   <ul class="fnd" id="fnd"></ul>
   <div class="road" id="road"></div>
-  <div class="advact"><button class="btn" type="button" id="copy">Copy brief</button><a class="btn alt" href="../#contact">Book a review</a><span class="note" id="copied">Or write to ktaki@andrew.cmu.edu</span></div>
+  <div class="advact"><button class="btn" type="button" id="copy">Copy brief</button><a class="btn alt" href="https://www.linkedin.com/in/khadijatakicyber" target="_blank" rel="noopener">Book a review</a><span class="note" id="copied">Or message me on LinkedIn</span></div>
   <p class="note">The brief is generated from this check and the tracker's dated ratings. It is a starting point for a review, not a substitute for one.</p>
 </div></section>
 
@@ -265,7 +265,7 @@ tr.flag td{background:rgba(255,46,77,.1)}
     <p>The credential says who answers for the agent. Paste the agent's cryptographic bill of materials (CycloneDX CBOM) or a list of algorithm names to rate what it uses at run time, worst first. The advisory brief updates with it.</p>
     <textarea id="cb" spellcheck="false" aria-label="CBOM or algorithm list"></textarea>
     <div class="inline" style="margin-top:10px"><button class="btn" type="button" id="cbgo">Rate inventory</button><button class="btn alt" type="button" id="cbclr">Clear</button></div>
-    <p class="note">Opens with a sample inventory for illustration.</p>
+    <p class="note">Opens with a sample inventory for illustration. The sample is not added to the advisory brief; paste and rate your own inventory to include it.</p>
   </div>
   <div>
     <p style="font-weight:700;margin-top:0" id="cbsum"></p>
@@ -295,7 +295,7 @@ tr.flag td{background:rgba(255,46,77,.1)}
     <div class="card" style="--c:var(--weak)"><h3>Post-quantum readiness assessment</h3><p>Where your cryptography is, how worried to be, and in what order to move.</p><ul><li>CBOM inventory and evidence-graded ratings</li><li>Mosca timing for the data each system protects</li><li>A worst-first migration list tied to NIST and CNSA 2.0 dates</li></ul></div>
     <div class="card" style="--c:var(--red)"><h3>AI governance roadmap</h3><p>Accountability that survives staff changes, audits and incidents.</p><ul><li>Owner and manager records for every agent</li><li>Risk classification and human-in-the-loop controls</li><li>A Now, Next, Later plan your leadership can sign off</li></ul></div>
   </div>
-  <div class="svcfoot"><a class="btn" href="../#contact">Book a review</a><span class="note">ktaki@andrew.cmu.edu</span></div>
+  <div class="svcfoot"><a class="btn" href="https://www.linkedin.com/in/khadijatakicyber" target="_blank" rel="noopener">Book a review</a><span class="note">Message me on LinkedIn</span></div>
 </div></section>
 
 <style>
@@ -306,7 +306,7 @@ tr.flag td{background:rgba(255,46,77,.1)}
 <section class="band conf" id="conformance"><div class="wrap two">
   <div>
     <h2>Conformance, checked in the open</h2>
-    <p>The verifier and revocation caller behind this page pass the credential standard's own conformance suite (draft 1.0): all 81 verifier cases and all 74 caller cases, run with the suite's own runner. Run the bundled cases here to see it for yourself.</p>
+    <p>The verifier and revocation caller behind this page pass the credential standard's own conformance suite (draft 1.0): all 81 verifier cases and all 74 caller cases (the 41 caller vectors plus the 33 responder answers checked from the caller's side), run with the suite's own runner. Run the same 155 cases here to see it for yourself.</p>
     <button class="btn" type="button" id="run">Run the test cases in this browser</button>
   </div>
   <div>
@@ -324,14 +324,14 @@ tr.flag td{background:rgba(255,46,77,.1)}
   <ul>
     <li>Credential format: an open draft standard for signed AI agent credentials and their revocation check <span class="note">draft 1.0</span></li>
     <li><a href="../algorithm-survival-tracker/">Algorithm Survival Tracker</a> <span class="note">ratings as of <span id="asof"></span>, with their own dated sources</span></li>
-    <li>Test credentials and test key: that standard's conformance suite, Apache License 2.0 (<a href="vectors/LICENSE">licence</a>). The verifier on this page is an independent implementation that follows the structure of that suite's reference implementation.</li>
+    <li>Test credentials and test key: that standard's conformance suite, Apache License 2.0 (<a href="vectors/LICENSE.txt">licence</a>). The verifier on this page is an independent implementation that follows the structure of that suite's reference implementation.</li>
     <li><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a> and the ML-DSA standard define the post-quantum algorithms a later version of the standard could adopt.</li>
   </ul>
   <p class="note" style="margin-top:16px">Agent Clearance is designed and built by Khadija Taki: the verifier, policy gate, decision log, advisory brief and cryptography ratings. A research prototype, not a production gateway or security advice. Business context values in the examples are fictional test data.</p>
 </div></footer>
 
 <script src="js/scanner.js"></script>
-<script src="js/passport.js"></script>
+<script src="js/verifier.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -417,16 +417,18 @@ function keyAlg(k){
   if(k.kty==='EC')return k.crv==='P-256'?'ECDSA P-256':k.crv==='P-384'?'ECDSA P-384':k.crv==='P-521'?'ECDSA P-521':'EC '+(k.crv||'unknown curve');
   if(k.kty==='OKP')return k.crv||'OKP';if(k.kty==='RSA')return 'RSA';if(/ML-DSA/i.test(k.alg||''))return k.alg;return k.kty||null;
 }
-let CRYPTO=[];
+let CRYPTO=[],SIGALG=null,INV_USER=false;
 function rateRow(label,detail,name){
   const h=AST.scan(name,D).hits[0];if(!h){CRYPTO.push({label,rank:-1});return `<div class="cr"><span><b>${esc(label)}</b><br><span class="ev">${esc(detail)}: not in the tracker</span></span><span class="lamp">unrated</span><span></span></div>`}
   const a=h.algorithm;CRYPTO.push({label,rank:h.rank,a});return `<div class="cr"><span><b>${esc(label)}</b><br><span class="ev">${esc(detail)}, rated as ${esc(a.name)}. ${esc(AST.shortAction(a))}</span></span><span>${lamp(a.classical.status)}<br><span class="ev">Classical / AI</span></span><span class="q">${lamp(a.quantum.status)}<br><span class="ev">Quantum</span></span></div>`;
 }
 function renderCrypto(res,jwks){
   CRYPTO=[];const rows=[];const hdr=res.header;
-  rows.push(rateRow('Credential signature',hdr&&hdr.alg?`${hdr.alg} (JWS)`:'ES256, the algorithm the standard requires','ECDSA-P256'));
+  const alg=hdr&&typeof hdr.alg==='string'?hdr.alg:null;SIGALG=alg;
+  if(alg)rows.push(rateRow('Credential signature',`${alg} (JWS header)`,{ES256:'ECDSA-P256',ES384:'ECDSA-P384',ES512:'ECDSA-P521',EdDSA:'Ed25519'}[alg]||alg));
+  else{CRYPTO.push({label:'Credential signature',rank:-1});rows.push('<div class="cr"><span><b>Credential signature</b><br><span class="ev">The credential could not be read, so its signing algorithm is unknown and is not rated.</span></span><span class="lamp">unknown</span><span></span></div>')}
   ((jwks&&jwks.keys)||[]).forEach(k=>{const n=keyAlg(k);if(n)rows.push(rateRow(`Issuer key "${k.kid||'no kid'}"`,`${k.kty||''} ${k.crv||''} ${k.alg||''}`.trim(),n))});
-  rows.push(rateRow('Content hash','SHA-256 over the RFC 8785 canonical form','SHA-256'));
+  if(res.contentHash)rows.push(rateRow('Content hash','SHA-256 over the RFC 8785 canonical form','SHA-256'));
   $('crypto').innerHTML=rows.join('');
   $('hash').textContent=res.contentHash?`Content hash (SHA-256, base64url): ${res.contentHash}`:'';
 }
@@ -476,7 +478,8 @@ const LEVEL=[['Low','var(--safe)',22],['Moderate','var(--watch)',55],['High','va
 function advise(){
   const res=LAST;if(!res||!D)return;
   const p=res.passport,ok=res.outcome==='accept',ctx=p&&p.business_context?readCtx(p):null;
-  const cr=Math.max(-1,...CRYPTO.map(c=>c.rank),...INV.map(h=>h.rank));
+  const inv=INV_USER&&p?INV:[];
+  const cr=Math.max(-1,...CRYPTO.map(c=>c.rank),...inv.map(h=>h.rank));
   const cryptoLvl=cr>=3?2:cr>=1?1:0;
   let gov=0;if(ctx){const R=['low','medium','high','critical'].indexOf(ctx.risk.value),A=['assistive','semi_automated','condition_based','event_triggered','fully_automated'].indexOf(ctx.auto.value),Hm=['full_user_control','user_guided','shared_control','ai_initiated_with_approval','fully_automated'].indexOf(ctx.hum.value);gov=(R>=2||A>=3||Hm>=4)?2:(R>=1||A>=1||Hm>=2)?1:0}else gov=2;
   const allowed=ok&&POL&&POL.allow,clr=allowed?0:res.outcome==='refetch'?1:2;
@@ -492,7 +495,8 @@ function advise(){
   if(ok&&POL)F_.push(`<b>Policy.</b> ${POL.allow?'Every rule passes under the current settings.':'Blocked. '+esc(POL.first)}`);
   if(UP)F_.push(`<b>Delegation.</b> An upstream agent directs this one and is ${esc(VERDICT[UP.outcome][0].toLowerCase())}. The chain is judged by its weakest link, so the upstream agent's risk counts too.`);
   let days=null;if(p&&p.valid_from&&p.valid_to){try{const w=(APV.ts(p.valid_to)-APV.ts(p.valid_from))/86400,age=(APV.ts($('now').value.trim())-APV.ts(p.valid_from))/86400;days=Math.round(w);F_.push(`<b>Record freshness.</b> The credential is valid for ${Math.round(w)} days, so its business context may be up to ${Math.max(0,Math.round(age))} days old at this check. A gateway cannot verify the issuer's records, only the signature over them.`)}catch(x){}}
-  F_.push(`<b>Cryptography.</b> The credential is signed with ES256 on P-256, rated at risk. The credential standard's current draft offers no post-quantum signature yet.${INV.length?` The agent's inventory has ${INV.filter(h=>h.rank>=3).length} of ${INV.length} algorithms at risk or broken.`:''}`);
+  const sig=CRYPTO.find(c=>c.label==='Credential signature'),ev=k=>esc(D.evidence[k].split(':')[0].replace(' or action','').toLowerCase()),st=k=>esc(D.statuses[k].label.toLowerCase());
+  F_.push(`<b>Cryptography.</b> `+(SIGALG&&sig&&sig.a?`The credential declares ${esc(SIGALG)} (${esc(sig.a.name)}), which the tracker rates ${st(sig.a.classical.status)} on classical and AI attack (${ev(sig.a.classical.evidence)}) and ${st(sig.a.quantum.status)} on quantum attack (${ev(sig.a.quantum.evidence)}).`:SIGALG?`The credential declares ${esc(SIGALG)}, which the tracker does not rate.`:'The credential could not be read, so its signing algorithm is unknown.')+` The credential standard's current draft names no post-quantum signature.${inv.length?` The inventory you rated has ${inv.filter(h=>h.rank>=3).length} of ${inv.length} algorithms at risk or broken.`:''}`);
   $('fnd').innerHTML=F_.map(x=>`<li>${x}</li>`).join('');
   const now=[],next=[],later=[];
   if(!ok){if(res.outcome==='refetch')now.push('Fetch the current credential once and re-run the check; deny if it still fails.');else if(res.step==='revocation')now.push('Keep the agent stopped until revocation clears; confirm the reason with the issuer.');else now.push('Do not let the agent act on this credential. Ask the issuer for a corrected, signed credential.');}
@@ -501,7 +505,7 @@ function advise(){
   if(UP&&UP.outcome!=='accept')now.push('Stop the delegation until the upstream agent is cleared.');
   if(days!==null&&days>30)now.push('Ask the issuer how often business context is refreshed, and keep validity windows to 30 days or less.');
   if(ctx&&gov===2)now.push('Add a human approval step for high-risk or highly autonomous actions.');
-  if(INV.some(h=>h.algorithm.id==='legacy'))now.push('Remove legacy algorithms (MD5, SHA-1, 3DES, RC4) from the agent.');
+  if(inv.some(h=>h.algorithm.id==='legacy'))now.push('Remove legacy algorithms (MD5, SHA-1, 3DES, RC4) from the agent.');
   next.push('Move CA chains on the issuer and responder off P-256 before Chrome’s March 15, 2027 cutoff.');
   next.push('Use hybrid key exchange (X25519 plus ML-KEM) on gateway and agent connections.');
   next.push('Record revision, state version and evaluation time with every decision, so a revocation can be reviewed, as the decision log on this page does.');
@@ -510,7 +514,7 @@ function advise(){
   later.push('Re-rate the agent’s CBOM each quarter against updated tracker ratings.');
   const ph=[['Now','next 90 days','var(--red)',now],['Next','during 2027','var(--weak)',next],['Later','before 2030','var(--cy)',later]];
   $('road').innerHTML=ph.map(x=>`<div class="phase" style="--c:${x[2]}"><h3>${x[0]}</h3><span class="when">${x[1]}</span><ul>${x[3].map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
-  advise.text=[`Agent Clearance advisory brief (${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})})`,$('advh').textContent,'',...g.map(x=>`${x[0]}: ${x[1]}`),'','Findings:',...[...$('fnd').querySelectorAll('li')].map(l=>'- '+l.textContent),'',...ph.flatMap(x=>[`${x[0]} (${x[1]}):`,...x[3].map(i=>'- '+i),'']),'Prepared with Agent Clearance by Khadija Taki. Contact: ktaki@andrew.cmu.edu'].join('\n');
+  advise.text=[`Agent Clearance advisory brief (${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})})`,$('advh').textContent,'',...g.map(x=>`${x[0]}: ${x[1]}`),'','Findings:',...[...$('fnd').querySelectorAll('li')].map(l=>'- '+l.textContent),'',...ph.flatMap(x=>[`${x[0]} (${x[1]}):`,...x[3].map(i=>'- '+i),'']),'Prepared with Agent Clearance by Khadija Taki. Contact: linkedin.com/in/khadijatakicyber'].join('\n');
 }
 
 
@@ -550,19 +554,19 @@ function rego(){
   'risk_rank := {"low": 0, "medium": 1, "high": 2, "critical": 3, "unassessed": 3}',
   'autonomy_rank := {"assistive": 0, "semi_automated": 1, "condition_based": 2, "event_triggered": 3, "fully_automated": 4}',
   'human_rank := {"full_user_control": 0, "user_guided": 1, "shared_control": 2, "ai_initiated_with_approval": 3, "fully_automated": 4}','',
-  'ctx := input.passport.business_context','',
+  'ctx := input.credential.business_context','',
   '# Absent or unrecognised values read as the most restrictive (credential standard, section 8.5).',
   'risk := object.get(risk_rank, object.get(ctx, ["risk_classification", "value"], "unassessed"), 3)',
   'autonomy := object.get(autonomy_rank, object.get(ctx, ["purpose", "autonomy_level"], ""), 4)',
   'human := object.get(human_rank, object.get(ctx, ["purpose", "human_involvement_level"], ""), 4)','',
   'allow if {','\tinput.revocation.revoked == false','\tcount(input.revocation.revoked_scopes) == 0',
   `\trisk <= ${S.r}`,`\tautonomy <= ${S.a}`,`\thuman <= ${S.h}`];
-  if(S.models)L.push('\tmodels_ok');if(S.host)L.push('\tinput.passport.issuance_class in {"owned", "proxy"}');if(S.data)L.push('\tdata_ok');if(S.pub)L.push('\tpeople_ok');if(S.chain)L.push('\tobject.get(input, "upstream_cleared", true) == true');
+  if(S.models)L.push('\tmodels_ok');if(S.host)L.push('\tinput.credential.issuance_class in {"owned", "proxy"}');if(S.data)L.push('\tdata_ok');if(S.pub)L.push('\tpeople_ok');if(S.chain)L.push('\tinput.upstream_cleared == true');
   L.push('}');
   if(S.models)L.push('','models_ok if {','\t"model" in object.get(ctx, ["composition", "complete"], [])','\tevery e in object.get(ctx, ["composition", "entries"], []) {','\t\tmodel_entry_ok(e)','\t}','}','','model_entry_ok(e) if e.kind != "model"','','model_entry_ok(e) if {','\te.kind == "model"',`\tobject.get(risk_rank, object.get(e, ["risk_classification", "value"], "unassessed"), 3) <= ${S.r}`,'}');
   if(S.data)L.push('','# An absent or empty list never passes, and an unrecognised value never satisfies the check.','data_ok if {','\tused := object.get(ctx, ["purpose", "data_used"], [])','\tcount(used) > 0','\tevery v in used {','\t\tv in {"public_info", "business_operational", "customer_interaction"}','\t}','}');
   if(S.pub)L.push('','people_ok if {','\taffected := object.get(ctx, ["purpose", "people_affected"], [])','\tcount(affected) > 0','\tevery v in affected {','\t\tv in {"internal_team", "external_partners", "specific_customer_groups"}','\t}','}');
-  if(S.chain)L.push('','# Delegation: run this same policy on the upstream agent\'s credential and pass its result as input.upstream_cleared.');
+  if(S.chain)L.push('','# Delegation: run this same policy on the upstream agent\'s credential and pass its result as input.upstream_cleared.','# Set it to true when no agent delegates to this one. A missing value denies, like every other missing value.');
   return L.join('\n');
 }
 function renderPolicy(){
@@ -626,21 +630,23 @@ async function record(inp){
     clearance:r.outcome,stopped_at:r.outcome==='accept'?null:r.step,policy:POL.na?'not_reached':POL.allow?'allowed':'blocked',upstream_subject:UP&&UP.passport?UP.passport.subject:null,
     revocation:{status:'error' in rv?null:rv.status??null,error:rv.error||null,revoked:ans?ans.revoked:null,state_version:ans?ans.state_version:null,evaluated_at:ans?ans.evaluated_at:null,reason:ans&&ans.reason?ans.reason:null}});
   const e=LOG[0];e.prev=LOG[1]?(LOG[1].hash||'unchained'):'genesis';e.hash=await entryHash(e);
-  LOG=LOG.slice(0,200);saveLog();renderLog();showChain();
+  LOG=LOG.slice(0,200);saveLog();if(RV)review(true);else renderLog();showChain();
 }
-let FLAGS=new Set();
+/* Review flags are keyed to each entry's hash, not its row, so new rows never move a flag. */
+let FLAGS=new Set(),RV=false;
+const key=e=>e.hash||`${e.recorded}|${e.check_time}`;
 function renderLog(){
   const tag=(t,c)=>`<span class="tag" style="--c:${c}">${esc(t)}</span>`;
   $('lg').innerHTML=LOG.map((e,i)=>{const d=e.policy==='allowed'?tag('Allowed','var(--safe)'):e.clearance!=='accept'?tag(VERDICT[e.clearance][0],e.clearance==='refetch'?'var(--weak)':'var(--red)'):tag('Blocked by policy','var(--red)');
     const rv=e.revocation||{};const ans=rv.error?esc(rv.error):rv.state_version!=null?`v${esc(rv.state_version)}, evaluated ${esc(rv.evaluated_at)}${rv.revoked===true?', revoked':''}`:rv.status!=null?`HTTP ${esc(rv.status)}`:'none';
-    return `<tr class="${FLAGS.has(i)?'flag':''}"><td data-l="Check time"><code>${esc(e.check_time)}</code></td><td data-l="Agent">${esc(e.agent||'unknown')}${e.upstream_subject?'<br><span class="note">delegated</span>':''}</td><td data-l="Revision">${esc(e.revision??'-')}</td><td data-l="Decision">${d}${FLAGS.has(i)?'<br>'+tag('Review','var(--red)'):''}</td><td data-l="Revocation answer"><span class="note">${ans}</span></td><td data-l="Content hash"><code>${esc((e.content_hash||'-').slice(0,12))}</code></td></tr>`}).join('')||'<tr><td colspan="6" class="note">No decisions recorded yet.</td></tr>';
+    return `<tr class="${FLAGS.has(key(e))?'flag':''}"><td data-l="Check time"><code>${esc(e.check_time)}</code></td><td data-l="Agent">${esc(e.agent||'unknown')}${e.upstream_subject?'<br><span class="note">delegated</span>':''}</td><td data-l="Revision">${esc(e.revision??'-')}</td><td data-l="Decision">${d}${FLAGS.has(key(e))?'<br>'+tag('Review','var(--red)'):''}</td><td data-l="Revocation answer"><span class="note">${ans}</span></td><td data-l="Content hash"><code>${esc((e.content_hash||'-').slice(0,12))}</code></td></tr>`}).join('')||'<tr><td colspan="6" class="note">No decisions recorded yet.</td></tr>';
   $('lgn').textContent=`${LOG.length} decision${LOG.length===1?'':'s'} recorded in this browser.`;
 }
-function review(){
-  let at;try{at=APV.ts($('rvat').value.trim())}catch(x){$('rvout').textContent='Enter the revocation time as RFC 3339, for example 2026-10-15T14:00:00Z.';return}
-  const sub=$('rvs').value.trim();FLAGS=new Set();
-  LOG.forEach((e,i)=>{if(sub&&e.subject!==sub)return;if(e.policy!=='allowed')return;let t;try{t=APV.ts(e.check_time)}catch(x){return}if(t>=at)FLAGS.add(i)});
-  const stale=[...FLAGS].filter(i=>{const ev=LOG[i].revocation&&LOG[i].revocation.evaluated_at;try{return ev&&APV.ts(ev)<at}catch(x){return false}}).length;
+function review(auto){
+  let at;try{at=APV.ts($('rvat').value.trim())}catch(x){if(!auto){$('rvout').textContent='Enter the revocation time as RFC 3339, for example 2026-10-15T14:00:00Z.'}RV=false;renderLog();return}
+  RV=true;const sub=$('rvs').value.trim();FLAGS=new Set();const hits=[];
+  LOG.forEach(e=>{if(sub&&e.subject!==sub)return;if(e.policy!=='allowed')return;let t;try{t=APV.ts(e.check_time)}catch(x){return}if(t>=at){FLAGS.add(key(e));hits.push(e)}});
+  const stale=hits.filter(e=>{const ev=e.revocation&&e.revocation.evaluated_at;try{return ev&&APV.ts(ev)<at}catch(x){return false}}).length;
   $('rvout').textContent=FLAGS.size?`${FLAGS.size} decision${FLAGS.size===1?'':'s'} allowed this agent to act at or after the revocation time${stale?`; ${stale} relied on a revocation answer evaluated before it`:''}. Review what ${FLAGS.size===1?'it':'they'} did.`:'No allowed decisions for this agent at or after that time.';
   $('rvout').style.color=FLAGS.size?'var(--red)':'var(--safe)';renderLog();
 }
@@ -660,7 +666,7 @@ async function check(e){
   if(LAST.passport&&LAST.passport.subject&&!$('rvs').value)$('rvs').value=LAST.passport.subject;
 }
 const SAMPLE=JSON.stringify({bomFormat:'CycloneDX',specVersion:'1.6',components:['ES256','TLS_AES_128_GCM_SHA256','X25519','RSA-2048','ML-KEM-768','SHA-256'].map(n=>({type:'cryptographic-asset',name:n}))},null,2);
-function rateInv(){const t=$('cb').value.trim(),r=AST.scan(t,D),h=r.hits;INV=h;
+function rateInv(){const t=$('cb').value.trim(),r=AST.scan(t,D),h=r.hits;INV=h;INV_USER=h.length>0&&t!==SAMPLE.trim();
   $('cbsum').textContent=h.length?`${h.length} matched; ${h.filter(x=>x.rank>=3).length} at risk or broken.`:(t?'No known algorithms found.':'Paste an inventory and press Rate.');
   $('cbum').textContent=r.unmatched.length?`Not recognised: ${r.unmatched.slice(0,8).join(', ')}`:'';
   $('cbr').innerHTML=h.map(x=>`<tr><td data-l="Entry"><code>${esc(x.entry)}</code><br><span class="note">${esc(x.algorithm.name)}</span></td><td data-l="Classical / AI">${lamp(x.algorithm.classical.status)}</td><td data-l="Quantum">${lamp(x.algorithm.quantum.status)}</td><td data-l="Do next">${esc(AST.shortAction(x.algorithm))}</td></tr>`).join('');advise()}
@@ -681,15 +687,18 @@ $('run').addEventListener('click',runVectors);
 ['mr','ma','mh','rmod','rhost','rchain','rdata','rpub'].forEach(id=>$(id).addEventListener('change',()=>{renderPolicy();advise()}));
 $('up').addEventListener('change',()=>{$('upbox').hidden=$('up').value!=='paste';if($('up').value!=='paste')check()});
 $('cprego').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('rego').textContent);$('cpregon').textContent='Policy copied. Paste it into the OPA Rego Playground or your policy engine.'}catch(x){$('cpregon').textContent='Copy is blocked here; select the policy text instead.'}});
-$('rvgo').addEventListener('click',review);
+$('rvgo').addEventListener('click',()=>review(false));
+['rvat','rvs'].forEach(id=>$(id).addEventListener('input',()=>{if(RV){RV=false;FLAGS=new Set();$('rvout').textContent='';renderLog()}}));
 $('lgcp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(LOG,null,2));$('lgn').textContent='Log copied as JSON.'}catch(x){$('lgn').textContent='Copy is blocked here.'}});
 $('lgdl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(LOG,null,2)],{type:'application/json'}));a.download='agent-clearance-log.json';document.body.appendChild(a);a.click();a.remove()}catch(x){$('lgn').textContent='Download is blocked here; use Copy instead.'}});
-$('lgclr').addEventListener('click',()=>{LOG=[];FLAGS=new Set();saveLog();renderLog();$('rvout').textContent='';showChain()});
+$('lgclr').addEventListener('click',()=>{LOG=[];FLAGS=new Set();RV=false;saveLog();renderLog();$('rvout').textContent='';showChain()});
 $('vchain').addEventListener('click',showChain);$('tamper').addEventListener('click',tamperTest);
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(advise.text||'');$('copied').textContent='Brief copied. Or write to ktaki@andrew.cmu.edu'}catch(x){$('copied').textContent='Copy is blocked here; select the brief text instead. ktaki@andrew.cmu.edu'}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(advise.text||'');$('copied').textContent='Brief copied. Or message me on LinkedIn.'}catch(x){$('copied').textContent='Copy is blocked here; select the brief text instead.'}});
 const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
 Promise.all([getJ('data/algorithms.json'),getJ('vectors/passport-verification.json'),getJ('vectors/revocation-check.json'),getJ('vectors/jwks.json'),getJ('samples/agents.json')]).then(([d,pv,rc,jk,sa])=>{
-  D=d;PV=pv.vectors;JWKS=jk;ISS=pv.issuer;CVEC=rc.caller;SAMP=sa;
+  D=d;PV=pv.vectors;JWKS=jk;ISS=pv.issuer;SAMP=sa;
+  /* The suite's caller cases: the 41 caller vectors, then each of the 33 responder answers as a caller sees it (run.py, caller_cases). */
+  CVEC=rc.caller.concat(rc.responder.map(v=>({id:v.id+'-caller',input:{holds_passport:v.caller.holds_passport,previously_applied:null,received:v.expected_response},expected:{outcome:v.caller.outcome}})));
   $('asof').textContent=new Date(D.asOf+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   const og=`<optgroup label="Sample agents (fictional)">${SAMP.agents.map(a=>`<option value="${a.id}">${esc(a.label)}</option>`).join('')}</optgroup><optgroup label="Standard test cases">${EXAMPLES.map(([id,l])=>`<option value="${id}">${id}: ${esc(l)}</option>`).join('')}</optgroup>`;
   $('ex').innerHTML=og;$('ex').value='A2';
@@ -800,7 +809,7 @@ if(!prefReduce){
   /* Verdict flash when it changes. */
   const vw=document.getElementById('vw');if(vw)new MutationObserver(()=>{vw.classList.remove('fx-flash');void vw.offsetWidth;vw.classList.add('fx-flash')}).observe(vw,{childList:true,characterData:true,subtree:true});
   /* Count up whole-number key figures once. */
-  const countUp=()=>document.querySelectorAll('.fg b,.big').forEach(el=>{if(el.dataset.cu)return;const m=/^(\d+)(.*)$/.exec(el.textContent.trim());if(!m||+m[1]>500)return;el.dataset.cu='1';const end=+m[1],rest=m[2],t0=performance.now();const tick=t=>{const f=Math.min(1,(t-t0)/900);el.textContent=Math.round(end*(1-Math.pow(1-f,3)))+rest;if(f<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+  const countUp=()=>document.querySelectorAll('.fg b,.big').forEach(el=>{if(el.dataset.cu)return;const m=/^(\d+)(.*)$/.exec(el.textContent.trim());if(!m||+m[1]>500)return;el.dataset.cu='1';const end=+m[1],rest=m[2],final=end+rest;let t0=null,mine=null;const tick=t=>{if(mine!==null&&el.textContent!==mine)return;if(t0===null)t0=t;const f=Math.max(0,Math.min(1,(t-t0)/900));mine=Math.max(0,Math.min(end,Math.round(end*(1-Math.pow(1-f,3)))))+rest;el.textContent=f<1?mine:final;if(f<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
   new MutationObserver(countUp).observe(document.body,{childList:true,subtree:true});countUp();
 }
 }

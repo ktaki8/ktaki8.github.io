@@ -269,6 +269,10 @@ td code{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
 .seg input{accent-color:var(--accent);margin:0}
 .code{margin:0;max-height:560px;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:12.5px/1.6 var(--mono);color:var(--ink);white-space:pre;tab-size:2}
 .code:focus-visible{outline-offset:2px}
+.dl{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.dl ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.dl li{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px}
+.dl li .mono{color:var(--mute);font-size:12px}
 .diff{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .diff li{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--mute)}
 .diff b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
@@ -284,14 +288,15 @@ td code{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
     <p class="intro">If the years your data must stay secret (X) plus the years your migration takes (Y) exceed the years until the attack is real (Z), data encrypted today is already exposed to harvest now, decrypt later.</p>
     <div class="ctl"><label for="x">X: data must stay secret <output id="xo"></output></label><input id="x" type="range" min="0" max="30" value="10"></div>
     <div class="ctl"><label for="y">Y: migration will take <output id="yo"></output></label><input id="y" type="range" min="0" max="15" value="5"></div>
-    <div class="ctl"><label for="z">Z: years until the threat <output id="zo"></output></label><input id="z" type="range" min="0" max="20" step="0.5" value="4"></div>
-    <div class="pre" id="pre" role="group" aria-label="Threat horizon presets"></div>
+    <div class="ctl"><label for="z">Z: your estimate of years until the threat <output id="zo"></output></label><input id="z" type="range" min="0" max="20" step="0.5" value="4"></div>
+    <div class="pre" id="pre" role="group" aria-label="Threat assumption presets"></div>
   </div>
   <div class="out" aria-live="polite">
     <div class="verdict" id="vd"></div>
     <p id="vt"></p>
     <div class="bars" id="bars"></div>
     <p class="note" id="zn"></p>
+    <div class="dl"><p class="eyebrow">Policy deadlines: will your migration (Y) finish in time?</p><ul id="dl"></ul><p class="note">These are compliance dates, not estimates of when an attack arrives, so they are checked against Y alone, not used as Z.</p></div>
   </div>
 </div></section>
 
@@ -596,7 +601,8 @@ const mosca=()=>{const x=+$('x').value,y=+$('y').value,z=+$('z').value,g=x+y-z,l
 $('vd').textContent=late?`${yr(g)} late`:g===0?'Zero margin':`${yr(-g)} spare`;$('vd').style.color=late?'var(--risk)':'var(--safe)';
 $('vt').textContent=late?`Data you encrypt today with a vulnerable algorithm must stay secret until ${yr(x+y)} from now, but the threat arrives in ${yr(z)}. Start with key exchange, since recorded traffic is the exposure.`:'Your secrecy window plus migration time ends before the threat arrives. Keep the timeline honest: Y is usually underestimated.';
 const m=Math.max(x+y,z,1);$('bars').innerHTML=[['X + Y: exposure',x+y,late?'var(--risk)':'var(--ink)'],['Z: threat',z,'var(--mute)']].map(b=>`<div class="br"><span>${b[0]}</span><div class="tk"><div style="width:${b[1]/m*100}%;background:${b[2]}"></div></div><b>${b[1]} yr</b></div>`).join('');
-const p=P.find(q=>q.years===z);document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',String(!!p&&P[b.dataset.i]===p)));$('zn').innerHTML=p?`${esc(p.note)} Source <a class="sref" href="#src-${p.source}">[${num(p.source)}]</a>.`:'Custom threat horizon. Use a preset to anchor Z to a published date.'};
+const p=P.find(q=>q.years===z);document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',String(!!p&&P[b.dataset.i]===p)));$('zn').innerHTML=p?`${esc(p.note)} Source <a class="sref" href="#src-${p.source}">[${num(p.source)}]</a>.`:'Custom threat estimate. No published forecast gives a firm date for this threat, so Z is your own assumption.';
+  const done=new Date(Date.parse(D.asOf+'T12:00:00Z')+y*365.25*864e5);$('dl').innerHTML=(D.deadlines||[]).map(k=>{const due=new Date(k.date+'T00:00:00Z'),ok=done<=due,gap=Math.abs((due-done)/(365.25*864e5));return `<li><span>${esc(k.label)} <span class="mono">${due.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</span> <a class="sref" href="#src-${k.source}">[${num(k.source)}]</a></span>${chip(ok?'safe':'risk').replace(S[ok?'safe':'risk'].label,ok?(gap<0.1?'On time':`${gap.toFixed(1)} yr to spare`):`${gap.toFixed(1)} yr late`)}</li>`}).join('')};
 ['x','y','z'].forEach(i=>$(i).addEventListener('input',mosca));
 $('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('z').value=P[b.dataset.i].years;mosca()});
 mosca();

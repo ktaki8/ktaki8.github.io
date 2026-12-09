@@ -9,7 +9,7 @@
 'use strict';
 const path = require('path');
 const readline = require('readline');
-const APV = require(path.join(__dirname, '..', 'js', 'passport.js'));
+const APV = require(path.join(__dirname, '..', 'js', 'verifier.js'));
 
 async function handle(msg) {
   if (msg.role === 'verifier') {

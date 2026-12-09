@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const { webcrypto } = require('crypto');
 const subtle = webcrypto.subtle;
-const APV = require('../js/passport.js');
+const APV = require('../js/verifier.js');
 
 const ISSUER = 'https://issuer.agent-clearance.example';
 const IDP = 'https://login.agent-clearance.example/tenant-7';
