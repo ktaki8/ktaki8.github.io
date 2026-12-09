@@ -1,0 +1,730 @@
+{
+  "note": "Fictional sample agents for Agent Clearance, signed with this project’s ES256 test key. Not real organisations or people.",
+  "issuer": "https://issuer.agent-clearance.example",
+  "check_time": "2026-12-09T12:00:00Z",
+  "jwks": {
+    "keys": [
+      {
+        "kid": "ac-2026-12",
+        "alg": "ES256",
+        "use": "sig",
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "bkSa-BGzu6UlbOQ20EZpdJ7RwnjxuEuc-PGvvdvyo0g",
+        "y": "i7HIHExbvMdFjkfg2JrtlZTzj8jLOFNeT9Vll7QUvlo"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "A1",
+      "label": "IT ticket triage (low risk)",
+      "credential": {
+        "schema_version": "1",
+        "subject": "a1f0c3e2b7d94e1a",
+        "subject_type": "agent",
+        "issuer": "https://issuer.agent-clearance.example",
+        "issuance_class": "owned",
+        "revision": 1,
+        "name": "IT ticket triage assistant",
+        "description": "Suggests categories and owners for internal IT tickets.",
+        "issued_at": "2026-12-01T09:00:00Z",
+        "valid_from": "2026-12-01T00:00:00Z",
+        "valid_to": "2027-02-28T00:00:00Z",
+        "status": {
+          "revocation_check": {
+            "uri": "https://issuer.agent-clearance.example/revocation?subject={subject}"
+          }
+        },
+        "bindings": [
+          {
+            "authority": {
+              "id": "https://login.agent-clearance.example/tenant-7",
+              "name": "Example workforce IdP"
+            },
+            "identifier": "agent-it-triage",
+            "type": "agent_id"
+          }
+        ],
+        "business_context": {
+          "accountable": [
+            {
+              "role": "owner",
+              "principal": "urn:agent-clearance:principal:p-it-dir",
+              "name": "IT Service Director"
+            },
+            {
+              "role": "manager",
+              "principal": "urn:agent-clearance:principal:p-it-ops",
+              "name": "Service Desk Operations Team"
+            }
+          ],
+          "org_unit": {
+            "id": "urn:agent-clearance:org:it",
+            "name": "IT Services"
+          },
+          "vendor": {
+            "entity": "urn:agent-clearance:vendor:v-int",
+            "name": "Internal platform team"
+          },
+          "purpose": {
+            "intended_outcome": "efficiency_boost",
+            "usage_area": [
+              "it_security",
+              "internal_operations"
+            ],
+            "output_type": [
+              "recommendations"
+            ],
+            "people_affected": [
+              "internal_team"
+            ],
+            "data_used": [
+              "business_operational"
+            ],
+            "interaction_type": "user_facing_recommendations",
+            "human_involvement_level": "user_guided",
+            "autonomy_level": "assistive",
+            "additional_details": "Routes internal IT tickets; a person confirms every assignment."
+          },
+          "composition": {
+            "entries": [
+              {
+                "id": "urn:agent-clearance:component:m-small",
+                "kind": "model",
+                "name": "example-small-model",
+                "vendor": {
+                  "entity": "urn:agent-clearance:vendor:v-ml",
+                  "name": "Example model vendor"
+                },
+                "risk_classification": {
+                  "value": "low"
+                }
+              },
+              {
+                "id": "urn:agent-clearance:component:t-itsm",
+                "kind": "tool",
+                "name": "ticket system lookup"
+              }
+            ],
+            "complete": [
+              "model",
+              "tool"
+            ]
+          },
+          "risk_classification": {
+            "value": "low"
+          }
+        },
+        "signatures": [
+          {
+            "protected": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImFjLTIwMjYtMTIiLCJ0eXAiOiJKT1NFIn0",
+            "signature": "UvjI2rDr9sn2FwDWaNcT5b0mqpts4c3FmEP_NqHNiglbCdoE2iLU7l6iVNNVDRQZf6dO8e_tuYpKqE_54WxTtw"
+          }
+        ]
+      },
+      "revocation": {
+        "status": 200,
+        "body": {
+          "subject": "a1f0c3e2b7d94e1a",
+          "revoked": false,
+          "revoked_scopes": [],
+          "min_required_revision": 1,
+          "evaluated_at": "2026-12-09T05:00:00Z",
+          "state_version": 2
+        }
+      },
+      "expected": "accept"
+    },
+    {
+      "id": "A2",
+      "label": "Clinical notes summarizer (high risk, sensitive data)",
+      "credential": {
+        "schema_version": "1",
+        "subject": "b2e8d4a1c6f35b20",
+        "subject_type": "agent",
+        "issuer": "https://issuer.agent-clearance.example",
+        "issuance_class": "proxy",
+        "revision": 1,
+        "name": "Clinical notes summarizer",
+        "description": "Drafts visit summaries from clinician notes for review.",
+        "issued_at": "2026-12-01T09:00:00Z",
+        "valid_from": "2026-12-01T00:00:00Z",
+        "valid_to": "2027-02-28T00:00:00Z",
+        "status": {
+          "revocation_check": {
+            "uri": "https://issuer.agent-clearance.example/revocation?subject={subject}"
+          }
+        },
+        "bindings": [
+          {
+            "authority": {
+              "id": "https://login.agent-clearance.example/tenant-7",
+              "name": "Example workforce IdP"
+            },
+            "identifier": "agent-notes-sum",
+            "type": "agent_id"
+          }
+        ],
+        "business_context": {
+          "accountable": [
+            {
+              "role": "owner",
+              "principal": "urn:agent-clearance:principal:p-cmo",
+              "name": "Chief Medical Information Officer"
+            },
+            {
+              "role": "manager",
+              "principal": "urn:agent-clearance:principal:p-clin-ai",
+              "name": "Clinical AI Operations Team"
+            }
+          ],
+          "org_unit": {
+            "id": "urn:agent-clearance:org:clin",
+            "name": "Clinical Services"
+          },
+          "vendor": {
+            "entity": "urn:agent-clearance:vendor:v-health",
+            "name": "Example clinical AI vendor"
+          },
+          "purpose": {
+            "intended_outcome": "quality_enhancement",
+            "usage_area": [
+              "customer_services"
+            ],
+            "output_type": [
+              "insights_summaries",
+              "generated_content"
+            ],
+            "people_affected": [
+              "specific_customer_groups"
+            ],
+            "data_used": [
+              "sensitive_business",
+              "customer_interaction"
+            ],
+            "interaction_type": "background_support",
+            "human_involvement_level": "ai_initiated_with_approval",
+            "autonomy_level": "semi_automated",
+            "additional_details": "A clinician approves every summary before it enters the record."
+          },
+          "composition": {
+            "entries": [
+              {
+                "id": "urn:agent-clearance:component:m-med",
+                "kind": "model",
+                "name": "example-medical-model",
+                "vendor": {
+                  "entity": "urn:agent-clearance:vendor:v-ml",
+                  "name": "Example model vendor"
+                },
+                "risk_classification": {
+                  "value": "high"
+                }
+              },
+              {
+                "id": "urn:agent-clearance:component:t-ehr",
+                "kind": "tool",
+                "name": "records read access"
+              }
+            ],
+            "complete": [
+              "model"
+            ]
+          },
+          "risk_classification": {
+            "value": "high"
+          }
+        },
+        "signatures": [
+          {
+            "protected": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImFjLTIwMjYtMTIiLCJ0eXAiOiJKT1NFIn0",
+            "signature": "VinhdcLLPMo8lfEV-_Wzer2T_u7yi3QtaUZlD3A5eDBET3diSUmzttmYuwYlZ13IMlNWbJdIzBybFj6OY6E5KA"
+          }
+        ]
+      },
+      "revocation": {
+        "status": 200,
+        "body": {
+          "subject": "b2e8d4a1c6f35b20",
+          "revoked": false,
+          "revoked_scopes": [],
+          "min_required_revision": 1,
+          "evaluated_at": "2026-12-09T05:00:00Z",
+          "state_version": 2
+        }
+      },
+      "expected": "accept"
+    },
+    {
+      "id": "A3",
+      "label": "Autonomous payments agent (critical risk)",
+      "credential": {
+        "schema_version": "1",
+        "subject": "c3a9f1e7d2b86c31",
+        "subject_type": "agent",
+        "issuer": "https://issuer.agent-clearance.example",
+        "issuance_class": "owned",
+        "revision": 1,
+        "name": "Autonomous payments agent",
+        "description": "Schedules and releases supplier payments.",
+        "issued_at": "2026-12-01T09:00:00Z",
+        "valid_from": "2026-12-01T00:00:00Z",
+        "valid_to": "2027-02-28T00:00:00Z",
+        "status": {
+          "revocation_check": {
+            "uri": "https://issuer.agent-clearance.example/revocation?subject={subject}"
+          }
+        },
+        "bindings": [
+          {
+            "authority": {
+              "id": "https://login.agent-clearance.example/tenant-7",
+              "name": "Example workforce IdP"
+            },
+            "identifier": "agent-payments",
+            "type": "agent_id"
+          }
+        ],
+        "business_context": {
+          "accountable": [
+            {
+              "role": "owner",
+              "principal": "urn:agent-clearance:principal:p-cfo",
+              "name": "Chief Financial Officer"
+            },
+            {
+              "role": "manager",
+              "principal": "urn:agent-clearance:principal:p-treas",
+              "name": "Treasury Operations Team"
+            }
+          ],
+          "org_unit": {
+            "id": "urn:agent-clearance:org:fin",
+            "name": "Finance"
+          },
+          "vendor": {
+            "entity": "urn:agent-clearance:vendor:v-int",
+            "name": "Internal platform team"
+          },
+          "purpose": {
+            "intended_outcome": "task_automation",
+            "usage_area": [
+              "finance_accounting"
+            ],
+            "output_type": [
+              "automated_decisions",
+              "system_actions"
+            ],
+            "people_affected": [
+              "external_partners"
+            ],
+            "data_used": [
+              "business_operational",
+              "sensitive_business"
+            ],
+            "interaction_type": "no_direct_interaction",
+            "human_involvement_level": "fully_automated",
+            "autonomy_level": "fully_automated",
+            "additional_details": "Releases payments under a daily limit without per-payment approval."
+          },
+          "composition": {
+            "entries": [
+              {
+                "id": "urn:agent-clearance:component:m-large",
+                "kind": "model",
+                "name": "example-large-model",
+                "vendor": {
+                  "entity": "urn:agent-clearance:vendor:v-ml",
+                  "name": "Example model vendor"
+                },
+                "risk_classification": {
+                  "value": "high"
+                }
+              },
+              {
+                "id": "urn:agent-clearance:component:t-bank",
+                "kind": "tool",
+                "name": "payment rail API"
+              }
+            ],
+            "complete": [
+              "model",
+              "tool"
+            ]
+          },
+          "risk_classification": {
+            "value": "critical"
+          }
+        },
+        "signatures": [
+          {
+            "protected": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImFjLTIwMjYtMTIiLCJ0eXAiOiJKT1NFIn0",
+            "signature": "LTkPLPN-7JSIwL5_m1p3YXEf8B9XUXOGYOgKyVTOqPjudoPkYOLKZKiSTRkJnCYrdBhjxbDS2T_PWqrjcN1scQ"
+          }
+        ]
+      },
+      "revocation": {
+        "status": 200,
+        "body": {
+          "subject": "c3a9f1e7d2b86c31",
+          "revoked": false,
+          "revoked_scopes": [],
+          "min_required_revision": 1,
+          "evaluated_at": "2026-12-09T05:00:00Z",
+          "state_version": 2
+        }
+      },
+      "expected": "accept"
+    },
+    {
+      "id": "A4",
+      "label": "Procurement negotiator (revoked by governance)",
+      "credential": {
+        "schema_version": "1",
+        "subject": "d4b0a2f8e3c97d42",
+        "subject_type": "agent",
+        "issuer": "https://issuer.agent-clearance.example",
+        "issuance_class": "proxy",
+        "revision": 1,
+        "name": "Procurement negotiator",
+        "description": "Negotiates renewal terms with suppliers by email.",
+        "issued_at": "2026-12-01T09:00:00Z",
+        "valid_from": "2026-12-01T00:00:00Z",
+        "valid_to": "2027-02-28T00:00:00Z",
+        "status": {
+          "revocation_check": {
+            "uri": "https://issuer.agent-clearance.example/revocation?subject={subject}"
+          }
+        },
+        "bindings": [
+          {
+            "authority": {
+              "id": "https://login.agent-clearance.example/tenant-7",
+              "name": "Example workforce IdP"
+            },
+            "identifier": "agent-procure",
+            "type": "agent_id"
+          }
+        ],
+        "business_context": {
+          "accountable": [
+            {
+              "role": "owner",
+              "principal": "urn:agent-clearance:principal:p-cpo",
+              "name": "Chief Procurement Officer"
+            },
+            {
+              "role": "manager",
+              "principal": "urn:agent-clearance:principal:p-sourcing",
+              "name": "Strategic Sourcing Team"
+            }
+          ],
+          "org_unit": {
+            "id": "urn:agent-clearance:org:proc",
+            "name": "Procurement"
+          },
+          "vendor": {
+            "entity": "urn:agent-clearance:vendor:v-neg",
+            "name": "Example negotiation vendor"
+          },
+          "purpose": {
+            "intended_outcome": "task_automation",
+            "usage_area": [
+              "supply_chain",
+              "external_partner_ecosystem"
+            ],
+            "output_type": [
+              "generated_content",
+              "system_actions"
+            ],
+            "people_affected": [
+              "external_partners"
+            ],
+            "data_used": [
+              "business_operational"
+            ],
+            "interaction_type": "chat",
+            "human_involvement_level": "shared_control",
+            "autonomy_level": "event_triggered",
+            "additional_details": "Approval withdrawn after a contract-terms incident."
+          },
+          "composition": {
+            "entries": [
+              {
+                "id": "urn:agent-clearance:component:m-large",
+                "kind": "model",
+                "name": "example-large-model",
+                "vendor": {
+                  "entity": "urn:agent-clearance:vendor:v-ml",
+                  "name": "Example model vendor"
+                },
+                "risk_classification": {
+                  "value": "medium"
+                }
+              }
+            ],
+            "complete": [
+              "model"
+            ]
+          },
+          "risk_classification": {
+            "value": "medium"
+          }
+        },
+        "signatures": [
+          {
+            "protected": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImFjLTIwMjYtMTIiLCJ0eXAiOiJKT1NFIn0",
+            "signature": "pyCsqsili62PC_ohMvYuUj3wL80J940rvkisqpCBmIAAVMq3AHWoJQAc-88fw5Bt4ljr8HdP-SHvjgK9syJQSA"
+          }
+        ]
+      },
+      "revocation": {
+        "status": 200,
+        "body": {
+          "subject": "d4b0a2f8e3c97d42",
+          "revoked": true,
+          "revoked_scopes": [],
+          "min_required_revision": 1,
+          "evaluated_at": "2026-12-09T05:00:00Z",
+          "state_version": 4,
+          "reason": "governance_withdrawn"
+        }
+      },
+      "expected": "deny"
+    },
+    {
+      "id": "A5",
+      "label": "Public chat agent (gaps in its record)",
+      "credential": {
+        "schema_version": "1",
+        "subject": "e5c1b3a9f4d08e53",
+        "subject_type": "agent",
+        "issuer": "https://issuer.agent-clearance.example",
+        "revision": 1,
+        "name": "Public website chat agent",
+        "description": "Answers visitor questions on the public website.",
+        "issued_at": "2026-12-01T09:00:00Z",
+        "valid_from": "2026-12-01T00:00:00Z",
+        "valid_to": "2027-02-28T00:00:00Z",
+        "status": {
+          "revocation_check": {
+            "uri": "https://issuer.agent-clearance.example/revocation?subject={subject}"
+          }
+        },
+        "bindings": [
+          {
+            "authority": {
+              "id": "https://login.agent-clearance.example/tenant-7",
+              "name": "Example workforce IdP"
+            },
+            "identifier": "agent-web-chat",
+            "type": "agent_id"
+          }
+        ],
+        "business_context": {
+          "accountable": [
+            {
+              "role": "owner",
+              "principal": "urn:agent-clearance:principal:p-cxo",
+              "name": "Customer Experience Director"
+            },
+            {
+              "role": "manager",
+              "principal": "urn:agent-clearance:principal:p-digital",
+              "name": "Digital Channels Team"
+            }
+          ],
+          "org_unit": {
+            "id": "urn:agent-clearance:org:cx",
+            "name": "Customer Experience"
+          },
+          "vendor": {
+            "entity": "urn:agent-clearance:vendor:v-chat",
+            "name": "Example chat vendor"
+          },
+          "purpose": {
+            "intended_outcome": "customer_experience",
+            "usage_area": [
+              "customer_services"
+            ],
+            "output_type": [
+              "generated_content"
+            ],
+            "people_affected": [
+              "public"
+            ],
+            "interaction_type": "chat",
+            "human_involvement_level": "shared_control",
+            "autonomy_level": "condition_based",
+            "additional_details": "Data used and hosting are not yet recorded."
+          },
+          "composition": {
+            "entries": [
+              {
+                "id": "urn:agent-clearance:component:m-chat",
+                "kind": "model",
+                "name": "example-chat-model",
+                "vendor": {
+                  "entity": "urn:agent-clearance:vendor:v-ml",
+                  "name": "Example model vendor"
+                },
+                "risk_classification": {
+                  "value": "medium"
+                }
+              },
+              {
+                "id": "urn:agent-clearance:component:t-kb",
+                "kind": "tool",
+                "name": "knowledge base search"
+              }
+            ],
+            "complete": [
+              "tool"
+            ]
+          },
+          "risk_classification": {
+            "value": "medium"
+          }
+        },
+        "signatures": [
+          {
+            "protected": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImFjLTIwMjYtMTIiLCJ0eXAiOiJKT1NFIn0",
+            "signature": "I8Sd4jHvVG-6qkt-hoUoeazgTjQU-93DEz84f7Vo9-TLT6qd5MACTQIRsKtcErwxPaMF7Rn-GBaYtXjY2l9-jg"
+          }
+        ]
+      },
+      "revocation": {
+        "status": 200,
+        "body": {
+          "subject": "e5c1b3a9f4d08e53",
+          "revoked": false,
+          "revoked_scopes": [],
+          "min_required_revision": 1,
+          "evaluated_at": "2026-12-09T05:00:00Z",
+          "state_version": 2
+        }
+      },
+      "expected": "accept"
+    },
+    {
+      "id": "A6",
+      "label": "Workflow orchestrator (delegates to others)",
+      "credential": {
+        "schema_version": "1",
+        "subject": "f6d2c4b0a5e19f64",
+        "subject_type": "agent",
+        "issuer": "https://issuer.agent-clearance.example",
+        "issuance_class": "owned",
+        "revision": 1,
+        "name": "Workflow orchestrator",
+        "description": "Plans multi-step work and hands tasks to other agents.",
+        "issued_at": "2026-12-01T09:00:00Z",
+        "valid_from": "2026-12-01T00:00:00Z",
+        "valid_to": "2027-02-28T00:00:00Z",
+        "status": {
+          "revocation_check": {
+            "uri": "https://issuer.agent-clearance.example/revocation?subject={subject}"
+          }
+        },
+        "bindings": [
+          {
+            "authority": {
+              "id": "https://login.agent-clearance.example/tenant-7",
+              "name": "Example workforce IdP"
+            },
+            "identifier": "agent-orchestrator",
+            "type": "agent_id"
+          }
+        ],
+        "business_context": {
+          "accountable": [
+            {
+              "role": "owner",
+              "principal": "urn:agent-clearance:principal:p-coo",
+              "name": "Chief Operating Officer"
+            },
+            {
+              "role": "manager",
+              "principal": "urn:agent-clearance:principal:p-auto",
+              "name": "Automation Centre of Excellence"
+            }
+          ],
+          "org_unit": {
+            "id": "urn:agent-clearance:org:ops",
+            "name": "Operations"
+          },
+          "vendor": {
+            "entity": "urn:agent-clearance:vendor:v-int",
+            "name": "Internal platform team"
+          },
+          "purpose": {
+            "intended_outcome": "task_automation",
+            "usage_area": [
+              "internal_operations"
+            ],
+            "output_type": [
+              "system_actions"
+            ],
+            "people_affected": [
+              "internal_team"
+            ],
+            "data_used": [
+              "business_operational"
+            ],
+            "interaction_type": "no_direct_interaction",
+            "human_involvement_level": "ai_initiated_with_approval",
+            "autonomy_level": "event_triggered",
+            "additional_details": "Starts other agents when tickets or events arrive."
+          },
+          "composition": {
+            "entries": [
+              {
+                "id": "urn:agent-clearance:component:m-large",
+                "kind": "model",
+                "name": "example-large-model",
+                "vendor": {
+                  "entity": "urn:agent-clearance:vendor:v-ml",
+                  "name": "Example model vendor"
+                },
+                "risk_classification": {
+                  "value": "high"
+                }
+              },
+              {
+                "id": "urn:agent-clearance:component:t-queue",
+                "kind": "tool",
+                "name": "task queue"
+              }
+            ],
+            "complete": [
+              "model",
+              "tool"
+            ]
+          },
+          "risk_classification": {
+            "value": "high"
+          }
+        },
+        "signatures": [
+          {
+            "protected": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImFjLTIwMjYtMTIiLCJ0eXAiOiJKT1NFIn0",
+            "signature": "CkDKp8uOGG2_220D6RoGuKlw37i670Z-c7EBIBr_vxXQYb8hSFXE853lOvITD26TIbbnbXPpmeBJHtCEu9UA9A"
+          }
+        ]
+      },
+      "revocation": {
+        "status": 200,
+        "body": {
+          "subject": "f6d2c4b0a5e19f64",
+          "revoked": false,
+          "revoked_scopes": [],
+          "min_required_revision": 1,
+          "evaluated_at": "2026-12-09T05:00:00Z",
+          "state_version": 2
+        }
+      },
+      "expected": "accept"
+    }
+  ]
+}

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Clearance</title>
+<meta name="claude:search" content="Agent Clearance is a browser tool that checks whether an AI agent is cleared to act: it verifies the agent's signed credential in an open agent-credential format, reads its revocation answer and business context, and rates the cryptography the credential relies on. An animated fountain shows requests rising through six checkpoints, and an advisory brief turns the result into findings and a Now, Next, Later roadmap. Dark futuristic console styling.">
+<style>
+/* VOICE work: an advisory instrument for security and governance leaders
+   IDEA a clearance fountain: every request rises through six checkpoint rings and either clears the top or falls back
+   PICTURE the live fountain in the hero, then the verdict and checkpoints beside the inputs, then the advisory brief
+   COLOUR night ground, ice-blue ink, cyan and signal red, lamps green, yellow, orange, red
+   TYPE Chakra Petch for display, Inter for text, JetBrains Mono for documents
+   LAYOUT hero title left, fountain right; checkpoint two columns; advisory brief full width; stacks on phones */
+:root{--bg:#04060b;--ink:#e6eefc;--grey:#8b98b0;--rule:rgba(120,170,255,.16);--panel:rgba(10,16,28,.72);--red:#ff2e4d;--cy:#36e2ff;--safe:#21f0a0;--watch:#ffd23f;--weak:#ff9a3c;--risk:#ff2e4d;--broken:#ff6b8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-weight:700;letter-spacing:.01em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:12px}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.note{font-size:14px;color:var(--grey)}
+.lamp{display:inline-flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.lamp i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:10px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(32px,4.8vw,52px)}
+.kick{font-size:15px;color:var(--cy);font-weight:600;margin:0 0 12px}
+.dek{font-size:17px;max-width:60ch;margin:14px 0 0}
+.by{font-size:14px;color:var(--grey);margin-top:10px}
+.heroact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.heroact a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.fountain{position:relative;height:clamp(320px,40vw,430px);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,rgba(54,226,255,.16),transparent 60%),rgba(6,10,20,.6);border:1px solid var(--rule)}
+.fountain canvas{position:absolute;inset:0;width:100%;height:100%}
+.fstat{position:absolute;left:12px;top:10px;margin:0;font-size:13px;color:var(--grey);background:rgba(4,6,11,.72);border:1px solid var(--rule);border-radius:8px;padding:4px 10px;z-index:1}
+.fstat b{color:var(--ink)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.fountain{height:320px}}
+</style>
+<header class="band top"><div class="wrap hero">
+  <div>
+    <p class="kick">AI agent governance, post-quantum ready</p>
+    <h1>Clear an AI agent to act, then see how long its cryptography will hold.</h1>
+    <p class="dek">Paste an agent's signed credential. Agent Clearance checks it the way a gateway should, reads who answers for the agent, and rates the cryptography it is signed with. Every result becomes an advisory brief you can act on.</p>
+    <div class="heroact"><a class="btn" href="#check">Run a clearance check</a><a class="btn alt" href="#advisory">Read the advisory brief</a></div>
+    <p class="by">Designed and built by <a href="../">Khadija Taki</a>. Runs in your browser; only a live revocation call leaves it.</p>
+  </div>
+  <div class="fountain" id="ftn" role="img" aria-label="Requests rising through six checkpoints of the current clearance check">
+    <canvas id="fcv"></canvas>
+    <p class="fstat" id="fstat">Checking...</p>
+  </div>
+</div></header>
+
+<style>
+.check{border-top:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.fld{margin:0 0 14px}
+.fld>label,.fld>.lbl,.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+textarea,input[type=text],select{width:100%;font-size:16px;border:1px solid var(--rule);border-radius:8px;background:rgba(4,8,16,.8);padding:10px 12px}
+textarea{font:13.5px/1.45 "JetBrains Mono",ui-monospace,monospace;resize:vertical}
+#pp{min-height:250px}#jw{min-height:96px}#rb{min-height:120px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inline input[type=text]{flex:1 1 12em}
+.radio{display:flex;flex-wrap:wrap;gap:4px 16px;margin:2px 0 8px}
+.radio label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--cy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--cy);background:rgba(54,226,255,.08);color:var(--ink);font-weight:700;cursor:pointer}
+details.more{border-top:1px solid var(--rule);padding:6px 0}
+details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.verdict{border-radius:12px;padding:18px 20px}
+.vw{font-weight:700;font-size:clamp(44px,6vw,66px);line-height:1}
+.vwhy{margin:8px 0 0;font-size:16px}
+.stamps{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px}
+.stamps li{border-radius:10px;padding:8px 10px;font-size:14px}
+.stamps li b{display:flex;gap:8px;align-items:center;font-size:15px}
+.stamps li .mk{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;font-weight:800;color:#04060b;flex:none}
+.stamps li.ok .mk{background:var(--safe)}.stamps li.bad .mk{background:var(--red);color:#fff}.stamps li.wait .mk{background:var(--weak)}.stamps li.na .mk{background:rgba(255,255,255,.12);color:var(--grey)}
+.stamps li span{color:var(--grey);overflow-wrap:anywhere}
+.crypto{margin-top:22px}
+.crypto h3{font-size:19px;margin:0 0 6px}
+.cr{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.cr .ev{font-size:13px;color:var(--grey)}
+.finding{margin-top:12px;border-left:4px solid var(--red);padding:8px 12px;font-size:15px}
+code{overflow-wrap:anywhere;font-size:13.5px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.res{order:-1}.cr{grid-template-columns:minmax(0,1fr) auto}.cr .q{grid-column:2}}
+</style>
+<section class="band check" id="check"><div class="wrap cols">
+  <form id="f" autocomplete="off">
+    <h2>Clearance check</h2>
+    <div class="fld"><label for="ex">Start from an example</label>
+      <select id="ex"><option>Loading examples...</option></select>
+      <p class="note" style="margin:6px 0 0">Sample agents are fictional organisations, signed with this page's own test key. Standard test cases come from the credential standard's conformance suite.</p></div>
+    <div class="fld"><label for="pp">Agent credential (signed JSON)</label><textarea id="pp" spellcheck="false"></textarea></div>
+    <div class="fld row2">
+      <div><label for="iss" class="lbl">Trusted issuer</label><input type="text" id="iss" spellcheck="false"></div>
+      <div><label for="now" class="lbl">Check time (RFC 3339)</label><div class="inline"><input type="text" id="now" spellcheck="false"><button type="button" class="btn alt" id="nowb">Now</button></div></div>
+    </div>
+    <div class="fld"><label for="jw">Issuer's key set (JWKS), configured out of band</label><textarea id="jw" spellcheck="false"></textarea></div>
+    <details class="more" id="presd"><summary>Presenter identity (optional)</summary>
+      <div class="fld row2"><div><label for="pa" class="lbl">Authority it authenticated</label><input type="text" id="pa" placeholder="https://login.example.net/tenant-42" spellcheck="false"></div>
+      <div><label for="pi" class="lbl">Identifier</label><input type="text" id="pi" placeholder="4f1c9a2e-77b0" spellcheck="false"></div></div>
+      <label class="inline" style="min-height:44px"><input type="checkbox" id="pauth" checked> Authenticated by the gateway, not just claimed</label>
+    </details>
+    <details class="more" id="upd"><summary>Delegating agent (optional)</summary>
+      <p class="note" style="margin-top:0">When another agent directs this one, check it too. A chain is only as cleared, and as low-risk, as its weakest link.</p>
+      <div class="fld"><label for="up">Upstream agent</label><select id="up"><option value="">None</option></select></div>
+      <div class="fld" id="upbox" hidden><label for="upt">Upstream credential</label><textarea id="upt" spellcheck="false" style="min-height:140px"></textarea><p class="note">Checked with the same issuer, key set and time. Its revocation is called live; unable to ask means denied.</p></div>
+    </details>
+    <div class="fld"><span class="lbl">Revocation answer</span>
+      <div class="radio"><label><input type="radio" name="rm" value="paste" checked> Use the answer below</label><label><input type="radio" name="rm" value="live"> Call the issuer's endpoint live</label></div>
+      <div id="pastebox" class="row2" style="grid-template-columns:7em minmax(0,1fr)"><div><label for="rs" class="lbl">HTTP status</label><input type="text" id="rs" value="200"></div><div><label for="rb" class="lbl">Body</label><textarea id="rb" spellcheck="false"></textarea></div></div>
+      <p class="note" id="livenote" hidden>Calls the URI in the credential's status member, with a 3 second limit and no redirects. Unable to ask, including a browser CORS block, means denied.</p>
+    </div>
+    <div class="inline"><button class="btn" type="submit">Run clearance check</button><button class="btn alt" type="button" id="reset">Reload example</button></div>
+  </form>
+  <div class="res" aria-live="polite">
+    <div class="verdict"><div class="vw" id="vw">...</div><p class="vwhy" id="vwhy"></p></div>
+    <ol class="stamps" id="stamps"></ol>
+    <div id="chain"></div>
+    <div class="crypto"><h3>Cryptography outlook</h3><div id="crypto"></div>
+      <p class="finding"><b>Finding.</b> The open credential standard this tool implements (draft 1.0) makes ES256, ECDSA on the P-256 curve, its one mandatory signature algorithm and names no other, post-quantum or classical; its reference verifier accepts ES256 only. The Algorithm Survival Tracker rates 256-bit elliptic curves at risk after the NSA's December 2026 advisory and Chrome's P-256 CA cutoff of March 15, 2027. A credential can verify today and still rest on cryptography with a short runway.</p>
+      <p class="note" id="hash"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.pol{border-top:1px solid var(--rule)}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px;margin:14px 0}
+.pc label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:15px}
+.pd{font-family:"Chakra Petch",Inter,sans-serif;font-weight:700;font-size:clamp(38px,5vw,56px);line-height:1;text-shadow:0 0 22px currentColor}
+.pr{list-style:none;padding:0;margin:12px 0 0}
+.pr li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.pr li b{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;color:#04060b}
+.pr li.y b{background:var(--safe)}.pr li.n b{background:var(--red);color:#fff}.pr li.s b{background:rgba(255,255,255,.12);color:var(--grey)}
+pre.rego{background:rgba(4,8,16,.85);border:1px solid var(--rule);border-radius:10px;padding:12px;font-size:13px;line-height:1.45;max-height:330px;overflow:auto;margin:12px 0 8px;white-space:pre}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:15px;background:rgba(6,12,22,.75)}
+.chain .ar{color:var(--cy);font-weight:700}
+@media(max-width:900px){.pc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pol" id="policy"><div class="wrap two">
+  <div>
+    <h2>Policy gate</h2>
+    <p style="margin:0">Clearance says the agent may act at all. Your policy decides whether it may act here. It reads the agent's business context, and any value that is missing or unrecognised reads as its least favourable value, so it can only deny.</p>
+    <div class="pc">
+      <div><label for="mr">Highest risk allowed</label><select id="mr"><option value="0">low</option><option value="1">medium</option><option value="2" selected>high</option><option value="3">critical</option></select></div>
+      <div><label for="ma">Highest autonomy allowed</label><select id="ma"><option value="0">assistive</option><option value="1">semi automated</option><option value="2">condition based</option><option value="3" selected>event triggered</option><option value="4">fully automated</option></select></div>
+      <div><label for="mh">Least human involvement allowed</label><select id="mh"><option value="0">full user control</option><option value="1">user guided</option><option value="2">shared control</option><option value="3" selected>AI initiated with approval</option><option value="4">fully automated</option></select></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="rmod" checked> Every model is listed (composition complete) and within the risk limit</label>
+    <label class="chk"><input type="checkbox" id="rhost"> Hosting must be known (owned or proxy)</label>
+    <label class="chk"><input type="checkbox" id="rdata"> No sensitive data: data used must be stated and limited to public, operational or customer-interaction data</label>
+    <label class="chk"><input type="checkbox" id="rpub"> Not public-facing: people affected must be stated and limited to internal teams, partners or specific customer groups</label>
+    <label class="chk"><input type="checkbox" id="rchain" checked> A delegating agent must be cleared too</label>
+  </div>
+  <div>
+    <p class="note" style="margin:0 0 6px">Decision for this agent</p>
+    <div class="pd" id="pd">...</div>
+    <ul class="pr" id="pr"></ul>
+    <details class="more"><summary>Generated policy (Rego) for your policy engine</summary>
+      <pre class="rego" id="rego"></pre>
+      <div class="inline"><button class="btn alt" type="button" id="cprego">Copy policy</button><span class="note" id="cpregon">Generated from the settings above in OPA's Rego v1 syntax. Saved with the tool, with test files: the default policy passes 17 of 17 tests and the strict policy, with every rule on, passes 27 of 27 (OPA 1.23.0, December 9, 2026).</span></div>
+    </details>
+  </div>
+</div></section>
+
+<style>
+.adv{border-top:1px solid var(--rule);position:relative}
+.advhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.headline{font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.2;margin:6px 0 0;font-family:"Chakra Petch",Inter,sans-serif}
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gauge{border:1px solid var(--rule);border-radius:12px;padding:12px;background:rgba(6,12,22,.75)}
+.gauge span{display:block;font-size:13px;color:var(--grey)}
+.gauge b{display:block;font-family:"Chakra Petch",Inter,sans-serif;font-size:clamp(20px,2.2vw,26px);margin-top:2px}
+.meter{height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.fnd{margin:22px 0 0;padding-left:1.2em}
+.fnd li{margin-bottom:8px}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px;position:relative}
+.road::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:linear-gradient(90deg,var(--red),var(--weak),var(--cy));opacity:.7}
+.phase{position:relative;padding-top:40px}
+.phase::before{content:"";position:absolute;left:0;top:13px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--c);box-shadow:0 0 14px var(--c)}
+.phase h3{font-size:18px;margin:0;font-family:"Chakra Petch",Inter,sans-serif}
+.phase .when{font-size:13px;color:var(--grey)}
+.phase ul{padding-left:1.1em;margin:8px 0 0;font-size:15px}
+.phase li{margin-bottom:6px}
+.advact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+@media(max-width:820px){.advhead{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:minmax(0,1fr)}.road::before{left:8px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--red),var(--weak),var(--cy))}.phase{padding:0 0 0 34px}.phase::before{top:2px}}
+@media(max-width:520px){.gauges{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band adv" id="advisory"><div class="wrap">
+  <div class="advhead">
+    <div><h2>Advisory brief</h2><p class="headline" id="advh"></p></div>
+    <div class="gauges" id="gauges"></div>
+  </div>
+  <ul class="fnd" id="fnd"></ul>
+  <div class="road" id="road"></div>
+  <div class="advact"><button class="btn" type="button" id="copy">Copy brief</button><a class="btn alt" href="../#contact">Book a review</a><span class="note" id="copied">Or write to ktaki@andrew.cmu.edu</span></div>
+  <p class="note">The brief is generated from this check and the tracker's dated ratings. It is a starting point for a review, not a substitute for one.</p>
+</div></section>
+
+<style>
+.ctx{border-top:1px solid var(--rule)}
+.banner{border:1px solid var(--weak);border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:15px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.kv div{border-radius:10px;padding:12px 14px}
+.kv h3{font-size:14px;color:var(--grey);font-weight:600;margin:0 0 4px;font-family:Inter,sans-serif!important}
+.kv p{margin:0}
+.tbl{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:14px;font-weight:600;padding:8px 10px 8px 0;border-bottom:1px solid}
+td{padding:9px 10px 9px 0;vertical-align:top;border-bottom:1px solid}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--grey);text-align:left}}
+</style>
+<section class="band ctx" id="context"><div class="wrap">
+  <h2>Who answers for this agent</h2>
+  <div id="ctxbanner"></div>
+  <div class="kv" id="kv"></div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Component</th><th>Kind</th><th>Vendor</th><th>Risk as read</th></tr></thead><tbody id="comp"></tbody></table></div>
+  <p class="note" id="compnote"></p>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px)}
+#cb{min-height:170px}
+.big{font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.logs{border-top:1px solid var(--rule)}
+.logctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin:14px 0}
+.logctl label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+tr.flag td{background:rgba(255,46,77,.1)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+@media(max-width:820px){.logctl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band logs" id="log"><div class="wrap">
+  <h2>Decision log</h2>
+  <p style="max-width:75ch;margin:0">Every check is recorded with the evidence needed to review it later: the credential's revision and content hash, and the revocation answer's state version and evaluation time. Each entry is chained to the one before it by a SHA-256 hash, so editing, reordering or removing any past decision breaks the chain. When an agent is revoked, the review below finds every decision that let it act on an answer from before the revocation. The log stays in this browser.</p>
+  <div class="inline" style="margin-top:12px"><button class="btn" type="button" id="vchain">Verify chain</button><button class="btn alt" type="button" id="tamper">Run a tamper test</button></div>
+  <p id="chainout" style="font-weight:600;margin:10px 0 0"></p>
+  <p class="note" id="headout"></p>
+  <div class="logctl">
+    <div><label for="rvat">Revoked at (RFC 3339)</label><input type="text" id="rvat" spellcheck="false"></div>
+    <div><label for="rvs">Agent subject</label><input type="text" id="rvs" spellcheck="false"></div>
+    <button class="btn" type="button" id="rvgo">Review decisions</button>
+  </div>
+  <p id="rvout" style="font-weight:600"></p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Check time</th><th>Agent</th><th>Revision</th><th>Decision</th><th>Revocation answer</th><th>Content hash</th></tr></thead><tbody id="lg"></tbody></table></div>
+  <div class="inline" style="margin-top:12px"><button class="btn alt" type="button" id="lgcp">Copy log (JSON)</button><button class="btn alt" type="button" id="lgdl">Download log</button><button class="btn alt" type="button" id="lgclr">Clear log</button><span class="note" id="lgn"></span></div>
+</div></section>
+
+<section class="band" id="inventory"><div class="wrap two">
+  <div>
+    <h2>The agent's own cryptography</h2>
+    <p>The credential says who answers for the agent. Paste the agent's cryptographic bill of materials (CycloneDX CBOM) or a list of algorithm names to rate what it uses at run time, worst first. The advisory brief updates with it.</p>
+    <textarea id="cb" spellcheck="false" aria-label="CBOM or algorithm list"></textarea>
+    <div class="inline" style="margin-top:10px"><button class="btn" type="button" id="cbgo">Rate inventory</button><button class="btn alt" type="button" id="cbclr">Clear</button></div>
+    <p class="note">Opens with a sample inventory for illustration.</p>
+  </div>
+  <div>
+    <p style="font-weight:700;margin-top:0" id="cbsum"></p>
+    <p class="note" id="cbum"></p>
+    <div class="tbl"><table class="stack"><thead><tr><th>Entry</th><th>Classical / AI</th><th>Quantum</th><th>Do next</th></tr></thead><tbody id="cbr"></tbody></table></div>
+  </div>
+</div></section>
+
+<style>
+.svc{border-top:1px solid var(--rule)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.card{border:1px solid var(--rule);border-radius:14px;padding:18px;background:rgba(6,12,22,.75);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--cy);box-shadow:0 0 24px rgba(54,226,255,.18)}
+.card::after{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);opacity:.16}
+.card h3{font-size:20px;margin:0 0 6px;font-family:"Chakra Petch",Inter,sans-serif}
+.card p{margin:0 0 10px;font-size:15px}
+.card ul{margin:0;padding-left:1.1em;font-size:15px}
+.card li{margin-bottom:5px}
+.svcfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band svc" id="services"><div class="wrap">
+  <h2>Work with me</h2>
+  <p style="max-width:70ch;margin:0 0 14px">Advisory for organisations putting AI agents into production: how gateways decide which agents may act, who answers for each one, and when the cryptography underneath needs to move.</p>
+  <div class="cards">
+    <div class="card" style="--c:var(--cy)"><h3>Agent clearance review</h3><p>How your gateways and policy engines decide whether an agent may act.</p><ul><li>Credential verification and fail-closed revocation, tested against the standard's conformance suite</li><li>Identity bindings and issuer trust configuration</li><li>Policy reading of risk, autonomy and human involvement</li></ul></div>
+    <div class="card" style="--c:var(--weak)"><h3>Post-quantum readiness assessment</h3><p>Where your cryptography is, how worried to be, and in what order to move.</p><ul><li>CBOM inventory and evidence-graded ratings</li><li>Mosca timing for the data each system protects</li><li>A worst-first migration list tied to NIST and CNSA 2.0 dates</li></ul></div>
+    <div class="card" style="--c:var(--red)"><h3>AI governance roadmap</h3><p>Accountability that survives staff changes, audits and incidents.</p><ul><li>Owner and manager records for every agent</li><li>Risk classification and human-in-the-loop controls</li><li>A Now, Next, Later plan your leadership can sign off</li></ul></div>
+  </div>
+  <div class="svcfoot"><a class="btn" href="../#contact">Book a review</a><span class="note">ktaki@andrew.cmu.edu</span></div>
+</div></section>
+
+<style>
+.conf{border-top:1px solid var(--rule)}
+.cnt{display:flex;flex-wrap:wrap;gap:12px 40px;margin:14px 0}
+.cnt div span{display:block;font-size:14px;color:var(--grey)}
+</style>
+<section class="band conf" id="conformance"><div class="wrap two">
+  <div>
+    <h2>Conformance, checked in the open</h2>
+    <p>The verifier and revocation caller behind this page pass the credential standard's own conformance suite (draft 1.0): all 81 verifier cases and all 74 caller cases, run with the suite's own runner. Run the bundled cases here to see it for yourself.</p>
+    <button class="btn" type="button" id="run">Run the test cases in this browser</button>
+  </div>
+  <div>
+    <div class="cnt" id="cnt"><div><b class="big">81 / 81</b><span>verifier cases, suite runner</span></div><div><b class="big">74 / 74</b><span>caller cases, suite runner</span></div></div>
+    <p class="note" id="runout">Not yet run in this browser.</p>
+  </div>
+</div></section>
+
+<style>
+.src ul{padding-left:1.2em;margin:0;columns:2 22em;column-gap:40px}
+.src li{margin-bottom:8px;break-inside:avoid}
+</style>
+<footer class="band src"><div class="wrap">
+  <h2>Sources and notices</h2>
+  <ul>
+    <li>Credential format: an open draft standard for signed AI agent credentials and their revocation check <span class="note">draft 1.0</span></li>
+    <li><a href="../algorithm-survival-tracker/">Algorithm Survival Tracker</a> <span class="note">ratings as of <span id="asof"></span>, with their own dated sources</span></li>
+    <li>Test credentials and test key: that standard's conformance suite, Apache License 2.0 (<a href="vectors/LICENSE">licence</a>). The verifier on this page is an independent implementation that follows the structure of that suite's reference implementation.</li>
+    <li><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a> and the ML-DSA standard define the post-quantum algorithms a later version of the standard could adopt.</li>
+  </ul>
+  <p class="note" style="margin-top:16px">Agent Clearance is designed and built by Khadija Taki: the verifier, policy gate, decision log, advisory brief and cryptography ratings. A research prototype, not a production gateway or security advice. Business context values in the examples are fictional test data.</p>
+</div></footer>
+
+<script src="js/scanner.js"></script>
+<script src="js/passport.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CV={safe:'--safe',watch:'--watch',weak:'--weak',risk:'--risk',broken:'--broken',na:'--grey'};
+const VERDICT={accept:['Cleared','var(--safe)'],reject:['Rejected','var(--red)'],deny:['Denied','var(--red)'],refetch:['Recheck','var(--weak)']};
+let D=null,PV=[],CVEC=[],JWKS=null,ISS='',LAST=null,INV=[],SAMP=null;
+const EXAMPLES=[['P01','Current and not revoked'],['P14','Presenter authenticated and listed'],['P02','Tampered after signing'],['P09','Expired'],['P18','Revoked: the manager left'],['P19','Revocation check timed out'],['P20','A newer revision is required'],['P39','No manager named'],['P46','Revocation endpoint on another origin'],['P15','Presenter not in bindings'],['P41','Names only, for authenticated readers'],['P58','Unknown autonomy level']];
+const lamp=st=>`<span class="lamp" style="--c:var(${CV[st]||'--grey'})"><i></i>${esc(D?D.statuses[st].label:st)}</span>`;
+const nowIso=()=>new Date().toISOString().replace(/\.\d+Z$/,'Z');
+const STEPS=[['signature','Signature'],['members','Members'],['validity','Validity'],['bindings','Bindings'],['status','Revocation endpoint'],['revocation','Revocation answer']];
+const RINGS=[...STEPS,['policy','Policy gate']];
+
+/* ---------- the fountain ---------- */
+const F={stage:0,state:'run',col:'54,226,255'};
+{
+  const M=window.FXM=window.FXM||{on:(()=>{try{return localStorage.getItem('fx-motion')!=='off'}catch(e){return true}})(),subs:[]};
+  const cv=$('fcv'),cx=cv.getContext('2d'),box=$('ftn'),prefReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let reduce=prefReduce||!M.on;
+  const cap=()=>W<520?260:(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4?420:700),rate=()=>W<520?3:5;
+  let W=0,H=0,ps=[],vis=true,last=0;
+  const size=()=>{const r=box.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+  new ResizeObserver(size).observe(box);size();
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(box);
+  const base=()=>H-34,top=()=>58,gy=i=>base()-(i+1)*(base()-top())/7.3;
+  const G=0.16;
+  const spawn=n=>{for(let k=0;k<n;k++){const target=F.state==='clear'?top()-46:gy(F.stage)-4;const h=base()-target;const v=Math.sqrt(2*G*h)*(0.97+Math.random()*.07);ps.push({x:W/2+(Math.random()-.5)*10,y:base(),vx:(Math.random()-.5)*.55,vy:-v,c:F.col,life:0,mode:'up'})}};
+  const ringCol=i=>i<F.stage||F.state==='clear'?'33,240,160':i===F.stage&&F.state==='fail'?'255,46,77':i===F.stage&&F.state==='wait'?'255,154,60':'120,170,255';
+  let running=false;
+  function frame(t){
+    if(!reduce)requestAnimationFrame(frame);else running=false;
+    if(!reduce&&(!vis||document.hidden))return;
+    cx.globalCompositeOperation='destination-out';cx.fillStyle=`rgba(0,0,0,${reduce?1:.28})`;cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+    const rx=Math.min(W*(W<520?.24:.3),150);
+    for(let i=0;i<7;i++){const y=gy(i),c=ringCol(i),pulse=.55+.25*Math.sin(t/400+i);cx.strokeStyle=`rgba(${c},${pulse})`;cx.lineWidth=i===F.stage&&F.state!=='clear'?2.5:1.5;cx.beginPath();cx.ellipse(W/2,y,rx*(1-i*.06),9,0,0,6.29);cx.stroke()}
+    cx.globalCompositeOperation='source-over';cx.font='600 13px Inter,system-ui,sans-serif';cx.textAlign='left';
+    for(let i=0;i<7;i++){const y=gy(i),c=ringCol(i);cx.fillStyle=`rgba(${c},.95)`;const x=W/2+rx*(1-i*.06)+10;let lab=RINGS[i][1];if(x+cx.measureText(lab).width+6>=W)lab=['Signature','Members','Validity','Bindings','Endpoint','Revocation','Policy'][i];if(x+cx.measureText(lab).width+6<W)cx.fillText(lab,x,y+4);else{const w=cx.measureText(lab).width;cx.textAlign='right';if(W/2-rx*(1-i*.06)-10-w>4)cx.fillText(lab,W/2-rx*(1-i*.06)-10,y+4);cx.textAlign='left'}}
+    cx.globalCompositeOperation='lighter';
+    const pool=cx.createRadialGradient(W/2,base()+6,2,W/2,base()+6,rx*1.2);pool.addColorStop(0,`rgba(${F.col},.35)`);pool.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=pool;cx.beginPath();cx.ellipse(W/2,base()+6,rx*1.2,16,0,0,6.29);cx.fill();
+    if(!reduce)spawn(ps.length<cap()?rate():0);else if(!ps.length){for(let k=0;k<160;k++){spawn(1);const q=ps[ps.length-1];const s=Math.random()*(-q.vy/G);q.x+=q.vx*s;q.y+=q.vy*s+G*s*s/2}}
+    const stopY=gy(F.stage);
+    for(const q of ps){
+      if(!reduce){q.vy+=G;q.x+=q.vx;q.y+=q.vy;q.life++}
+      if(q.mode==='up'&&F.state!=='clear'&&q.vy<0&&q.y<=stopY+2){q.mode='blocked';q.c=F.state==='wait'?'255,154,60':'255,46,77';q.vy=Math.abs(q.vy)*.25;q.vx=(Math.random()-.5)*3.2}
+      if(q.mode==='up'&&F.state==='clear'&&q.vy>-0.6&&q.y<top()+10){q.mode='burst';q.c='33,240,160';q.vx=(Math.random()-.5)*4.2;q.vy=Math.random()*-1.2}
+      const a=q.mode==='up'?.75:.9;cx.fillStyle=`rgba(${q.c},${a})`;cx.beginPath();cx.arc(q.x,q.y,q.mode==='up'?1.6:2,0,6.29);cx.fill();
+    }
+    ps=ps.filter(q=>q.y<H+10&&q.x>-10&&q.x<W+10&&q.life<600);
+  }
+  const go=()=>{if(!running){running=true;requestAnimationFrame(frame)}};go();
+  M.subs.push(on=>{reduce=prefReduce||!on;ps=[];if(reduce){requestAnimationFrame(frame)}else go()});
+  F.set=(res,pol)=>{const idx=STEPS.findIndex(s=>s[0]===(res.step==='parent'?'status':res.step));
+    if(res.outcome==='accept'&&pol&&pol.allow){F.state='clear';F.stage=7}else if(res.outcome==='accept'){F.state='fail';F.stage=6}else{F.state=res.outcome==='refetch'?'wait':'fail';F.stage=Math.max(0,idx)}
+    $('fstat').innerHTML=F.state==='clear'?'<b>Allowed</b>: every request clears all seven gates':res.outcome==='accept'?`<b>Blocked by policy</b> at ${esc(pol.label||'policy')}`:`<b>${esc(VERDICT[res.outcome][0])}</b> at ${esc(STEPS[Math.max(0,idx)][1].toLowerCase())}`;
+    if(reduce){ps=[];requestAnimationFrame(frame)}};
+}
+
+function loadExample(id){
+  const a=SAMP&&SAMP.agents.find(x=>x.id===id);
+  if(a){$('pp').value=JSON.stringify(a.credential,null,2);$('iss').value=SAMP.issuer;$('jw').value=JSON.stringify(SAMP.jwks,null,2);$('now').value=SAMP.check_time;
+    $('pa').value='';$('pi').value='';$('pauth').checked=true;$('presd').open=false;document.querySelector('input[name=rm][value=paste]').checked=true;modeUI();
+    $('rs').value=String(a.revocation.status);$('rb').value=JSON.stringify(a.revocation.body,null,2);$('f').dataset.refetched='';return}
+  const v=PV.find(x=>x.id===id);if(!v)return;const i=v.input;
+  $('pp').value='passport_text' in i?i.passport_text:JSON.stringify(i.passport,null,2);
+  $('iss').value=ISS;$('jw').value=JSON.stringify(JWKS,null,2);$('now').value=i.now||nowIso();
+  const pr=i.presenter;$('pa').value=pr?pr.authority||'':'';$('pi').value=pr?pr.identifier||'':'';$('pauth').checked=!pr||pr.authenticated!==false;$('presd').open=!!pr;
+  const r=i.revocation||{};document.querySelector('input[name=rm][value=paste]').checked=true;modeUI();
+  $('rs').value='error' in r?'timeout':String(r.status??'');
+  $('rb').value='body_text' in r?r.body_text:('body' in r?JSON.stringify(r.body,null,2):'');
+  $('f').dataset.refetched=i.refetched||i.fetched_by_presenter_identity?'1':'';
+}
+function modeUI(){const live=document.querySelector('input[name=rm]:checked').value==='live';$('pastebox').hidden=live;$('livenote').hidden=!live}
+async function liveRevocation(p){
+  const url=APV.revocationUrl(p);if(!url)return{error:'no revocation uri'};
+  const ac=new AbortController();const t=setTimeout(()=>ac.abort(),3000);
+  try{const r=await fetch(url,{redirect:'manual',cache:'no-store',signal:ac.signal});
+    if(r.type==='opaqueredirect')return{status:302};
+    const h={};for(const k of ['cache-control','age'])if(r.headers.get(k)!==null)h[k]=r.headers.get(k);
+    return{status:r.status,body_text:await r.text(),headers:h};
+  }catch(e){return{error:e.name==='AbortError'?'timeout':'network error or blocked by the browser (CORS)'}}finally{clearTimeout(t)}
+}
+function keyAlg(k){
+  if(!k||typeof k!=='object')return null;
+  if(k.kty==='EC')return k.crv==='P-256'?'ECDSA P-256':k.crv==='P-384'?'ECDSA P-384':k.crv==='P-521'?'ECDSA P-521':'EC '+(k.crv||'unknown curve');
+  if(k.kty==='OKP')return k.crv||'OKP';if(k.kty==='RSA')return 'RSA';if(/ML-DSA/i.test(k.alg||''))return k.alg;return k.kty||null;
+}
+let CRYPTO=[];
+function rateRow(label,detail,name){
+  const h=AST.scan(name,D).hits[0];if(!h){CRYPTO.push({label,rank:-1});return `<div class="cr"><span><b>${esc(label)}</b><br><span class="ev">${esc(detail)}: not in the tracker</span></span><span class="lamp">unrated</span><span></span></div>`}
+  const a=h.algorithm;CRYPTO.push({label,rank:h.rank,a});return `<div class="cr"><span><b>${esc(label)}</b><br><span class="ev">${esc(detail)}, rated as ${esc(a.name)}. ${esc(AST.shortAction(a))}</span></span><span>${lamp(a.classical.status)}<br><span class="ev">Classical / AI</span></span><span class="q">${lamp(a.quantum.status)}<br><span class="ev">Quantum</span></span></div>`;
+}
+function renderCrypto(res,jwks){
+  CRYPTO=[];const rows=[];const hdr=res.header;
+  rows.push(rateRow('Credential signature',hdr&&hdr.alg?`${hdr.alg} (JWS)`:'ES256, the algorithm the standard requires','ECDSA-P256'));
+  ((jwks&&jwks.keys)||[]).forEach(k=>{const n=keyAlg(k);if(n)rows.push(rateRow(`Issuer key "${k.kid||'no kid'}"`,`${k.kty||''} ${k.crv||''} ${k.alg||''}`.trim(),n))});
+  rows.push(rateRow('Content hash','SHA-256 over the RFC 8785 canonical form','SHA-256'));
+  $('crypto').innerHTML=rows.join('');
+  $('hash').textContent=res.contentHash?`Content hash (SHA-256, base64url): ${res.contentHash}`:'';
+}
+function party(o,ref){if(!o||typeof o!=='object')return '<span class="note">absent, read as least favourable</span>';const r=o[ref],n=o.name;if(!r&&!n)return '<span class="note">no reference or name: read as absent</span>';return [n?`<b>${esc(n)}</b>`:'',r?`<code>${esc(r)}</code>`:''].filter(Boolean).join('<br>')}
+function readCtx(p){
+  const bc=(p&&p.business_context)||{},pu=bc.purpose||{};
+  return{bc,pu,risk:APV.readOrdered('risk',bc.risk_classification&&bc.risk_classification.value),auto:APV.readOrdered('autonomy_level',pu.autonomy_level),hum:APV.readOrdered('human_involvement_level',pu.human_involvement_level)};
+}
+function renderContext(res){
+  const p=res.passport;$('ctxbanner').innerHTML='';
+  if(!p||typeof p!=='object'||!p.business_context){$('kv').innerHTML='<p class="note">No verified business context to show. The credential failed before its contents could be trusted.</p>';$('comp').innerHTML='';$('compnote').textContent='';return}
+  if(res.outcome!=='accept')$('ctxbanner').innerHTML=`<p class="banner"><b>Shown for inspection only.</b> A gateway reads business context only after every check passes (the standard's section 1, step 6). This check ended ${esc(VERDICT[res.outcome][0].toLowerCase())}.</p>`;
+  const {bc,pu,risk,auto,hum}=readCtx(p),acc=Array.isArray(bc.accountable)?bc.accountable:[];
+  const ord=(r,raw)=>`<b>${esc(r.value.replace(/_/g,' '))}</b>${r.note?`<br><span class="note">${esc(r.note)}${raw!=null?`: "${esc(raw)}"`:''}</span>`:''}`;
+  const cells=[
+    ['Agent',`<b>${esc(p.name||'(no name)')}</b><br><span class="note">${esc(p.subject_type)} <code>${esc(p.subject)}</code>, revision ${esc(p.revision)}</span>`],
+    ['Accountable',acc.map(e=>`${esc(e.role||'?')}: ${party(e,'principal')}`).join('<br>')||'<span class="note">none</span>'],
+    ['Organisational unit',party(bc.org_unit,'id')],['Vendor (who built it)',party(bc.vendor,'entity')],
+    ['Hosted',p.issuance_class?`<b>${esc(p.issuance_class)}</b>`:'<span class="note">unknown: a check that reads it does not pass</span>'],
+    ['Risk classification, as a policy reads it',ord(risk,bc.risk_classification&&bc.risk_classification.value)],
+    ['Autonomy level',ord(auto,pu.autonomy_level)],['Human involvement',ord(hum,pu.human_involvement_level)],
+    ['Purpose',[pu.additional_details?esc(pu.additional_details):'',(pu.usage_area||[]).length?`<span class="note">usage: ${esc(pu.usage_area.join(', ').replace(/_/g,' '))}</span>`:''].filter(Boolean).join('<br>')||'<span class="note">not stated</span>'],
+    ['Cost centre',party(bc.cost_center,'id')]];
+  $('kv').innerHTML=cells.map(c=>`<div><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+  const comp=bc.composition||{},ents=Array.isArray(comp.entries)?comp.entries:[],complete=Array.isArray(comp.complete)?comp.complete:[];
+  $('comp').innerHTML=ents.map(e=>{const r=APV.readOrdered('risk',e.risk_classification&&e.risk_classification.value);return `<tr><td data-l="Component">${esc(e.name||e.id||'?')}</td><td data-l="Kind">${esc(e.kind||'?')}</td><td data-l="Vendor">${e.vendor?party(e.vendor,'entity'):'<span class="note">not stated</span>'}</td><td data-l="Risk as read">${esc(r.value)}${r.note?` <span class="note">(${esc(r.note)})</span>`:''}</td></tr>`}).join('');
+  $('compnote').textContent=ents.length?`Complete for: ${complete.length?complete.join(', '):'no kind'}. A check about every component of a kind passes only where that kind is listed as complete.`:'No composition listed.';
+}
+function renderResult(res){
+  const [word,col]=VERDICT[res.outcome];
+  $('vw').textContent=word;$('vw').style.color=col;$('vwhy').textContent=res.why;
+  const passed=new Set(res.trace.map(t=>t.step));const failAt=res.outcome==='accept'?null:(res.step==='parent'?'status':res.step);
+  $('stamps').innerHTML=STEPS.map(([k,l])=>{let cls='na',mk='-',txt='not reached';
+    if(passed.has(k)){cls='ok';mk='✓';txt=res.trace.find(t=>t.step===k).what}else if(k===failAt){cls=res.outcome==='refetch'?'wait':'bad';mk=res.outcome==='refetch'?'!':'×';txt=res.why}
+    return `<li class="${cls}"><b><span class="mk">${mk}</span>${l}</b><span>${esc(txt)}</span></li>`}).join('');
+}
+
+/* ---------- the advisory brief ---------- */
+function plain(res){
+  const why=res.why||'';
+  if(/accountability_lapsed/.test(why))return 'it was revoked because every accountable manager has left';
+  if(/governance_withdrawn/.test(why))return 'it was revoked because governance withdrew its approval';
+  if(res.outcome==='refetch')return res.step==='bindings'?'the identity in front of the gateway is not bound to this credential yet, so fetch the current one':'a newer revision of the credential is required, so fetch the current one';
+  return ({signature:'its signature or format does not verify, so nothing in it can be trusted',members:'the credential is missing required information, such as an accountable manager',validity:'the credential is outside its validity window',bindings:'the party presenting it is not the agent it describes',parent:'its parent record is malformed, so it is treated as revoked',status:'its revocation endpoint is not one the gateway trusts, so it is treated as revoked',revocation:/Unable to ask/.test(why)?'the revocation check could not be completed, and unable to ask means deny':'the revocation answer does not allow it to act'})[res.step]||why.replace(/\.$/,'');
+}
+const LEVEL=[['Low','var(--safe)',22],['Moderate','var(--watch)',55],['High','var(--red)',90]];
+function advise(){
+  const res=LAST;if(!res||!D)return;
+  const p=res.passport,ok=res.outcome==='accept',ctx=p&&p.business_context?readCtx(p):null;
+  const cr=Math.max(-1,...CRYPTO.map(c=>c.rank),...INV.map(h=>h.rank));
+  const cryptoLvl=cr>=3?2:cr>=1?1:0;
+  let gov=0;if(ctx){const R=['low','medium','high','critical'].indexOf(ctx.risk.value),A=['assistive','semi_automated','condition_based','event_triggered','fully_automated'].indexOf(ctx.auto.value),Hm=['full_user_control','user_guided','shared_control','ai_initiated_with_approval','fully_automated'].indexOf(ctx.hum.value);gov=(R>=2||A>=3||Hm>=4)?2:(R>=1||A>=1||Hm>=2)?1:0}else gov=2;
+  const allowed=ok&&POL&&POL.allow,clr=allowed?0:res.outcome==='refetch'?1:2;
+  const g=[['Decision',allowed?'Allowed':ok?'Blocked by policy':VERDICT[res.outcome][0],clr],['Governance exposure',LEVEL[gov][0],gov],['Cryptographic exposure',LEVEL[cryptoLvl][0],cryptoLvl]];
+  $('gauges').innerHTML=g.map(x=>`<div class="gauge"><span>${x[0]}</span><b style="color:${LEVEL[x[2]][1]}">${esc(x[1])}</b><div class="meter"><i style="width:${LEVEL[x[2]][2]}%;background:${LEVEL[x[2]][1]}"></i></div></div>`).join('');
+  const name=p&&p.name?`"${p.name}"`:'This agent';
+  $('advh').textContent=ok?(allowed?(cryptoLvl===2?`${name} is cleared and allowed by your policy, but its credential is signed with cryptography rated at risk.`:`${name} is cleared and allowed by your policy.`):`${name} is cleared, but blocked by your policy. ${POL.first}`):`${name} is not cleared: ${plain(res)}.`;
+  const F_=[];
+  if(!ok)F_.push(`<b>Clearance.</b> The check stopped at ${esc(STEPS.find(s=>s[0]===(res.step==='parent'?'status':res.step))[1].toLowerCase())}: ${esc(res.why)}`);
+  else F_.push('<b>Clearance.</b> Signature, members, validity, bindings and revocation all pass. The agent may act until the next revocation check.');
+  if(ctx){const acc=(ctx.bc.accountable||[]).filter(e=>e.role==='manager').length;F_.push(`<b>Accountability.</b> ${acc} manager${acc===1?'':'s'} named. If every manager leaves, the issuer should revoke the agent (accountability lapsed).`);
+    F_.push(`<b>Governance.</b> Risk reads as ${esc(ctx.risk.value)}, autonomy as ${esc(ctx.auto.value.replace(/_/g,' '))}, human involvement as ${esc(ctx.hum.value.replace(/_/g,' ').replace(/\bai\b/,'AI'))}${ctx.risk.note||ctx.auto.note||ctx.hum.note?' (absent or unrecognised values read as most restrictive)':''}.`)}
+  if(ok&&POL)F_.push(`<b>Policy.</b> ${POL.allow?'Every rule passes under the current settings.':'Blocked. '+esc(POL.first)}`);
+  if(UP)F_.push(`<b>Delegation.</b> An upstream agent directs this one and is ${esc(VERDICT[UP.outcome][0].toLowerCase())}. The chain is judged by its weakest link, so the upstream agent's risk counts too.`);
+  let days=null;if(p&&p.valid_from&&p.valid_to){try{const w=(APV.ts(p.valid_to)-APV.ts(p.valid_from))/86400,age=(APV.ts($('now').value.trim())-APV.ts(p.valid_from))/86400;days=Math.round(w);F_.push(`<b>Record freshness.</b> The credential is valid for ${Math.round(w)} days, so its business context may be up to ${Math.max(0,Math.round(age))} days old at this check. A gateway cannot verify the issuer's records, only the signature over them.`)}catch(x){}}
+  F_.push(`<b>Cryptography.</b> The credential is signed with ES256 on P-256, rated at risk. The credential standard's current draft offers no post-quantum signature yet.${INV.length?` The agent's inventory has ${INV.filter(h=>h.rank>=3).length} of ${INV.length} algorithms at risk or broken.`:''}`);
+  $('fnd').innerHTML=F_.map(x=>`<li>${x}</li>`).join('');
+  const now=[],next=[],later=[];
+  if(!ok){if(res.outcome==='refetch')now.push('Fetch the current credential once and re-run the check; deny if it still fails.');else if(res.step==='revocation')now.push('Keep the agent stopped until revocation clears; confirm the reason with the issuer.');else now.push('Do not let the agent act on this credential. Ask the issuer for a corrected, signed credential.');}
+  now.push('Confirm every gateway calls revocation on each decision and denies when it cannot ask.');
+  if(ok&&POL&&!POL.allow)now.push('Resolve the policy failure with the agent owner, or document an approved exception.');
+  if(UP&&UP.outcome!=='accept')now.push('Stop the delegation until the upstream agent is cleared.');
+  if(days!==null&&days>30)now.push('Ask the issuer how often business context is refreshed, and keep validity windows to 30 days or less.');
+  if(ctx&&gov===2)now.push('Add a human approval step for high-risk or highly autonomous actions.');
+  if(INV.some(h=>h.algorithm.id==='legacy'))now.push('Remove legacy algorithms (MD5, SHA-1, 3DES, RC4) from the agent.');
+  next.push('Move CA chains on the issuer and responder off P-256 before Chrome’s March 15, 2027 cutoff.');
+  next.push('Use hybrid key exchange (X25519 plus ML-KEM) on gateway and agent connections.');
+  next.push('Record revision, state version and evaluation time with every decision, so a revocation can be reviewed, as the decision log on this page does.');
+  next.push('Ask the issuer for its plan to sign credentials with a post-quantum algorithm.');
+  later.push('Migrate signatures to ML-DSA as the standard allows; NIST deprecates ECDSA after 2030 and disallows it after 2035.');
+  later.push('Re-rate the agent’s CBOM each quarter against updated tracker ratings.');
+  const ph=[['Now','next 90 days','var(--red)',now],['Next','during 2027','var(--weak)',next],['Later','before 2030','var(--cy)',later]];
+  $('road').innerHTML=ph.map(x=>`<div class="phase" style="--c:${x[2]}"><h3>${x[0]}</h3><span class="when">${x[1]}</span><ul>${x[3].map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+  advise.text=[`Agent Clearance advisory brief (${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})})`,$('advh').textContent,'',...g.map(x=>`${x[0]}: ${x[1]}`),'','Findings:',...[...$('fnd').querySelectorAll('li')].map(l=>'- '+l.textContent),'',...ph.flatMap(x=>[`${x[0]} (${x[1]}):`,...x[3].map(i=>'- '+i),'']),'Prepared with Agent Clearance by Khadija Taki. Contact: ktaki@andrew.cmu.edu'].join('\n');
+}
+
+
+/* ---------- policy gate ---------- */
+const RISK=['low','medium','high','critical'],AUTO=['assistive','semi_automated','condition_based','event_triggered','fully_automated'],HUM=['full_user_control','user_guided','shared_control','ai_initiated_with_approval','fully_automated'];
+let UP=null,POL=null;
+const pset=()=>({r:+$('mr').value,a:+$('ma').value,h:+$('mh').value,models:$('rmod').checked,host:$('rhost').checked,chain:$('rchain').checked,data:$('rdata').checked,pub:$('rpub').checked});
+const OK_DATA=['public_info','business_operational','customer_interaction'],OK_PEOPLE=['internal_team','external_partners','specific_customer_groups'];
+function policy(){
+  const c=LAST,S=pset();
+  if(!c||c.outcome!=='accept')return{allow:false,na:true,first:'not cleared',checks:[['n','Clearance','Not cleared, so the policy is never reached.']]};
+  const list=[c];const chk=[];
+  if(UP){if(UP.outcome==='accept')list.push(UP);
+    chk.push([UP.outcome==='accept'||!S.chain?'y':'n','Delegating agent',UP.outcome==='accept'?`Upstream "${(UP.passport&&UP.passport.name)||'agent'}" is cleared too; its context is included below.`:(S.chain?`Upstream agent is ${VERDICT[UP.outcome][0].toLowerCase()}, so the chain is blocked.`:`Upstream agent is ${VERDICT[UP.outcome][0].toLowerCase()}; the policy does not require it.`)]);}
+  const ctxs=list.map(x=>readCtx(x.passport));
+  const R=Math.max(...ctxs.map(x=>RISK.indexOf(x.risk.value))),A=Math.max(...ctxs.map(x=>AUTO.indexOf(x.auto.value))),H=Math.max(...ctxs.map(x=>HUM.indexOf(x.hum.value)));
+  const sfx=list.length>1?' (worst across the chain)':'';
+  chk.push([R<=S.r?'y':'n','Risk',`Reads as ${RISK[R]}${sfx}; limit ${RISK[S.r]}.`+(ctxs.some(x=>x.risk.note)?' Absent or unassessed reads as critical.':'')]);
+  chk.push([A<=S.a?'y':'n','Autonomy',`Reads as ${AUTO[A].replace(/_/g,' ')}${sfx}; limit ${AUTO[S.a].replace(/_/g,' ')}.`+(ctxs.some(x=>x.auto.note)?' Absent or unrecognised reads as fully automated.':'')]);
+  chk.push([H<=S.h?'y':'n','Human involvement',`Reads as ${HUM[H].replace(/_/g,' ').replace(/\bai\b/,'AI')}${sfx}; limit ${HUM[S.h].replace(/_/g,' ').replace(/\bai\b/,'AI')}.`+(ctxs.some(x=>x.hum.note)?' Absent or unrecognised reads as fully automated.':'')]);
+  if(S.models){let ok=true,why=[];for(const x of list){const comp=(x.passport.business_context||{}).composition||{},complete=Array.isArray(comp.complete)?comp.complete:[],ents=Array.isArray(comp.entries)?comp.entries:[];
+    if(!complete.includes('model')){ok=false;why.push('models are not listed as complete, so a check about every model cannot pass')}
+    for(const e of ents)if(e&&e.kind==='model'){const r=APV.readOrdered('risk',e.risk_classification&&e.risk_classification.value);if(RISK.indexOf(r.value)>S.r){ok=false;why.push(`model "${e.name||e.id}" reads as ${r.value}`)}}}
+    chk.push([ok?'y':'n','Models',ok?`Every model is listed and within ${RISK[S.r]}.`:why.join('; ')+'.'])}
+  if(S.host){const ok=list.every(x=>['owned','proxy'].includes(x.passport.issuance_class));chk.push([ok?'y':'n','Hosting',ok?'Hosting is known.':'Hosting is unknown, and unknown never passes.'])}
+  const arr=(x,m)=>{const v=((x.passport.business_context||{}).purpose||{})[m];return Array.isArray(v)?v:[]};
+  if(S.data){const bad=[];for(const x of list){const v=arr(x,'data_used');if(!v.length)bad.push('data used is not stated');else v.filter(d=>!OK_DATA.includes(d)).forEach(d=>bad.push(d.replace(/_/g,' ')))}
+    chk.push([bad.length?'n':'y','Data',bad.length?`Not allowed: ${[...new Set(bad)].join(', ')}. An absent list never passes.`:'Only public, operational or customer-interaction data.'])}
+  if(S.pub){const bad=[];for(const x of list){const v=arr(x,'people_affected');if(!v.length)bad.push('people affected is not stated');else v.filter(d=>!OK_PEOPLE.includes(d)).forEach(d=>bad.push(d.replace(/_/g,' ')))}
+    chk.push([bad.length?'n':'y','People affected',bad.length?`Not allowed: ${[...new Set(bad)].join(', ')}. An absent list never passes.`:'Internal teams, partners or specific customer groups only.'])}
+  const fail=chk.find(x=>x[0]==='n');
+  return{allow:!fail,first:fail?`${fail[1]}: ${fail[2]}`:'',label:fail?fail[1].toLowerCase():'',checks:chk};
+}
+function rego(){
+  const S=pset();
+  const L=['package agent_clearance','','import rego.v1','','default allow := false','',
+  'risk_rank := {"low": 0, "medium": 1, "high": 2, "critical": 3, "unassessed": 3}',
+  'autonomy_rank := {"assistive": 0, "semi_automated": 1, "condition_based": 2, "event_triggered": 3, "fully_automated": 4}',
+  'human_rank := {"full_user_control": 0, "user_guided": 1, "shared_control": 2, "ai_initiated_with_approval": 3, "fully_automated": 4}','',
+  'ctx := input.passport.business_context','',
+  '# Absent or unrecognised values read as the most restrictive (credential standard, section 8.5).',
+  'risk := object.get(risk_rank, object.get(ctx, ["risk_classification", "value"], "unassessed"), 3)',
+  'autonomy := object.get(autonomy_rank, object.get(ctx, ["purpose", "autonomy_level"], ""), 4)',
+  'human := object.get(human_rank, object.get(ctx, ["purpose", "human_involvement_level"], ""), 4)','',
+  'allow if {','\tinput.revocation.revoked == false','\tcount(input.revocation.revoked_scopes) == 0',
+  `\trisk <= ${S.r}`,`\tautonomy <= ${S.a}`,`\thuman <= ${S.h}`];
+  if(S.models)L.push('\tmodels_ok');if(S.host)L.push('\tinput.passport.issuance_class in {"owned", "proxy"}');if(S.data)L.push('\tdata_ok');if(S.pub)L.push('\tpeople_ok');if(S.chain)L.push('\tobject.get(input, "upstream_cleared", true) == true');
+  L.push('}');
+  if(S.models)L.push('','models_ok if {','\t"model" in object.get(ctx, ["composition", "complete"], [])','\tevery e in object.get(ctx, ["composition", "entries"], []) {','\t\tmodel_entry_ok(e)','\t}','}','','model_entry_ok(e) if e.kind != "model"','','model_entry_ok(e) if {','\te.kind == "model"',`\tobject.get(risk_rank, object.get(e, ["risk_classification", "value"], "unassessed"), 3) <= ${S.r}`,'}');
+  if(S.data)L.push('','# An absent or empty list never passes, and an unrecognised value never satisfies the check.','data_ok if {','\tused := object.get(ctx, ["purpose", "data_used"], [])','\tcount(used) > 0','\tevery v in used {','\t\tv in {"public_info", "business_operational", "customer_interaction"}','\t}','}');
+  if(S.pub)L.push('','people_ok if {','\taffected := object.get(ctx, ["purpose", "people_affected"], [])','\tcount(affected) > 0','\tevery v in affected {','\t\tv in {"internal_team", "external_partners", "specific_customer_groups"}','\t}','}');
+  if(S.chain)L.push('','# Delegation: run this same policy on the upstream agent\'s credential and pass its result as input.upstream_cleared.');
+  return L.join('\n');
+}
+function renderPolicy(){
+  POL=policy();
+  const w=POL.na?['Not reached','var(--grey)']:POL.allow?['Allowed','var(--safe)']:['Blocked','var(--red)'];
+  $('pd').textContent=w[0];$('pd').style.color=w[1];
+  $('pr').innerHTML=POL.checks.map(c=>`<li class="${c[0]}"><b>${c[0]==='y'?'✓':c[0]==='n'?'×':'-'}</b><span><strong>${esc(c[1])}.</strong> ${esc(c[2])}</span></li>`).join('');
+  $('rego').textContent=rego();
+  if(LAST)F.set(LAST,POL);
+}
+function renderChain(){
+  if(!UP){$('chain').innerHTML='';return}
+  const nm=r=>esc((r.passport&&r.passport.name)||'agent'),vl=r=>`<span class="lamp" style="--c:${r.outcome==='accept'?'var(--safe)':r.outcome==='refetch'?'var(--weak)':'var(--red)'}"><i></i>${VERDICT[r.outcome][0]}</span>`;
+  const ok=UP.outcome==='accept'&&LAST.outcome==='accept';
+  $('chain').innerHTML=`<div class="chain"><span>Delegation chain:</span><span>${nm(UP)} ${vl(UP)}</span><span class="ar">→</span><span>this agent ${vl(LAST)}</span><span class="ar">=</span><b style="color:${ok?'var(--safe)':'var(--red)'}">${ok?'chain cleared':'chain blocked'}</b></div>`;
+}
+async function checkUpstream(jwks,now){
+  const v=$('up').value;if(!v)return null;
+  if(v==='paste'){const t=$('upt').value.trim();if(!t)return null;let p=null;try{p=APV.strictJson(t)}catch(x){}return APV.verify({passport_text:t,now,revocation:p?await liveRevocation(p):{error:'unreadable credential'}},jwks,$('iss').value.trim())}
+  const a=SAMP&&SAMP.agents.find(x=>x.id===v);if(a)return APV.verify({passport:a.credential,now,revocation:a.revocation},SAMP.jwks,SAMP.issuer);
+  const vec=PV.find(x=>x.id===v);if(!vec)return null;return APV.verify(Object.assign({},vec.input,{now}),JWKS,ISS);
+}
+
+/* ---------- decision log ---------- */
+const LOGKEY='agent-clearance-log';let LOG=[];
+try{LOG=JSON.parse(localStorage.getItem(LOGKEY)||'[]');if(!Array.isArray(LOG))LOG=[]}catch(x){LOG=[]}
+const saveLog=()=>{try{localStorage.setItem(LOGKEY,JSON.stringify(LOG.slice(0,200)))}catch(x){}};
+const sha=async t=>{const b=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)));let x='';for(const c of b)x+=String.fromCharCode(c);return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const entryHash=e=>{const c=Object.assign({},e);delete c.hash;return sha(APV.jcs(c))};
+async function chainUp(){/* one-time migration: only a log with no hashes at all is chained; existing hashes are never rewritten */
+  if(!LOG.length||LOG.some(e=>e.hash))return;let prev='genesis';
+  for(let i=LOG.length-1;i>=0;i--){LOG[i].prev=prev;LOG[i].hash=await entryHash(LOG[i]);prev=LOG[i].hash}saveLog();
+}
+async function verifyChain(list){
+  let prev=list.length?list[list.length-1].prev:'genesis';
+  for(let i=list.length-1;i>=0;i--){const e=list[i];
+    if(e.prev!==prev)return{ok:false,at:i,why:'its link to the previous entry does not match, so an entry was removed, inserted or reordered'};
+    if(await entryHash(e)!==e.hash)return{ok:false,at:i,why:'its contents no longer match its hash, so it was edited'};
+    prev=e.hash}
+  return{ok:true,head:prev,n:list.length};
+}
+async function showChain(){
+  const v=await verifyChain(LOG);
+  if(v.ok){$('chainout').textContent=v.n?`Chain intact: ${v.n} decision${v.n===1?'':'s'}, none edited, removed or reordered.`:'No decisions recorded yet.';$('chainout').style.color='var(--safe)';
+    $('headout').textContent=v.n?`Head hash: ${v.head}. Copy it somewhere outside this browser (an email, a ticket) to anchor the log; a log that does not end in this hash has been cut or replaced.`:''}
+  else{$('chainout').textContent=`Chain broken at the decision checked at ${LOG[v.at].check_time}: ${v.why}.`;$('chainout').style.color='var(--red)';$('headout').textContent=''}
+}
+async function tamperTest(){
+  if(LOG.length<1){$('chainout').textContent='Run a check first, then try the tamper test.';return}
+  const copy=JSON.parse(JSON.stringify(LOG));const i=Math.min(copy.length-1,Math.floor(copy.length/2));
+  const before=copy[i].policy;copy[i].policy=before==='allowed'?'blocked':'allowed';
+  const v=await verifyChain(copy);
+  $('chainout').textContent=`Tamper test: in a copy of the log, the decision checked at ${copy[i].check_time} was changed from ${before.replace('_',' ')} to ${copy[i].policy}. `+(v.ok?'The chain did not catch it.':`The chain caught it: ${v.why}.`)+' Your real log is untouched.';
+  $('chainout').style.color=v.ok?'var(--red)':'var(--safe)';
+}
+async function record(inp){
+  await chainUp();
+  const r=LAST,p=r.passport||{};let ans=null;try{ans=inp.revocation&&'body_text' in inp.revocation?APV.strictJson(inp.revocation.body_text):null}catch(x){}
+  const rv=inp.revocation||{};
+  LOG.unshift({recorded:new Date().toISOString(),check_time:inp.now,agent:p.name||null,issuer:p.issuer||null,subject:p.subject||null,revision:p.revision??null,content_hash:r.contentHash||null,
+    clearance:r.outcome,stopped_at:r.outcome==='accept'?null:r.step,policy:POL.na?'not_reached':POL.allow?'allowed':'blocked',upstream_subject:UP&&UP.passport?UP.passport.subject:null,
+    revocation:{status:'error' in rv?null:rv.status??null,error:rv.error||null,revoked:ans?ans.revoked:null,state_version:ans?ans.state_version:null,evaluated_at:ans?ans.evaluated_at:null,reason:ans&&ans.reason?ans.reason:null}});
+  const e=LOG[0];e.prev=LOG[1]?(LOG[1].hash||'unchained'):'genesis';e.hash=await entryHash(e);
+  LOG=LOG.slice(0,200);saveLog();renderLog();showChain();
+}
+let FLAGS=new Set();
+function renderLog(){
+  const tag=(t,c)=>`<span class="tag" style="--c:${c}">${esc(t)}</span>`;
+  $('lg').innerHTML=LOG.map((e,i)=>{const d=e.policy==='allowed'?tag('Allowed','var(--safe)'):e.clearance!=='accept'?tag(VERDICT[e.clearance][0],e.clearance==='refetch'?'var(--weak)':'var(--red)'):tag('Blocked by policy','var(--red)');
+    const rv=e.revocation||{};const ans=rv.error?esc(rv.error):rv.state_version!=null?`v${esc(rv.state_version)}, evaluated ${esc(rv.evaluated_at)}${rv.revoked===true?', revoked':''}`:rv.status!=null?`HTTP ${esc(rv.status)}`:'none';
+    return `<tr class="${FLAGS.has(i)?'flag':''}"><td data-l="Check time"><code>${esc(e.check_time)}</code></td><td data-l="Agent">${esc(e.agent||'unknown')}${e.upstream_subject?'<br><span class="note">delegated</span>':''}</td><td data-l="Revision">${esc(e.revision??'-')}</td><td data-l="Decision">${d}${FLAGS.has(i)?'<br>'+tag('Review','var(--red)'):''}</td><td data-l="Revocation answer"><span class="note">${ans}</span></td><td data-l="Content hash"><code>${esc((e.content_hash||'-').slice(0,12))}</code></td></tr>`}).join('')||'<tr><td colspan="6" class="note">No decisions recorded yet.</td></tr>';
+  $('lgn').textContent=`${LOG.length} decision${LOG.length===1?'':'s'} recorded in this browser.`;
+}
+function review(){
+  let at;try{at=APV.ts($('rvat').value.trim())}catch(x){$('rvout').textContent='Enter the revocation time as RFC 3339, for example 2026-10-15T14:00:00Z.';return}
+  const sub=$('rvs').value.trim();FLAGS=new Set();
+  LOG.forEach((e,i)=>{if(sub&&e.subject!==sub)return;if(e.policy!=='allowed')return;let t;try{t=APV.ts(e.check_time)}catch(x){return}if(t>=at)FLAGS.add(i)});
+  const stale=[...FLAGS].filter(i=>{const ev=LOG[i].revocation&&LOG[i].revocation.evaluated_at;try{return ev&&APV.ts(ev)<at}catch(x){return false}}).length;
+  $('rvout').textContent=FLAGS.size?`${FLAGS.size} decision${FLAGS.size===1?'':'s'} allowed this agent to act at or after the revocation time${stale?`; ${stale} relied on a revocation answer evaluated before it`:''}. Review what ${FLAGS.size===1?'it':'they'} did.`:'No allowed decisions for this agent at or after that time.';
+  $('rvout').style.color=FLAGS.size?'var(--red)':'var(--safe)';renderLog();
+}
+
+async function check(e){
+  if(e)e.preventDefault();
+  let jwks;try{jwks=JSON.parse($('jw').value)}catch(x){jwks={keys:[]}}
+  const inp={passport_text:$('pp').value,now:$('now').value.trim()};
+  if($('pi').value.trim()||$('pa').value.trim())inp.presenter={authority:$('pa').value.trim(),identifier:$('pi').value.trim(),authenticated:$('pauth').checked};
+  if($('f').dataset.refetched)inp.refetched=true;
+  const live=document.querySelector('input[name=rm]:checked').value==='live';
+  if(live){$('vw').textContent='Checking...';$('vw').style.color='var(--grey)';let p=null;try{p=APV.strictJson(inp.passport_text)}catch(x){}inp.revocation=p?await liveRevocation(p):{error:'unreadable credential'}}
+  else{const s=$('rs').value.trim();inp.revocation=/^timeout$/i.test(s)?{error:'timeout'}:{status:Number(s),body_text:$('rb').value}}
+  LAST=await APV.verify(inp,jwks,$('iss').value.trim());
+  UP=await checkUpstream(jwks,inp.now);
+  renderResult(LAST);renderChain();renderPolicy();renderCrypto(LAST,jwks);renderContext(LAST);advise();record(inp);
+  if(LAST.passport&&LAST.passport.subject&&!$('rvs').value)$('rvs').value=LAST.passport.subject;
+}
+const SAMPLE=JSON.stringify({bomFormat:'CycloneDX',specVersion:'1.6',components:['ES256','TLS_AES_128_GCM_SHA256','X25519','RSA-2048','ML-KEM-768','SHA-256'].map(n=>({type:'cryptographic-asset',name:n}))},null,2);
+function rateInv(){const t=$('cb').value.trim(),r=AST.scan(t,D),h=r.hits;INV=h;
+  $('cbsum').textContent=h.length?`${h.length} matched; ${h.filter(x=>x.rank>=3).length} at risk or broken.`:(t?'No known algorithms found.':'Paste an inventory and press Rate.');
+  $('cbum').textContent=r.unmatched.length?`Not recognised: ${r.unmatched.slice(0,8).join(', ')}`:'';
+  $('cbr').innerHTML=h.map(x=>`<tr><td data-l="Entry"><code>${esc(x.entry)}</code><br><span class="note">${esc(x.algorithm.name)}</span></td><td data-l="Classical / AI">${lamp(x.algorithm.classical.status)}</td><td data-l="Quantum">${lamp(x.algorithm.quantum.status)}</td><td data-l="Do next">${esc(AST.shortAction(x.algorithm))}</td></tr>`).join('');advise()}
+async function runVectors(){
+  $('run').disabled=true;$('runout').textContent='Running...';let vp=0,cp=0;const fails=[];
+  for(const v of PV){const r=await APV.verify(v.input,JWKS,ISS);if(r.outcome===v.expected.outcome)vp++;else fails.push(v.id)}
+  for(const v of CVEC){if(APV.call(v.input)===v.expected.outcome)cp++;else fails.push(v.id)}
+  $('cnt').innerHTML=`<div><b class="big">${vp} / ${PV.length}</b><span>verifier cases, this browser</span></div><div><b class="big">${cp} / ${CVEC.length}</b><span>caller cases, this browser</span></div>`;
+  $('runout').textContent=fails.length?`Differences: ${fails.join(', ')}`:'Every bundled case matched its expected outcome in this browser.';$('run').disabled=false;
+}
+$('f').addEventListener('submit',check);
+$('ex').addEventListener('change',()=>{loadExample($('ex').value);check()});
+$('reset').addEventListener('click',()=>{loadExample($('ex').value);check()});
+$('nowb').addEventListener('click',()=>{$('now').value=nowIso()});
+document.querySelectorAll('input[name=rm]').forEach(r=>r.addEventListener('change',modeUI));
+$('cbgo').addEventListener('click',rateInv);$('cbclr').addEventListener('click',()=>{$('cb').value='';rateInv()});
+$('run').addEventListener('click',runVectors);
+['mr','ma','mh','rmod','rhost','rchain','rdata','rpub'].forEach(id=>$(id).addEventListener('change',()=>{renderPolicy();advise()}));
+$('up').addEventListener('change',()=>{$('upbox').hidden=$('up').value!=='paste';if($('up').value!=='paste')check()});
+$('cprego').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('rego').textContent);$('cpregon').textContent='Policy copied. Paste it into the OPA Rego Playground or your policy engine.'}catch(x){$('cpregon').textContent='Copy is blocked here; select the policy text instead.'}});
+$('rvgo').addEventListener('click',review);
+$('lgcp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(LOG,null,2));$('lgn').textContent='Log copied as JSON.'}catch(x){$('lgn').textContent='Copy is blocked here.'}});
+$('lgdl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(LOG,null,2)],{type:'application/json'}));a.download='agent-clearance-log.json';document.body.appendChild(a);a.click();a.remove()}catch(x){$('lgn').textContent='Download is blocked here; use Copy instead.'}});
+$('lgclr').addEventListener('click',()=>{LOG=[];FLAGS=new Set();saveLog();renderLog();$('rvout').textContent='';showChain()});
+$('vchain').addEventListener('click',showChain);$('tamper').addEventListener('click',tamperTest);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(advise.text||'');$('copied').textContent='Brief copied. Or write to ktaki@andrew.cmu.edu'}catch(x){$('copied').textContent='Copy is blocked here; select the brief text instead. ktaki@andrew.cmu.edu'}});
+const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+Promise.all([getJ('data/algorithms.json'),getJ('vectors/passport-verification.json'),getJ('vectors/revocation-check.json'),getJ('vectors/jwks.json'),getJ('samples/agents.json')]).then(([d,pv,rc,jk,sa])=>{
+  D=d;PV=pv.vectors;JWKS=jk;ISS=pv.issuer;CVEC=rc.caller;SAMP=sa;
+  $('asof').textContent=new Date(D.asOf+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const og=`<optgroup label="Sample agents (fictional)">${SAMP.agents.map(a=>`<option value="${a.id}">${esc(a.label)}</option>`).join('')}</optgroup><optgroup label="Standard test cases">${EXAMPLES.map(([id,l])=>`<option value="${id}">${id}: ${esc(l)}</option>`).join('')}</optgroup>`;
+  $('ex').innerHTML=og;$('ex').value='A2';
+  $('up').innerHTML='<option value="">None</option>'+og+'<option value="paste">Paste a credential</option>';
+  $('rvat').value='2026-12-09T08:00:00Z';chainUp().then(()=>{renderLog();showChain()});
+  $('cb').value=SAMPLE;const r=AST.scan(SAMPLE,D);INV=r.hits;
+  loadExample('A2');check().then(rateInv);
+}).catch(e=>{$('vw').textContent='Not loaded';$('vwhy').textContent='Could not load the bundled data files. If you opened this file directly, serve the folder instead (for example: python3 -m http.server).'});
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style id="fx-theme">
+/* FUTURE THEME: one night world, fixed palette. Lattice field behind glass panels, neon signal lamps, scanning sweeps. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#04060b;--ink:#e6eefc;--grey:#8b98b0;--rule:rgba(120,170,255,.16);--panel:rgba(10,16,28,.72);--red:#ff2e4d;--cy:#36e2ff;--safe:#21f0a0;--watch:#ffd23f;--weak:#ff9a3c;--risk:#ff2e4d;--broken:#ff6b8a;--glow:0 0 18px rgba(54,226,255,.35)}
+html{background:radial-gradient(1200px 700px at 80% -10%,rgba(255,46,77,.16),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(54,226,255,.12),transparent 60%),#04060b}
+body{background:transparent!important;font-family:Inter,system-ui,sans-serif!important}
+#fx-field{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+h1,h2,h3,.vw,.big,.fg b,.verdict .vw{font-family:"Chakra Petch",Inter,sans-serif!important;font-stretch:normal!important;letter-spacing:.01em!important}
+h1{background:linear-gradient(90deg,#e6eefc 0%,#e6eefc 35%,var(--cy) 50%,#ff8aa0 60%,#e6eefc 75%,#e6eefc 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fx-shimmer 9s linear infinite}
+h2{position:relative;padding-left:16px}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:4px;border-radius:2px;background:linear-gradient(var(--cy),var(--red));box-shadow:var(--glow)}
+.top,.src,.check{border-top:0!important;position:relative}
+.top::before,.src::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--cy),var(--red),transparent);background-size:200% 100%;animation:fx-flow 4s linear infinite}
+code,textarea,pre{font-family:"JetBrains Mono",ui-monospace,monospace!important}
+a{color:var(--cy)}
+.board,.scan,.ctx,.conf{background:var(--panel)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-block:1px solid var(--rule)!important;position:relative;overflow:hidden}
+.board::after{content:"";position:absolute;left:0;right:0;top:-160px;height:160px;background:linear-gradient(180deg,transparent,rgba(54,226,255,.07),rgba(54,226,255,.16),transparent);animation:fx-sweep 7s cubic-bezier(.5,0,.5,1) infinite;pointer-events:none}
+.figs{border-top:1px solid var(--rule)!important}
+.fg b{color:#fff;text-shadow:0 0 16px rgba(54,226,255,.45)}
+.hd{border-bottom:1px solid var(--cy)!important;color:var(--cy)!important;text-transform:none}
+.row{border-bottom:1px solid var(--rule)!important;transition:background .25s}
+.row:hover{background:rgba(54,226,255,.05)}
+.row[open]{background:rgba(54,226,255,.06)}
+.nm b{color:#fff}
+.act{background:rgba(255,46,77,.08)!important;border-left-color:var(--red)!important}
+.lamp i{background:var(--c)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent),0 0 14px var(--c)!important;animation:fx-pulse 2.6s ease-in-out infinite}
+.lamp[style*="--risk"] i,.lamp[style*="--broken"] i{animation-duration:1.15s}
+.filters button,.btn,.pre button,.btns button{border:1px solid var(--cy)!important;background:rgba(54,226,255,.06)!important;color:var(--ink)!important;border-radius:10px!important;transition:box-shadow .2s,background .2s,transform .1s}
+.filters button:hover,.btn:hover,.pre button:hover,.btns button:hover{box-shadow:var(--glow);background:rgba(54,226,255,.14)!important}
+.filters button:active,.btn:active{transform:translateY(1px)}
+.filters button[aria-pressed=true],.pre button[aria-pressed=true],.btn:not(.alt),.btns button:not(.alt){background:linear-gradient(90deg,rgba(54,226,255,.28),rgba(255,46,77,.28))!important;box-shadow:var(--glow)}
+textarea,input[type=text],select{background:rgba(4,8,16,.8)!important;border:1px solid var(--rule)!important;color:var(--ink)!important;transition:border-color .2s,box-shadow .2s}
+textarea:focus,input[type=text]:focus,select:focus{border-color:var(--cy)!important;box-shadow:var(--glow);outline:none}
+input[type=range]{accent-color:var(--cy)!important}
+.br .tk{background:rgba(255,255,255,.06)!important;border-radius:4px;overflow:hidden}
+.br .tk div{box-shadow:0 0 12px currentColor}
+.verdict{background:rgba(6,12,22,.85)!important;border:1px solid var(--cy)!important;position:relative;box-shadow:inset 0 0 40px rgba(54,226,255,.06),var(--glow)}
+.verdict::before,.verdict::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--cy)}
+.verdict::before{left:-1px;top:-1px;border-right:0;border-bottom:0}.verdict::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.vw{text-shadow:0 0 22px currentColor}
+.fx-flash{animation:fx-flash .7s ease-out}
+.stamps li,.kv div{background:rgba(6,12,22,.75)!important;border:1px solid var(--rule)!important}
+.stamps li.ok{border-color:color-mix(in srgb,var(--safe) 45%,transparent)!important}
+.stamps li.bad{border-color:color-mix(in srgb,var(--red) 60%,transparent)!important;box-shadow:0 0 16px rgba(255,46,77,.25)}
+.stamps li .mk{box-shadow:0 0 12px currentColor}
+.finding{background:rgba(255,46,77,.08)!important}
+.banner{background:rgba(255,154,60,.08)}
+th{color:var(--cy)!important;border-bottom-color:var(--cy)!important}
+td{border-bottom-color:var(--rule)!important}
+.tl{border-left:2px solid var(--cy)!important}
+.tl li::before{background:var(--bg)!important;border-color:var(--cy)!important;box-shadow:var(--glow)}
+.tl li.up::before{background:var(--red)!important;border-color:var(--red)!important;animation:fx-pulse 1.4s ease-in-out infinite}
+.diff li{border-bottom-color:var(--rule)!important}
+.fx-in{animation:fx-rise .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fx-rise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fx-pulse{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(1.6);transform:scale(1.15)}}
+@keyframes fx-shimmer{to{background-position:-300% 0}}
+@keyframes fx-flow{to{background-position:-200% 0}}
+@keyframes fx-sweep{0%{top:-160px}60%,100%{top:110%}}
+@keyframes fx-flash{0%{transform:scale(.92);opacity:.2;filter:blur(6px)}60%{transform:scale(1.03)}100%{transform:none;opacity:1;filter:none}}
+#fx-motion{position:fixed;right:14px;bottom:14px;z-index:50;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--cy);background:rgba(4,8,16,.85);color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+#fx-motion:hover{box-shadow:var(--glow)}
+.fx-still h1,.fx-still .lamp i,.fx-still .board::after,.fx-still .top::before,.fx-still .src::before,.fx-still .tl li.up::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){h1,.lamp i,.board::after,.top::before,.src::before,.tl li.up::before{animation:none!important}.fx-in,.fx-flash{animation:none!important}}
+</style>
+<script>
+/* FUTURE THEME: lattice field, staggered reveals, verdict flash, count-up figures. */
+{
+const prefReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M=window.FXM=window.FXM||{on:(()=>{try{return localStorage.getItem('fx-motion')!=='off'}catch(e){return true}})(),subs:[]};
+let reduce=prefReduce||!M.on;document.documentElement.classList.toggle('fx-still',reduce);
+/* Motion switch: one button for every animation on the page, remembered in this browser. */
+const sw=document.createElement('button');sw.type='button';sw.id='fx-motion';sw.setAttribute('aria-pressed',String(!reduce));
+const label=()=>{sw.textContent=M.on?'Motion: on':'Motion: off';sw.setAttribute('aria-pressed',String(M.on))};label();
+sw.addEventListener('click',()=>{M.on=!M.on;try{localStorage.setItem('fx-motion',M.on?'on':'off')}catch(e){}label();reduce=prefReduce||!M.on;document.documentElement.classList.toggle('fx-still',reduce);M.subs.forEach(f=>f(M.on))});
+if(!prefReduce)document.body.appendChild(sw);
+/* Lattice field: jittered grid points drifting, linked to near neighbours; a few red nodes flicker. */
+const cv=document.createElement('canvas');cv.id='fx-field';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
+const cx=cv.getContext('2d');let W=0,H=0,pts=[],mx=0,my=0,seed=7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const build=()=>{const dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const step=W<600?78:96;pts=[];seed=7;for(let y=-step;y<H+step;y+=step)for(let x=-step;x<W+step;x+=step)pts.push({x:x+(rnd()-.5)*step*.6,y:y+(rnd()-.5)*step*.6,p:rnd()*6.28,s:.4+rnd()*.8,hot:rnd()<.06})};
+const draw=t=>{cx.clearRect(0,0,W,H);const k=t/1000,ox=(mx-W/2)*.012,oy=(my-H/2)*.012;
+  const P=pts.map(q=>({x:q.x+Math.sin(k*q.s*.5+q.p)*9+ox,y:q.y+Math.cos(k*q.s*.4+q.p)*9+oy,hot:q.hot,a:.5+.5*Math.sin(k*q.s*2+q.p)}));
+  const lim=(W<600?78:96)*1.25;cx.lineWidth=1;
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=Math.hypot(dx,dy);if(d<lim){const hot=P[i].hot||P[j].hot;cx.strokeStyle=hot?`rgba(255,46,77,${.18*(1-d/lim)*(.5+.5*P[i].a)})`:`rgba(54,226,255,${.13*(1-d/lim)})`;cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}
+  for(const q of P){cx.fillStyle=q.hot?`rgba(255,46,77,${.35+.6*q.a})`:`rgba(150,230,255,${.25+.35*q.a})`;cx.beginPath();cx.arc(q.x,q.y,q.hot?2.4:1.5,0,6.29);cx.fill()}
+  if(!reduce&&!document.hidden)requestAnimationFrame(draw);else running=false};
+let running=false;const go=()=>{if(!running){running=true;requestAnimationFrame(draw)}};
+build();addEventListener('resize',()=>{build();if(reduce)requestAnimationFrame(draw)});addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});mx=innerWidth/2;my=innerHeight/2;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduce)go()});
+M.subs.push(()=>{if(reduce)requestAnimationFrame(draw);else go()});go();
+if(!prefReduce){
+  /* Staggered reveal for every item a page renders into these lists. */
+  const SEL='.row,.fg,.stamps li,.cr,.kv>div,#sr tr,#cbr tr,#comp tr,.tl li,.sl li,.diff li,.br';
+  const stagger=root=>{const seen=new Map();root.querySelectorAll(SEL).forEach(el=>{if(el.dataset.fx)return;el.dataset.fx='1';const p=el.parentElement;const n=seen.get(p)||0;seen.set(p,n+1);el.style.animationDelay=(Math.min(n,14)*55)+'ms';el.classList.add('fx-in')})};
+  new MutationObserver(()=>stagger(document)).observe(document.body,{childList:true,subtree:true});stagger(document);
+  /* Verdict flash when it changes. */
+  const vw=document.getElementById('vw');if(vw)new MutationObserver(()=>{vw.classList.remove('fx-flash');void vw.offsetWidth;vw.classList.add('fx-flash')}).observe(vw,{childList:true,characterData:true,subtree:true});
+  /* Count up whole-number key figures once. */
+  const countUp=()=>document.querySelectorAll('.fg b,.big').forEach(el=>{if(el.dataset.cu)return;const m=/^(\d+)(.*)$/.exec(el.textContent.trim());if(!m||+m[1]>500)return;el.dataset.cu='1';const end=+m[1],rest=m[2],t0=performance.now();const tick=t=>{const f=Math.min(1,(t-t0)/900);el.textContent=Math.round(end*(1-Math.pow(1-f,3)))+rest;if(f<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+  new MutationObserver(countUp).observe(document.body,{childList:true,subtree:true});countUp();
+}
+}
+</script>
+</body>
+</html>
