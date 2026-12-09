@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algorithm Survival Tracker</title>
-<meta name="claude:search" content="A sourced status board for widely used cryptographic algorithms, rating each one against classical or AI-driven attack and quantum attack with an evidence grade and dated sources. It includes a Mosca timing calculator and a paste-in scanner that rates the algorithms in a cryptographic bill of materials. Styled like a railway departures board with signal lamps. Also known as a post-quantum readiness tracker or crypto risk dashboard.">
+<meta name="claude:search" content="A sourced status board for widely used cryptographic algorithms, rating each one against classical or AI-driven attack and quantum attack with an evidence grade and dated sources. It includes a Mosca timing calculator and a paste-in scanner that rates the algorithms in a cryptographic bill of materials. Styled as a dark, futuristic console with a drifting lattice backdrop and pulsing signal lamps. Also known as a post-quantum readiness tracker or crypto risk dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -226,6 +226,99 @@ $('sl').innerHTML=keys.map(k=>{const s=SRC[k];return `<li>${s.url?`<a href="${s.
 };
 const SAMPLE=JSON.stringify({bomFormat:'CycloneDX',specVersion:'1.6',components:['RSA-2048','ECDSA-P256','X25519MLKEM768','AES-128-GCM','AES-256-GCM','SHA-256','SHA-1','ML-DSA-65','secp384r1'].map(n=>({type:'cryptographic-asset',name:n}))},null,2);
 fetch('data/algorithms.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(e=>{$('rows').innerHTML='<p>Could not load data/algorithms.json. If you opened this file directly, serve the folder instead (for example: python3 -m http.server).</p>'});
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style id="fx-theme">
+/* FUTURE THEME: one night world, fixed palette. Lattice field behind glass panels, neon signal lamps, scanning sweeps. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#04060b;--ink:#e6eefc;--grey:#8b98b0;--rule:rgba(120,170,255,.16);--panel:rgba(10,16,28,.72);--red:#ff2e4d;--cy:#36e2ff;--safe:#21f0a0;--watch:#ffd23f;--weak:#ff9a3c;--risk:#ff2e4d;--broken:#ff6b8a;--glow:0 0 18px rgba(54,226,255,.35)}
+html{background:radial-gradient(1200px 700px at 80% -10%,rgba(255,46,77,.16),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(54,226,255,.12),transparent 60%),#04060b}
+body{background:transparent!important;font-family:Inter,system-ui,sans-serif!important}
+#fx-field{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+h1,h2,h3,.vw,.big,.fg b,.verdict .vw{font-family:"Chakra Petch",Inter,sans-serif!important;font-stretch:normal!important;letter-spacing:.01em!important}
+h1{background:linear-gradient(90deg,#e6eefc 0%,#e6eefc 35%,var(--cy) 50%,#ff8aa0 60%,#e6eefc 75%,#e6eefc 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fx-shimmer 9s linear infinite}
+h2{position:relative;padding-left:16px}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:4px;border-radius:2px;background:linear-gradient(var(--cy),var(--red));box-shadow:var(--glow)}
+.top,.src,.check{border-top:0!important;position:relative}
+.top::before,.src::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--cy),var(--red),transparent);background-size:200% 100%;animation:fx-flow 4s linear infinite}
+code,textarea,pre{font-family:"JetBrains Mono",ui-monospace,monospace!important}
+a{color:var(--cy)}
+.board,.scan,.ctx,.conf{background:var(--panel)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-block:1px solid var(--rule)!important;position:relative;overflow:hidden}
+.board::after{content:"";position:absolute;left:0;right:0;top:-160px;height:160px;background:linear-gradient(180deg,transparent,rgba(54,226,255,.07),rgba(54,226,255,.16),transparent);animation:fx-sweep 7s cubic-bezier(.5,0,.5,1) infinite;pointer-events:none}
+.figs{border-top:1px solid var(--rule)!important}
+.fg b{color:#fff;text-shadow:0 0 16px rgba(54,226,255,.45)}
+.hd{border-bottom:1px solid var(--cy)!important;color:var(--cy)!important;text-transform:none}
+.row{border-bottom:1px solid var(--rule)!important;transition:background .25s}
+.row:hover{background:rgba(54,226,255,.05)}
+.row[open]{background:rgba(54,226,255,.06)}
+.nm b{color:#fff}
+.act{background:rgba(255,46,77,.08)!important;border-left-color:var(--red)!important}
+.lamp i{background:var(--c)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent),0 0 14px var(--c)!important;animation:fx-pulse 2.6s ease-in-out infinite}
+.lamp[style*="--risk"] i,.lamp[style*="--broken"] i{animation-duration:1.15s}
+.filters button,.btn,.pre button,.btns button{border:1px solid var(--cy)!important;background:rgba(54,226,255,.06)!important;color:var(--ink)!important;border-radius:10px!important;transition:box-shadow .2s,background .2s,transform .1s}
+.filters button:hover,.btn:hover,.pre button:hover,.btns button:hover{box-shadow:var(--glow);background:rgba(54,226,255,.14)!important}
+.filters button:active,.btn:active{transform:translateY(1px)}
+.filters button[aria-pressed=true],.pre button[aria-pressed=true],.btn:not(.alt),.btns button:not(.alt){background:linear-gradient(90deg,rgba(54,226,255,.28),rgba(255,46,77,.28))!important;box-shadow:var(--glow)}
+textarea,input[type=text],select{background:rgba(4,8,16,.8)!important;border:1px solid var(--rule)!important;color:var(--ink)!important;transition:border-color .2s,box-shadow .2s}
+textarea:focus,input[type=text]:focus,select:focus{border-color:var(--cy)!important;box-shadow:var(--glow);outline:none}
+input[type=range]{accent-color:var(--cy)!important}
+.br .tk{background:rgba(255,255,255,.06)!important;border-radius:4px;overflow:hidden}
+.br .tk div{box-shadow:0 0 12px currentColor}
+.verdict{background:rgba(6,12,22,.85)!important;border:1px solid var(--cy)!important;position:relative;box-shadow:inset 0 0 40px rgba(54,226,255,.06),var(--glow)}
+.verdict::before,.verdict::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--cy)}
+.verdict::before{left:-1px;top:-1px;border-right:0;border-bottom:0}.verdict::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.vw{text-shadow:0 0 22px currentColor}
+.fx-flash{animation:fx-flash .7s ease-out}
+.stamps li,.kv div{background:rgba(6,12,22,.75)!important;border:1px solid var(--rule)!important}
+.stamps li.ok{border-color:color-mix(in srgb,var(--safe) 45%,transparent)!important}
+.stamps li.bad{border-color:color-mix(in srgb,var(--red) 60%,transparent)!important;box-shadow:0 0 16px rgba(255,46,77,.25)}
+.stamps li .mk{box-shadow:0 0 12px currentColor}
+.finding{background:rgba(255,46,77,.08)!important}
+.banner{background:rgba(255,154,60,.08)}
+th{color:var(--cy)!important;border-bottom-color:var(--cy)!important}
+td{border-bottom-color:var(--rule)!important}
+.tl{border-left:2px solid var(--cy)!important}
+.tl li::before{background:var(--bg)!important;border-color:var(--cy)!important;box-shadow:var(--glow)}
+.tl li.up::before{background:var(--red)!important;border-color:var(--red)!important;animation:fx-pulse 1.4s ease-in-out infinite}
+.diff li{border-bottom-color:var(--rule)!important}
+.fx-in{animation:fx-rise .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fx-rise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fx-pulse{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(1.6);transform:scale(1.15)}}
+@keyframes fx-shimmer{to{background-position:-300% 0}}
+@keyframes fx-flow{to{background-position:-200% 0}}
+@keyframes fx-sweep{0%{top:-160px}60%,100%{top:110%}}
+@keyframes fx-flash{0%{transform:scale(.92);opacity:.2;filter:blur(6px)}60%{transform:scale(1.03)}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){h1,.lamp i,.board::after,.top::before,.src::before,.tl li.up::before{animation:none!important}.fx-in,.fx-flash{animation:none!important}}
+</style>
+<script>
+/* FUTURE THEME: lattice field, staggered reveals, verdict flash, count-up figures. */
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Lattice field: jittered grid points drifting, linked to near neighbours; a few red nodes flicker. */
+const cv=document.createElement('canvas');cv.id='fx-field';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
+const cx=cv.getContext('2d');let W=0,H=0,pts=[],mx=0,my=0,seed=7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const build=()=>{const dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const step=W<600?78:96;pts=[];seed=7;for(let y=-step;y<H+step;y+=step)for(let x=-step;x<W+step;x+=step)pts.push({x:x+(rnd()-.5)*step*.6,y:y+(rnd()-.5)*step*.6,p:rnd()*6.28,s:.4+rnd()*.8,hot:rnd()<.06})};
+const draw=t=>{cx.clearRect(0,0,W,H);const k=t/1000,ox=(mx-W/2)*.012,oy=(my-H/2)*.012;
+  const P=pts.map(q=>({x:q.x+Math.sin(k*q.s*.5+q.p)*9+ox,y:q.y+Math.cos(k*q.s*.4+q.p)*9+oy,hot:q.hot,a:.5+.5*Math.sin(k*q.s*2+q.p)}));
+  const lim=(W<600?78:96)*1.25;cx.lineWidth=1;
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=Math.hypot(dx,dy);if(d<lim){const hot=P[i].hot||P[j].hot;cx.strokeStyle=hot?`rgba(255,46,77,${.18*(1-d/lim)*(.5+.5*P[i].a)})`:`rgba(54,226,255,${.13*(1-d/lim)})`;cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}
+  for(const q of P){cx.fillStyle=q.hot?`rgba(255,46,77,${.35+.6*q.a})`:`rgba(150,230,255,${.25+.35*q.a})`;cx.beginPath();cx.arc(q.x,q.y,q.hot?2.4:1.5,0,6.29);cx.fill()}
+  if(!reduce)requestAnimationFrame(draw)};
+build();addEventListener('resize',build);addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});mx=innerWidth/2;my=innerHeight/2;
+requestAnimationFrame(draw);
+if(!reduce){
+  /* Staggered reveal for every item a page renders into these lists. */
+  const SEL='.row,.fg,.stamps li,.cr,.kv>div,#sr tr,#cbr tr,#comp tr,.tl li,.sl li,.diff li,.br';
+  const stagger=root=>{const seen=new Map();root.querySelectorAll(SEL).forEach(el=>{if(el.dataset.fx)return;el.dataset.fx='1';const p=el.parentElement;const n=seen.get(p)||0;seen.set(p,n+1);el.style.animationDelay=(Math.min(n,14)*55)+'ms';el.classList.add('fx-in')})};
+  new MutationObserver(()=>stagger(document)).observe(document.body,{childList:true,subtree:true});stagger(document);
+  /* Verdict flash when it changes. */
+  const vw=document.getElementById('vw');if(vw)new MutationObserver(()=>{vw.classList.remove('fx-flash');void vw.offsetWidth;vw.classList.add('fx-flash')}).observe(vw,{childList:true,characterData:true,subtree:true});
+  /* Count up whole-number key figures once. */
+  const countUp=()=>document.querySelectorAll('.fg b,.big').forEach(el=>{if(el.dataset.cu)return;const m=/^(\d+)(.*)$/.exec(el.textContent.trim());if(!m||+m[1]>500)return;el.dataset.cu='1';const end=+m[1],rest=m[2],t0=performance.now();const tick=t=>{const f=Math.min(1,(t-t0)/900);el.textContent=Math.round(end*(1-Math.pow(1-f,3)))+rest;if(f<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+  new MutationObserver(countUp).observe(document.body,{childList:true,subtree:true});countUp();
+}
 }
 </script>
 </body>
