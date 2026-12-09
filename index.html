@@ -1,628 +1,427 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Khadija Taki | Cybersecurity & Governance</title>
-  <meta name="description" content="Cybersecurity, threat intelligence, AI governance, and resilient systems." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg:       #08090d;
-      --surface:  #0e0f15;
-      --card:     #11121a;
-      --card2:    #13141e;
-      --border:   rgba(255,255,255,.07);
-      --border2:  rgba(255,255,255,.11);
-      --text:     #eeeef2;
-      --muted:    #8b8d9e;
-      --faint:    #4a4c5e;
-      --red:      #c01111;
-      --red-dim:  rgba(192,17,17,.14);
-      --red-glow: rgba(192,17,17,.28);
-      --r:        14px;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 400;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-    ul { list-style: none; }
-    body::before {
-      content: '';
-      position: fixed; inset: 0; z-index: -1;
-      background:
-        radial-gradient(ellipse 900px 600px at 5% 0%,  rgba(192,17,17,.18) 0%, transparent 65%),
-        radial-gradient(ellipse 600px 400px at 95% 60%, rgba(192,17,17,.08) 0%, transparent 60%),
-        var(--bg);
-    }
-    body::after {
-      content: '';
-      position: fixed; inset: 0; z-index: -1; opacity: .03;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 160px 160px;
-      pointer-events: none;
-    }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    .mono { font-family: 'DM Mono', monospace; }
-    .serif { font-family: 'DM Serif Display', serif; }
-    header {
-      position: sticky; top: 0; z-index: 100;
-      border-bottom: 1px solid var(--border);
-      background: rgba(8,9,13,.82);
-      backdrop-filter: blur(16px) saturate(160%);
-    }
-    .header-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 24px; max-width: 1080px; margin: 0 auto;
-    }
-    .brand { display: flex; align-items: center; gap: 14px; }
-    .mark {
-      width: 40px; height: 40px; border-radius: 10px;
-      background: var(--red);
-      display: grid; place-items: center;
-      font-family: 'DM Mono', monospace;
-      font-weight: 500; font-size: 12px;
-      letter-spacing: .02em;
-      flex-shrink: 0;
-    }
-    .brand-name { font-weight: 700; font-size: 16px; letter-spacing: -.01em; }
-    .brand-tag { font-size: 11.5px; color: var(--muted); letter-spacing: .04em; margin-top: 1px; }
-    nav { display: flex; align-items: center; gap: 6px; }
-    nav a {
-      font-size: 13.5px; font-weight: 500; color: var(--muted);
-      padding: 7px 14px; border-radius: 8px;
-      transition: color .18s, background .18s;
-    }
-    nav a:hover { color: var(--text); background: rgba(255,255,255,.05); }
-    nav .nav-cta {
-      background: var(--red); color: white;
-      padding: 7px 18px; border-radius: 8px;
-      font-weight: 600; font-size: 13.5px;
-      transition: opacity .18s;
-    }
-    nav .nav-cta:hover { opacity: .85; background: var(--red); color: white; }
-    .hero { padding: 80px 0 72px; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 360px;
-      gap: 48px;
-      align-items: start;
-    }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: 'DM Mono', monospace;
-      font-size: 11px; font-weight: 500;
-      color: var(--red); letter-spacing: .12em; text-transform: uppercase;
-      border: 1px solid rgba(192,17,17,.35);
-      background: var(--red-dim);
-      padding: 5px 12px; border-radius: 4px;
-      margin-bottom: 24px;
-    }
-    .eyebrow::before {
-      content: '';
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--red);
-      animation: pulse 2s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%,100% { opacity: 1; transform: scale(1); }
-      50% { opacity: .4; transform: scale(.75); }
-    }
-    .hero h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(36px, 5vw, 54px);
-      line-height: 1.07; letter-spacing: -.02em;
-      margin-bottom: 22px;
-      color: var(--text);
-    }
-    .hero h1 em { font-style: italic; color: var(--red); }
-    .hero-sub {
-      font-size: 16px; color: var(--muted);
-      line-height: 1.65; max-width: 52ch;
-      margin-bottom: 32px;
-    }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
-    .btn-solid {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--red); color: white;
-      font-weight: 600; font-size: 14px;
-      padding: 11px 22px; border-radius: 10px;
-      transition: opacity .18s, transform .18s;
-    }
-    .btn-solid:hover { opacity: .88; transform: translateY(-1px); }
-    .btn-outline {
-      display: inline-flex; align-items: center; gap: 8px;
-      border: 1px solid var(--border2); color: var(--text);
-      font-weight: 500; font-size: 14px;
-      padding: 11px 22px; border-radius: 10px;
-      background: rgba(255,255,255,.03);
-      transition: background .18s, border-color .18s, transform .18s;
-    }
-    .btn-outline:hover {
-      background: rgba(255,255,255,.07);
-      border-color: rgba(255,255,255,.18);
-      transform: translateY(-1px);
-    }
-    .social-links { display: flex; align-items: center; gap: 20px; }
-    .social-links a {
-      font-size: 13px; font-weight: 500; color: var(--faint);
-      display: flex; align-items: center; gap: 6px;
-      transition: color .18s;
-    }
-    .social-links a:hover { color: var(--text); }
-    .social-links .sep { color: var(--faint); font-size: 10px; }
-    .focus-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 24px;
-      position: relative;
-      overflow: hidden;
-    }
-    .focus-panel::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, var(--red), transparent);
-    }
-    .panel-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 10.5px; font-weight: 500;
-      color: var(--red); letter-spacing: .14em; text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .focus-list { display: flex; flex-direction: column; gap: 10px; }
-    .focus-item {
-      display: flex; align-items: flex-start; gap: 10px;
-      font-size: 13.5px; color: var(--muted); line-height: 1.45;
-    }
-    .focus-item::before {
-      content: '▸'; color: var(--red); flex-shrink: 0;
-      margin-top: 1px; font-size: 10px;
-    }
-    .panel-divider { height: 1px; background: var(--border); margin: 18px 0; }
-    .research-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 10px; color: var(--faint);
-      text-transform: uppercase; letter-spacing: .12em;
-      margin-bottom: 6px;
-    }
-    .research-title {
-      font-weight: 700; font-size: 14px;
-      color: var(--text); letter-spacing: -.01em;
-    }
-    .research-title span { color: var(--red); }
-    .sec { padding: 56px 0; }
-    .sec-head {
-      display: flex; align-items: baseline; gap: 16px;
-      margin-bottom: 32px;
-    }
-    .sec-head h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 28px; letter-spacing: -.02em;
-    }
-    .sec-num {
-      font-family: 'DM Mono', monospace;
-      font-size: 11px; color: var(--red);
-      letter-spacing: .1em;
-    }
-    .sec-line { flex: 1; height: 1px; background: var(--border); }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 24px;
-      display: flex; flex-direction: column;
-      transition: border-color .22s, transform .22s, box-shadow .22s;
-      position: relative; overflow: hidden;
-    }
-    a.project-card { cursor: pointer; display: flex; }
-    .project-card:hover {
-      border-color: rgba(192,17,17,.4);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 40px rgba(0,0,0,.4), 0 0 0 1px rgba(192,17,17,.12);
-    }
-    .project-card::after {
-      content: '';
-      position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--red), transparent);
-      opacity: 0; transition: opacity .22s;
-    }
-    .project-card:hover::after { opacity: 1; }
-    .card-tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 10px; font-weight: 500;
-      color: var(--red); letter-spacing: .12em; text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .project-card h3 {
-      font-size: 18px; font-weight: 700;
-      letter-spacing: -.01em; margin-bottom: 10px;
-    }
-    .project-card p {
-      font-size: 13.5px; color: var(--muted);
-      line-height: 1.6; flex: 1; margin-bottom: 16px;
-    }
-    .card-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      font-size: 11px; font-weight: 500;
-      padding: 3px 10px; border-radius: 999px;
-      border: 1px solid var(--border2);
-      color: var(--faint); background: rgba(255,255,255,.025);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khadija Taki | Security research for AI and autonomous systems</title>
+<meta name="description" content="Khadija Taki is a graduate researcher at Carnegie Mellon University studying how to measure security, privacy and accountability risks in AI and autonomous systems.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Khadija Taki | Security research for AI and autonomous systems">
+<meta property="og:description" content="Can we trust the systems we hand decisions to when the evidence is incomplete? Research, publications and tools by Khadija Taki, Carnegie Mellon University.">
+<meta property="og:url" content="https://ktaki8.github.io/">
+<meta property="og:image" content="https://ktaki8.github.io/assets/tours/home-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090d;--surface:#0e0f15;--card:#11121a;--card2:#151621;
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.12);
+  --text:#eeeef2;--muted:#9a9cad;--faint:#5d5f72;
+  --red:#d4161a;--red-ink:#ff5a5e;--red-dim:rgba(212,22,26,.13);
+  --r:14px;--maxw:1120px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(ellipse 900px 600px at 0% 0%,rgba(212,22,26,.16),transparent 65%),
+  radial-gradient(ellipse 700px 500px at 100% 55%,rgba(212,22,26,.06),transparent 60%),var(--bg)}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--red-ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mono{font-family:'DM Mono',monospace}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:6px;z-index:200}
+.skip:focus{left:8px}
 
-    /* writing card accent — slightly different left border color */
-    .writing-card {
-      border-left: 2px solid rgba(192,17,17,.5);
-    }
+/* header */
+header{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border);background:rgba(8,9,13,.82);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:var(--maxw);margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:38px;height:38px;border-radius:10px;background:var(--red);display:grid;place-items:center;font-family:'DM Serif Display',serif;font-size:17px;color:#fff;flex-shrink:0}
+.brand-name{font-weight:700;font-size:15.5px;letter-spacing:-.01em;white-space:nowrap}
+.brand-tag{font-size:11.5px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+nav{display:flex;align-items:center;gap:4px}
+nav a{font-size:13.5px;font-weight:500;color:var(--muted);padding:7px 12px;border-radius:8px;transition:color .18s,background .18s}
+nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+nav .cv{color:#fff;background:var(--red);font-weight:600;padding:7px 16px;margin-left:6px}
+nav .cv:hover{background:var(--red);opacity:.88}
 
-    .approach-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 36px 40px;
-      display: grid; grid-template-columns: 1.2fr 1fr;
-      gap: 48px; align-items: center;
-      position: relative; overflow: hidden;
-    }
-    .approach-card::before {
-      content: '';
-      position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-      background: var(--red);
-    }
-    .approach-card p {
-      font-size: 16px; color: var(--muted);
-      line-height: 1.7; padding-left: 16px;
-    }
-    .approach-quote {
-      font-family: 'DM Serif Display', serif;
-      font-size: 22px; line-height: 1.35;
-      color: var(--text); letter-spacing: -.01em;
-      padding-left: 16px; border-left: 1px solid var(--border2);
-    }
-    .approach-quote em { color: var(--red); font-style: italic; }
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 40px;
-      display: grid; grid-template-columns: 1fr auto;
-      gap: 32px; align-items: center;
-    }
-    .contact-card h3 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 24px; margin-bottom: 8px;
-    }
-    .contact-card p { font-size: 14px; color: var(--muted); max-width: 48ch; }
-    .contact-email {
-      font-family: 'DM Mono', monospace;
-      font-size: 14px; color: var(--text);
-      padding: 12px 20px; border-radius: 10px;
-      border: 1px solid var(--border2);
-      background: rgba(255,255,255,.03);
-      white-space: nowrap;
-      transition: border-color .18s, background .18s;
-    }
-    .contact-email:hover {
-      border-color: rgba(192,17,17,.4);
-      background: var(--red-dim);
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px;
-      margin-top: 16px;
-    }
-    .foot-inner {
-      max-width: 1080px; margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .foot-left { font-size: 13px; color: var(--faint); }
-    .foot-right {
-      font-family: 'DM Mono', monospace;
-      font-size: 11px; color: var(--faint);
-      letter-spacing: .06em;
-    }
-    .foot-right span { color: var(--red); }
-    .fade-in {
-      opacity: 0; transform: translateY(18px);
-      animation: fadeUp .6s ease forwards;
-    }
-    .fade-in:nth-child(1) { animation-delay: .05s; }
-    .fade-in:nth-child(2) { animation-delay: .15s; }
-    .fade-in:nth-child(3) { animation-delay: .25s; }
-    .fade-in:nth-child(4) { animation-delay: .35s; }
-    .fade-in:nth-child(5) { animation-delay: .45s; }
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .hero-left > * {
-      opacity: 0; transform: translateY(16px);
-      animation: fadeUp .55s ease forwards;
-    }
-    .hero-left > *:nth-child(1) { animation-delay: .1s; }
-    .hero-left > *:nth-child(2) { animation-delay: .2s; }
-    .hero-left > *:nth-child(3) { animation-delay: .3s; }
-    .hero-left > *:nth-child(4) { animation-delay: .38s; }
-    .hero-left > *:nth-child(5) { animation-delay: .46s; }
-    .hero-right {
-      opacity: 0; transform: translateY(12px);
-      animation: fadeUp .6s ease .3s forwards;
-    }
-    @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-right { order: -1; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .approach-card { grid-template-columns: 1fr; gap: 24px; }
-      .contact-card { grid-template-columns: 1fr; }
-      nav .nav-label { display: none; }
-    }
-  </style>
+/* hero */
+.hero{padding:84px 0 56px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:11.5px;color:var(--red-ink);letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--red-ink)}
+.hero h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(34px,4.4vw,52px);line-height:1.06;letter-spacing:-.02em;margin-bottom:24px;max-width:20ch}
+.hero h1 em{font-style:italic;color:var(--red-ink)}
+.lede{font-size:17px;color:#c4c6d3;line-height:1.65;max-width:58ch;margin-bottom:30px}
+.lede strong{color:var(--text);font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:11px 20px;border-radius:10px;transition:transform .18s,background .18s,border-color .18s,opacity .18s}
+.btn:hover{transform:translateY(-1px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{opacity:.9}
+.btn-line{border:1px solid var(--border2);color:var(--text)}
+.btn-line:hover{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.03)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted)}
+.links a{display:inline-flex;align-items:center;gap:6px;transition:color .18s}
+.links a:hover{color:var(--text)}
+.links svg{width:14px;height:14px}
+
+.now{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border2);border-radius:var(--r);padding:22px 22px 20px;position:relative;overflow:hidden}
+.now::before{content:'';position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),transparent)}
+.now h2{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--red-ink);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.now li{padding:11px 0;border-top:1px solid var(--border)}
+.now li:first-child{border-top:0;padding-top:0}
+.now .k{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:2px}
+.now .v{font-size:14.5px;line-height:1.45}
+.now .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+/* evidence strip */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:var(--r);background:rgba(17,18,26,.6);margin-top:56px}
+.fact{padding:20px 22px;border-left:1px solid var(--border)}
+.fact:first-child{border-left:0}
+.fact b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:30px;line-height:1.1;letter-spacing:-.01em;margin-bottom:6px}
+.fact b i{font-style:normal;color:var(--red-ink)}
+.fact span{font-size:13px;color:var(--muted);line-height:1.45;display:block}
+
+/* sections */
+.sec{padding:76px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.sec-num{font-family:'DM Mono',monospace;font-size:12px;color:var(--red-ink)}
+.sec-head h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(28px,3.2vw,36px);letter-spacing:-.01em}
+.sec-line{flex:1;height:1px;background:var(--border);align-self:center}
+.sec-intro{color:var(--muted);max-width:66ch;margin-bottom:30px;font-size:15.5px}
+
+/* publications */
+.pubs{display:grid;gap:12px}
+.pub-group{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:20px 0 4px}
+.pub-group:first-child{margin-top:0}
+.pub{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:20px;align-items:start;padding:18px 20px;border:1px solid var(--border);border-radius:12px;background:var(--card);transition:border-color .2s}
+.pub:hover{border-color:var(--border2)}
+.pub .when{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);padding-top:3px}
+.pub h3{font-size:16.5px;font-weight:600;line-height:1.35;margin-bottom:4px}
+.pub p{font-size:14px;color:var(--muted);line-height:1.5}
+.pub p em{font-style:normal;color:#c4c6d3}
+.badge{display:inline-block;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:5px;border:1px solid var(--border2);color:var(--muted);margin-bottom:8px}
+.badge.pr{color:var(--red-ink);border-color:rgba(255,90,94,.35);background:var(--red-dim)}
+.pub .go{font-size:13px;font-weight:600;color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:6px 12px;white-space:nowrap;align-self:center;transition:border-color .18s,background .18s}
+.pub .go:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.04)}
+.pub .go.none{color:var(--faint);border-style:dashed}
+
+/* featured projects */
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fp{border:1px solid var(--border);border-radius:var(--r);background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:border-color .22s,transform .22s,box-shadow .22s}
+.fp:hover{border-color:rgba(255,90,94,.35);transform:translateY(-2px);box-shadow:0 18px 40px -24px rgba(212,22,26,.5)}
+.fp .shot{display:block;aspect-ratio:1200/627;background:#000;overflow:hidden;border-bottom:1px solid var(--border)}
+.fp .shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.fp:hover .shot img{transform:scale(1.025)}
+.fp .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.fp .tag{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--red-ink);margin-bottom:8px}
+.fp h3{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
+.fp p{font-size:14.5px;color:var(--muted);line-height:1.6;margin-bottom:18px;flex:1}
+.fp p b{color:var(--text);font-weight:600}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts a{font-size:13px;font-weight:600;padding:7px 13px;border-radius:8px;border:1px solid var(--border2);transition:border-color .18s,background .18s}
+.acts a:first-child{background:var(--red);border-color:var(--red);color:#fff}
+.acts a:hover{border-color:rgba(255,255,255,.26)}
+.acts a:first-child:hover{opacity:.9}
+
+.more-h{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:40px 0 12px}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.mp{display:block;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:16px 18px;transition:border-color .2s,background .2s}
+.mp:hover{border-color:var(--border2);background:var(--card2)}
+.mp h3{font-size:15.5px;font-weight:600;margin-bottom:4px;display:flex;justify-content:space-between;gap:10px}
+.mp h3::after{content:'→';color:var(--faint);transition:color .2s,transform .2s}
+.mp:hover h3::after{color:var(--red-ink);transform:translateX(2px)}
+.mp p{font-size:13.5px;color:var(--muted);line-height:1.5}
+
+/* talks + recognition */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.panel{border:1px solid var(--border);border-radius:var(--r);background:var(--card);padding:22px}
+.panel h3{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);margin-bottom:12px}
+.tl li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--border)}
+.tl li:first-child{border-top:0;padding-top:2px}
+.tl .d{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);padding-top:2px}
+.tl .t{font-size:14.5px;line-height:1.45}
+.tl .t small{display:block;color:var(--muted);font-size:13px}
+.rec li{padding:11px 0 11px 18px;border-top:1px solid var(--border);position:relative;font-size:14.5px;line-height:1.45}
+.rec li:first-child{border-top:0;padding-top:2px}
+.rec li::before{content:'';position:absolute;left:0;top:18px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.rec li:first-child::before{top:9px}
+.rec small{display:block;color:var(--muted);font-size:13px}
+
+/* contact */
+.contact{border:1px solid var(--border2);border-radius:18px;padding:40px;background:
+  radial-gradient(ellipse 500px 260px at 100% 0%,rgba(212,22,26,.16),transparent 70%),var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.contact h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.15;margin-bottom:10px}
+.contact p{color:var(--muted);max-width:56ch}
+.contact .cta{margin:0;justify-content:flex-end}
+
+footer{margin-top:80px;border-top:1px solid var(--border)}
+.foot{max-width:var(--maxw);margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--faint)}
+.foot a:hover{color:var(--text)}
+
+/* reveal: content is visible without JS */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.fp,.fp .shot img,.btn{transition:none}}
+
+@media (max-width:920px){
+  .hero{padding:56px 0 40px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .fact:nth-child(3){border-left:0}
+  .fact:nth-child(n+3){border-top:1px solid var(--border)}
+  .feat,.two{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr;padding:28px}
+  .contact .cta{justify-content:flex-start}
+}
+@media (max-width:720px){
+  nav a:not(.cv){display:none}
+  .brand-tag{display:none}
+  .pub{grid-template-columns:1fr;gap:6px;padding:16px}
+  .pub .go{justify-self:start;margin-top:8px}
+  .tl li{grid-template-columns:1fr;gap:2px}
+  .sec{padding-top:60px}
+}
+@media (max-width:420px){.facts{grid-template-columns:1fr}.fact{border-left:0!important;border-top:1px solid var(--border)}.fact:first-child{border-top:0}}
+</style>
 </head>
-
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header>
-  <div class="header-inner">
-    <div class="brand">
-      <div class="mark">CMU</div>
-      <div>
-        <div class="brand-name">Khadija Taki</div>
-        <div class="brand-tag">Cybersecurity · Threat Intelligence · AI Governance</div>
-      </div>
-    </div>
-    <nav>
-      <a href="#projects" class="nav-label">Work</a>
-      <a href="#writing" class="nav-label">Writing</a>
-      <a href="#about" class="nav-label">Approach</a>
-      <a href="#contact" class="nav-cta">Contact</a>
+  <div class="hdr">
+    <a class="brand" href="#top" aria-label="Khadija Taki, home">
+      <span class="mark" aria-hidden="true">KT</span>
+      <span><span class="brand-name">Khadija Taki</span><br><span class="brand-tag">Security research · AI and autonomous systems</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#talks">Talks</a>
+      <a href="#contact">Contact</a>
+      <a class="cv" href="Khadija_Taki_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
   </div>
 </header>
 
-<section class="hero">
+<main id="main">
+<section class="hero" id="top">
   <div class="wrap">
     <div class="hero-grid">
-      <div class="hero-left">
-        <div class="eyebrow">MSISPM · Carnegie Mellon University</div>
-        <h1>Designing security<br>that survives <em>complexity.</em></h1>
-        <p class="hero-sub">
-          I work across technical defense, threat intelligence, and governance
-          to strengthen resilient systems under adversarial pressure and
-          organizational uncertainty.
-        </p>
-        <div class="cta-row">
-          <a class="btn-solid" href="#projects">
-            Selected Work
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="btn-outline" href="Khadija_Taki_CV.pdf" target="_blank">
-            Download CV
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/khadijatakicyber" target="_blank">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-            LinkedIn
-          </a>
-          <span class="sep">·</span>
-          <a href="https://github.com/ktaki8" target="_blank">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            GitHub
-          </a>
-          <span class="sep">·</span>
-          <a href="mailto:ktaki@andrew.cmu.edu">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Email
-          </a>
-        </div>
-      </div>
-      <div class="hero-right">
-        <div class="focus-panel">
-          <div class="panel-label">Core Focus</div>
-          <ul class="focus-list">
-            <li class="focus-item">Detection engineering & structured threat modeling</li>
-            <li class="focus-item">Zero-click and spyware risk analysis</li>
-            <li class="focus-item">Privacy-aware AI and secure training pipelines</li>
-            <li class="focus-item">Cyber governance for critical infrastructure</li>
-          </ul>
-          <div class="panel-divider"></div>
-          <div class="research-label">Current Research Direction</div>
-          <div class="research-title"><span>SILENTFALL</span>  CTI + Detection Architecture</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Selected Work ────────────────────────────────────────────── -->
-<section id="projects" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num">01</span>
-      <h2>Selected Work</h2>
-      <div class="sec-line"></div>
-    </div>
-    <div class="projects-grid">
-      <a href="agent-trust-check/" class="project-card fade-in">
-        <div class="card-tag">AI Agent Governance · Advisory</div>
-        <h3>Agent Clearance</h3>
-        <p>Checks whether an AI agent is cleared to act: verifies its signed credential and revocation, applies a policy gate across delegation chains, keeps a tamper-evident decision log for revocation review, rates its cryptography, and writes an advisory brief. Passes its credential standard's full conformance suite.</p>
-        <div class="card-chips">
-          <span class="chip">AI Governance</span>
-          <span class="chip">Post-Quantum</span>
-          <span class="chip">Advisory</span>
-        </div>
-      </a>
-      <a href="algorithm-survival-tracker/" class="project-card fade-in">
-        <div class="card-tag">Post-Quantum · Cryptographic Risk</div>
-        <h3>Algorithm Survival Tracker</h3>
-        <p>Evidence-graded status board rating widely used cryptography against AI-assisted and quantum attack, with dated sources for every rating, a Mosca timing calculator, and a CBOM scanner that ranks what to migrate first.</p>
-        <div class="card-chips">
-          <span class="chip">PQC</span>
-          <span class="chip">CBOM</span>
-          <span class="chip">Risk Governance</span>
-        </div>
-      </a>
-      <a href="deepsight.html" class="project-card fade-in">
-        <div class="card-tag">AI Detection · Forensics</div>
-        <h3>DeepSight</h3>
-        <p>Browser-based AI video authenticity analyzer. Extracts frames and runs six forensic detection modules including temporal consistency, sensor noise analysis, and metadata profiling against known AI generation signatures.</p>
-        <div class="card-chips">
-          <span class="chip">Deepfake Detection</span>
-          <span class="chip">JavaScript</span>
-          <span class="chip">Media Forensics</span>
-        </div>
-      </a>
-      <a href="breachguard.html" class="project-card fade-in">
-        <div class="card-tag">Python · Privacy Engineering</div>
-        <h3>BreachGuard</h3>
-        <p>Credential breach aggregation and policy analysis system. Designed entropy scoring and structured risk categorization logic, reducing manual credential review by approximately 40%.</p>
-        <div class="card-chips">
-          <span class="chip">Python</span>
-          <span class="chip">Privacy Engineering</span>
-          <span class="chip">Risk Modeling</span>
-        </div>
-      </a>
-      <a href="space-cyber.html" class="project-card fade-in" target="_blank" rel="noreferrer">
-        <div class="card-tag">Threat Intelligence · AI Agents</div>
-        <h3>Space Cyber Brief Crew</h3>
-        <p>AI-powered multi-agent cyber threat intelligence pipeline that collects OSINT signals, analyzes cyber risks, and generates structured threat intelligence briefs related to space systems and critical infrastructure.</p>
-        <div class="card-chips">
-          <span class="chip">Python</span>
-          <span class="chip">CrewAI</span>
-          <span class="chip">OSINT</span>
-        </div>
-      </a>
-      <a href="blastmap.html" class="project-card fade-in">
-        <div class="card-tag">Cloud Security · AI Infrastructure</div>
-        <h3>BlastMap</h3>
-        <p>Identity-centric threat mapping framework for cloud AI infrastructure. Maps MITRE ATLAS attack tactics to machine identity over-privilege in AWS environments with continuous CloudTrail monitoring.</p>
-        <div class="card-chips">
-          <span class="chip">AWS</span>
-          <span class="chip">MITRE ATLAS</span>
-          <span class="chip">IAM Security</span>
-        </div>
-      </a>
-      <a href="silentfall.html" class="project-card fade-in">
-        <div class="card-tag">CTI · Detection Strategy</div>
-        <h3>SILENTFALL</h3>
-        <p>Threat intelligence and detection engineering framework focused on advanced attack surface mapping and zero-click exploitation analysis. Structured mapping aligned with MITRE ATT&CK.</p>
-        <div class="card-chips">
-          <span class="chip">CTI</span>
-          <span class="chip">MITRE ATT&CK</span>
-          <span class="chip">Detection Eng.</span>
-        </div>
-      </a>
-      <a href="tabletop.html" class="project-card fade-in">
-        <div class="card-tag">Governance · Incident Response</div>
-        <h3>Cyber Resilience Tabletop</h3>
-        <p>Large-scale critical infrastructure exercise combining technical incident response and governance-level decision simulation for public-private coordination.</p>
-        <div class="card-chips">
-          <span class="chip">IR Planning</span>
-          <span class="chip">Governance</span>
-          <span class="chip">Systems Risk</span>
-        </div>
-      </a>
-      <a href="socrm.html" class="project-card fade-in">
-        <div class="card-tag">Space Cybersecurity · Risk Assessment</div>
-        <h3>SOCRM</h3>
-        <p>Space Optical Communications Cyber Risk Mapper. Interactive risk assessment comparing RF vs optical architectures for NASA Artemis-class missions, with NIST SP 800-53 and MITRE ATLAS mappings.</p>
-        <div class="card-chips">
-          <span class="chip">NIST SP 800-53</span>
-          <span class="chip">MITRE ATLAS</span>
-          <span class="chip">Space Security</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ── Writing & Policy ─────────────────────────────────────────── -->
-<section id="writing" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num">02</span>
-      <h2>Writing &amp; Policy</h2>
-      <div class="sec-line"></div>
-    </div>
-    <div class="projects-grid">
-      <a href="mythos-brief.html" class="project-card writing-card fade-in">
-        <div class="card-tag">Policy Brief · AI Security Governance · May 2026</div>
-        <h3>Recognition Is Not Reasoning</h3>
-        <p>An original policy brief analyzing CVE-2026-4747 and the Claude Mythos controversy. Argues that AI vulnerability "discovery" conflates pattern recognition with reasoning — and that the governance gap this creates is the real crisis, not the exploit itself.</p>
-        <div class="card-chips">
-          <span class="chip">AI Governance</span>
-          <span class="chip">Vulnerability Disclosure</span>
-          <span class="chip">Offense-Defense Gap</span>
-          <span class="chip">Supply Chain Security</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ── Approach ─────────────────────────────────────────────────── -->
-<section id="about" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num">03</span>
-      <h2>Approach</h2>
-      <div class="sec-line"></div>
-    </div>
-    <div class="approach-card">
-      <p>
-        My work integrates technical security engineering with institutional
-        decision-making. I focus on designing defensive systems that remain
-        functional under uncertainty, adversarial pressure, and organizational
-        complexity, translating deep technical analysis into actionable
-        governance and policy recommendations.
-      </p>
-      <div class="approach-quote">
-        "Security that survives the <em>real world</em> must be built for<br>uncertainty, not ideal conditions."
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Contact ──────────────────────────────────────────────────── -->
-<section id="contact" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num">04</span>
-      <h2>Contact</h2>
-      <div class="sec-line"></div>
-    </div>
-    <div class="contact-card">
       <div>
-        <h3>Let's work together.</h3>
-        <p>Open to research collaboration, applied security work, and policy-informed technical initiatives. Currently seeking summer opportunities in security strategy and governance.</p>
+        <p class="eyebrow">Graduate researcher · Carnegie Mellon University</p>
+        <h1>Can we trust the systems we hand decisions to <em>when the evidence is incomplete?</em></h1>
+        <p class="lede">I study how to measure security, privacy and accountability risks in <strong>AI and autonomous systems</strong>: multi-agent AI, cloud identity, post-quantum cryptography and satellites. I build tools that test those risks, run controlled experiments on them, and write about how institutions should oversee them.</p>
+        <div class="cta">
+          <a class="btn btn-red" href="#research">See the research
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-line" href="Khadija_Taki_CV.pdf" target="_blank" rel="noopener">Download CV
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/khadijatakicyber" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.1 21 14.3V21h-4v-5.9c0-1.4 0-3.2-1.95-3.2S12.8 13.4 12.8 15v6H9z"/></svg>LinkedIn</a>
+          <a href="https://github.com/ktaki8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+          <a href="https://orcid.org/0009-0004-4352-9198" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM8.1 17.6H6.6V7.2h1.5zm-.75-11.8a1 1 0 1 1 0-2 1 1 0 0 1 0 2zM10.3 7.2h4c3.8 0 5.5 2.7 5.5 5.2 0 2.7-2.1 5.2-5.5 5.2h-4zm1.5 1.35v7.9h2.4c3.4 0 4.1-2.6 4.1-3.95 0-2.2-1.4-3.95-4.2-3.95z"/></svg>ORCID</a>
+          <a href="mailto:ktaki@andrew.cmu.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+        </div>
       </div>
-      <a class="contact-email" href="mailto:ktaki@andrew.cmu.edu">ktaki@andrew.cmu.edu</a>
+      <aside class="now" aria-labelledby="now-h">
+        <h2 id="now-h">Now</h2>
+        <ul>
+          <li><span class="k">Thesis</span><span class="v">OrbitalWatch<small>Detecting adversarial satellite behavior from public orbital data. Advisor: Dr. Thomas Scanlon.</small></span></li>
+          <li><span class="k">Presenting</span><span class="v">Black Hat MEA Arsenal, Riyadh<small>May 2027 · Governing the Intelligence Loop</small></span></li>
+          <li><span class="k">Teaching</span><span class="v">Software and Security (95-748)<small>Teaching Assistant, Carnegie Mellon University</small></span></li>
+          <li><span class="k">Degree</span><span class="v">M.S. Information Security Policy and Management<small>Heinz College · Boeing Scholar · May 2027</small></span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="facts rv" role="list">
+      <div class="fact" role="listitem"><b>83.1<i>%</i></b><span>Cut in measured cloud AI exposure under least privilege (BlastMap)</span></div>
+      <div class="fact" role="listitem"><b>23.3<i>%</i> → 0<i>%</i></b><span>Identifier fabrication once governance protocols were added (Space Cyber Brief Crew)</span></div>
+      <div class="fact" role="listitem"><b>AAAI</b><span>Peer-reviewed paper on multi-agent cyber defense for nuclear OT (SuSS-26)</span></div>
+      <div class="fact" role="listitem"><b>DEF CON <i>34</i></b><span>Live demonstration at the ICS Village, Las Vegas, August 2026</span></div>
     </div>
   </div>
 </section>
+
+<section class="sec" id="research" aria-labelledby="research-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2 id="research-h">Research and publications</h2><span class="sec-line"></span></div>
+    <p class="sec-intro">Papers, preprints and policy writing on AI security, autonomous systems and critical infrastructure. Each preprint has a permanent DOI.</p>
+    <div class="pubs">
+      <p class="pub-group">Peer-reviewed</p>
+      <article class="pub rv">
+        <span class="when">2026</span>
+        <div><span class="badge pr">AAAI SuSS-26</span>
+          <h3>Human-Aware Multi-Agent Cyber Defense for Distributed Nuclear OT Systems</h3>
+          <p>Rodiles Delgado, B. G., Alannis, M., &amp; <em>Taki, K.</em> AAAI 2026 Summer Symposium Series, Seoul. Tested on a simulated small modular reactor fleet testbed and demonstrated live at the DEF CON 34 ICS Village.</p></div>
+        <a class="go" href="https://doi.org/10.1609/aaaiss.v9i1.42947" target="_blank" rel="noopener">Paper</a>
+      </article>
+
+      <p class="pub-group">Preprints</p>
+      <article class="pub rv">
+        <span class="when">2026</span>
+        <div><span class="badge">Preprint · Zenodo</span>
+          <h3>Governing the Intelligence Loop: Architectural Mitigations for Epistemic Fragility in Autonomous Space-Cyber Threat Analysis</h3>
+          <p><em>Taki, K.</em> Governance protocols for a multi-agent intelligence pipeline, tested in controlled comparisons against prompt injection and fabrication.</p></div>
+        <a class="go" href="https://doi.org/10.5281/zenodo.22839736" target="_blank" rel="noopener">DOI</a>
+      </article>
+      <article class="pub rv">
+        <span class="when">2026</span>
+        <div><span class="badge">Preprint · Zenodo</span>
+          <h3>Quantum Risk and the Governance Gap: A Threat-Informed Prioritization Framework for Critical Infrastructure and Space Systems</h3>
+          <p><em>Taki, K.</em> Faculty-reviewed. Introduces the Quantum Migration Priority Score, extending Mosca's inequality, applied to water-utility SCADA and satellite constellations.</p></div>
+        <a class="go" href="https://doi.org/10.5281/zenodo.22839785" target="_blank" rel="noopener">DOI</a>
+      </article>
+      <article class="pub rv">
+        <span class="when">2026</span>
+        <div><span class="badge">Preprint · Zenodo</span>
+          <h3>BlastMap: A Policy-Level Score for How Machine Identity Over-Privilege Amplifies Cloud AI Attack Vectors</h3>
+          <p><em>Taki, K.</em> A reproducible 0 to 64 exposure score for AWS IAM policies, mapped to MITRE ATT&amp;CK and ATLAS. Presented at the CMU Scholar to Scholar Showcase.</p></div>
+        <a class="go" href="https://doi.org/10.5281/zenodo.22840236" target="_blank" rel="noopener">DOI</a>
+      </article>
+
+      <p class="pub-group">In progress and policy writing</p>
+      <article class="pub rv">
+        <span class="when">2026–27</span>
+        <div><span class="badge">Master's thesis</span>
+          <h3>OrbitalWatch: Detecting Adversarial Satellite Behavior from Public Orbital Data</h3>
+          <p><em>Taki, K.</em> An open-source anomaly detection tool that flags potentially adversarial satellite maneuvers from public two-line element data. Completion Spring 2027.</p></div>
+        <span class="go none">Spring 2027</span>
+      </article>
+      <article class="pub rv">
+        <span class="when">2026</span>
+        <div><span class="badge">Working paper</span>
+          <h3>Programmable Authority: Governing Autonomous Systems When They Can No Longer Trust Their Sensors</h3>
+          <p><em>Taki, K.</em> Working paper on who holds authority when an autonomous system's inputs can no longer be trusted.</p></div>
+        <span class="go none">Draft</span>
+      </article>
+      <article class="pub rv">
+        <span class="when">May 2026</span>
+        <div><span class="badge">Policy brief</span>
+          <h3>Recognition Is Not Reasoning: The Mythos AI Problem No One Is Governing</h3>
+          <p><em>Taki, K.</em> Argues that calling AI vulnerability finds "discovery" conflates pattern recognition with reasoning, and that the resulting governance gap matters more than the exploit itself.</p></div>
+        <a class="go" href="mythos-brief.html">Read</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projects" aria-labelledby="projects-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2 id="projects-h">Selected projects</h2><span class="sec-line"></span></div>
+    <p class="sec-intro">Working tools you can open in a browser. Each one has a 12-second silent tour.</p>
+    <div class="feat">
+      <article class="fp rv">
+        <a class="shot" href="agent-trust-check/" tabindex="-1" aria-hidden="true"><img src="assets/tours/agent-clearance-thumb.jpg" alt="" width="1200" height="627" loading="lazy"></a>
+        <div class="body"><p class="tag">AI agent governance · Post-quantum</p>
+          <h3>Agent Clearance</h3>
+          <p>Checks whether an AI agent is cleared to act. It verifies the agent's signed credential and revocation status, applies a policy gate across delegation chains, keeps a tamper-evident decision log, and rates how long the cryptography behind the credential will hold.</p>
+          <div class="acts"><a href="agent-trust-check/">Open the tool</a><a href="tours/agent-clearance.html">Watch the tour</a></div></div>
+      </article>
+      <article class="fp rv">
+        <a class="shot" href="algorithm-survival-tracker/" tabindex="-1" aria-hidden="true"><img src="assets/tours/algo-surv-thumb.jpg" alt="" width="1200" height="627" loading="lazy"></a>
+        <div class="body"><p class="tag">Post-quantum · Cryptographic risk</p>
+          <h3>Algo Surv</h3>
+          <p>A sourced status board rating common cryptography against AI-assisted and quantum attack, with an evidence grade and dated sources for every rating, a Mosca timing check, a CBOM scanner and an Open Policy Agent export.</p>
+          <div class="acts"><a href="algorithm-survival-tracker/">Open the tracker</a><a href="tours/algo-surv.html">Watch the tour</a></div></div>
+      </article>
+      <article class="fp rv">
+        <a class="shot" href="blastmap.html" tabindex="-1" aria-hidden="true"><img src="assets/tours/blastmap-thumb.jpg" alt="" width="1200" height="627" loading="lazy"></a>
+        <div class="body"><p class="tag">Cloud security · AI infrastructure</p>
+          <h3>BlastMap</h3>
+          <p>A policy-level score for how machine identity over-privilege amplifies cloud AI attack paths, mapped to MITRE ATT&amp;CK and ATLAS. Least privilege cut measured exposure by <b>83.1%</b> (59/64 to 10/64), holding across a 10,000-draw Monte Carlo sensitivity analysis.</p>
+          <div class="acts"><a href="blastmap.html">Read more</a><a href="tours/blastmap.html">Watch the tour</a></div></div>
+      </article>
+      <article class="fp rv">
+        <a class="shot" href="space-cyber.html" tabindex="-1" aria-hidden="true"><img src="assets/tours/space-cyber-thumb.jpg" alt="" width="1200" height="627" loading="lazy"></a>
+        <div class="body"><p class="tag">Multi-agent AI · Threat intelligence</p>
+          <h3>Space Cyber Brief Crew</h3>
+          <p>A governed CrewAI intelligence pipeline for space and critical infrastructure threats. Its governance protocols cut identifier fabrication from <b>23.3% to 0%</b> and agent tool-execution attempts under prompt injection from 8 of 10 runs to 0 of 10.</p>
+          <div class="acts"><a href="space-cyber.html">Read more</a><a href="tours/space-cyber.html">Watch the tour</a></div></div>
+      </article>
+    </div>
+
+    <p class="more-h">More projects</p>
+    <div class="more">
+      <a class="mp rv" href="socrm.html"><h3>SOCRM</h3><p>Cyber risk mapper for optical and hybrid space communications, with NIST SP 800-53 and MITRE ATLAS mappings.</p></a>
+      <a class="mp rv" href="deepsight.html"><h3>DeepSight</h3><p>Browser-based video authenticity analyzer running six forensic checks for signs of AI generation.</p></a>
+      <a class="mp rv" href="breachguard.html"><h3>BreachGuard</h3><p>Credential breach aggregation and policy analysis tool with entropy scoring, designed to cut manual credential review.</p></a>
+      <a class="mp rv" href="silentfall.html"><h3>SILENTFALL</h3><p>Threat intelligence and detection framework for zero-click exploitation, aligned with MITRE ATT&amp;CK.</p></a>
+      <a class="mp rv" href="tabletop.html"><h3>Cyber Resilience Tabletop</h3><p>Critical infrastructure exercise combining incident response with governance-level decisions.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="talks" aria-labelledby="talks-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2 id="talks-h">Talks and recognition</h2><span class="sec-line"></span></div>
+    <div class="two">
+      <div class="panel rv">
+        <h3>Talks and demonstrations</h3>
+        <ol class="tl">
+          <li><span class="d">May 2027</span><span class="t">Black Hat MEA Arsenal, Riyadh<small>Selected presenter: Governing the Intelligence Loop and Space Cyber Brief Crew</small></span></li>
+          <li><span class="d">Oct 2026</span><span class="t">Heinz College DC Colloquium<small>Moderator, "Security in the DMV" alumni panel</small></span></li>
+          <li><span class="d">Aug 2026</span><span class="t">DEF CON 34 ICS Village, Las Vegas<small>Live demonstration of multi-agent cyber defense for nuclear OT</small></span></li>
+          <li><span class="d">Mar 2026</span><span class="t">CMU Scholar to Scholar Showcase<small>Presenter, BlastMap</small></span></li>
+          <li><span class="d">Feb 2026</span><span class="t">Stronger Together Conference, George Washington University<small>Invited speaker</small></span></li>
+        </ol>
+      </div>
+      <div class="panel rv">
+        <h3>Recognition and service</h3>
+        <ul class="rec">
+          <li>Boeing Scholar<small>Carnegie Mellon University, 2025–2027</small></li>
+          <li>Principal Investigator and Panel Chair<small>NASA L'SPACE NPWEE Academy, Project SENTRY, 2026</small></li>
+          <li>Senior Fellow, Africa and Middle East<small>Cyber Security Forum Initiative</small></li>
+          <li>WiCyS Scholar<small>2023 to present</small></li>
+          <li>Featured in Heinz College News and The Piper<small>2026</small></li>
+          <li>U.S. Army Veteran · CMU Ambassador</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="contact rv">
+      <div>
+        <h3 id="contact-h">Let's talk.</h3>
+        <p>Open to research collaborations, and to fellowships and research roles from summer 2027.</p>
+      </div>
+      <div class="cta">
+        <a class="btn btn-red" href="mailto:ktaki@andrew.cmu.edu">ktaki@andrew.cmu.edu</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/khadijatakicyber" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
 <footer>
-  <div class="foot-inner">
-    <div class="foot-left">© 2026 Khadija Taki · All rights reserved</div>
-    <div class="foot-right">Carnegie Mellon University · <span>Heinz College</span></div>
+  <div class="foot">
+    <span>© 2026 Khadija Taki</span>
+    <span><a href="https://orcid.org/0009-0004-4352-9198" target="_blank" rel="noopener">ORCID 0009-0004-4352-9198</a> · Carnegie Mellon University, Heinz College</span>
   </div>
 </footer>
-
-<script src="script.js"></script>
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el);});
+  setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},4000);
+})();
+</script>
 </body>
 </html>
