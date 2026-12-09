@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algorithm Survival Tracker</title>
 <meta name="description" content="A sourced status board rating widely used cryptographic algorithms against classical or AI-driven attack and quantum attack, with evidence grades, uncertainty and dated sources.">
-<meta name="claude:search" content="A sourced status board for widely used cryptographic algorithms, rating each one against classical or AI-driven attack and quantum attack with an evidence grade, an uncertainty note and dated sources, plus an Open Policy Agent (Rego) policy export. Clean research-dashboard design on a deep navy background, with a status matrix, a What changed timeline linked to the rows it affects, a Mosca timing calculator and a paste-in CBOM scanner. Also known as a post-quantum readiness tracker or crypto risk dashboard.">
+<meta name="claude:search" content="A sourced status board for widely used cryptographic algorithms, rating each one against classical or AI-driven attack and quantum attack with an evidence grade, an uncertainty note and dated sources, plus an Open Policy Agent (Rego) policy export. Clean research-dashboard design on a deep navy background with an animated survival fountain where each algorithm family is a jet that rises only as high as its rating allows, with a status matrix, a What changed timeline linked to the rows it affects, a Mosca timing calculator and a paste-in CBOM scanner. Also known as a post-quantum readiness tracker or crypto risk dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@ p{margin:0}
 </div></header>
 
 <style>
-.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);grid-template-areas:"board latest" "board changes";grid-template-rows:auto 1fr;gap:28px 40px;padding-block:24px 56px;align-items:start}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);grid-template-areas:"board latest" "board changes";grid-template-rows:auto 1fr;gap:28px 40px;padding-block:22px 56px;align-items:start}
 .board{grid-area:board}.latest{grid-area:latest}.changes{grid-area:changes}
 @media (max-width:1080px){.dash{grid-template-columns:minmax(0,1fr);grid-template-areas:"latest" "board" "changes";grid-template-rows:auto}}
 
@@ -135,6 +135,35 @@ a.tag:hover{background:var(--bg3);border-color:var(--accent)}
 .sref:hover{color:var(--accent)}
 </style>
 <main id="top">
+<style>
+/* Survival fountain: one jet per algorithm family; a jet rises only as high as its rating lets it. */
+.fband{padding-top:20px}
+.ftn{position:relative;height:clamp(210px,22vw,250px);border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);overflow:hidden}
+.ftn canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;display:block}
+.ftop{position:absolute;left:12px;right:12px;top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:1}
+.ftop>*{pointer-events:auto}
+.fstat{margin:0;font-size:12.5px;color:var(--mute);background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--line);border-radius:8px;padding:4px 10px;max-width:100%}
+.fstat b{color:var(--ink);font-weight:600}
+.fseg{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.fseg label{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:6px;font-size:12px;color:var(--mute);cursor:pointer}
+.fseg input{position:absolute;opacity:0;width:1px;height:1px}
+.fseg label:has(input:checked){background:var(--bg3);color:var(--ink)}
+.fseg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:1px}
+@media (max-width:760px){.ftn{height:300px}.ftop{flex-direction:column;gap:6px}.fstat{font-size:12px}}
+</style>
+<div class="wrap fband">
+  <div class="ftn" id="ftn">
+    <canvas id="fcv" role="img" aria-label="Survival fountain"></canvas>
+    <div class="ftop">
+      <p class="fstat" id="fstat">Each jet is an algorithm family. Safe ones clear the top; weaker ones fall short. Hover or tap a jet.</p>
+      <div class="fseg" role="radiogroup" aria-label="Jet height shows">
+        <label><input type="radio" name="fax" value="worst" checked> Worst rating</label>
+        <label><input type="radio" name="fax" value="classical"> Classical and AI</label>
+        <label><input type="radio" name="fax" value="quantum"> Quantum</label>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="wrap dash">
   <section class="board" id="board" aria-labelledby="bd-h">
     <div class="bhead">
@@ -400,6 +429,7 @@ const rows=()=>{
   $('rows').innerHTML=A.filter(a=>cur==='all'||a.family===cur).map(a=>`<li class="row"><button type="button" class="rb" id="rb-${a.id}" data-id="${a.id}" aria-expanded="false" aria-controls="${narrow.matches?'ex-'+a.id:'panel'}"><span class="alg"><span class="nm">${esc(a.name)}</span><span class="aka">${esc(a.aka)}</span></span>${axCell(a,'classical')}${axCell(a,'quantum')}<span class="chev" aria-hidden="true">›</span></button><div class="inl" id="ex-${a.id}" role="region" aria-label="${esc(a.name)} assessment" hidden></div></li>`).join('');
   $('filters').innerHTML=D.families.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${f[0]===cur}">${esc(f[1])}</button>`).join('');
   if(open&&!narrow.matches){const b=$('rb-'+open);if(b)b.setAttribute('aria-expanded','true')}
+  if(FT)FT.set(A.filter(a=>cur==='all'||a.family===cur));
 };
 $('legend').textContent='Every rating carries an evidence grade: confirmed, official guidance, standing standard, expert inference or unconfirmed. Select a row for the assessment, uncertainty and dated sources.';
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;try{localStorage.setItem('ast-f',cur)}catch(x){}rows();const nb=$('filters').querySelector(`[data-f="${cur}"]`);if(nb)nb.focus()});
@@ -414,7 +444,7 @@ const evid=(a,p)=>`<div class="ev"><h3 id="${p}-h" tabindex="-1">${esc(a.name)}<
   (affecting(a.id).length?`<section><h4>On the timeline</h4><ul class="pt">${affecting(a.id).map(t=>`<li><time>${esc(t.date)}</time>${esc(t.text)}</li>`).join('')}</ul></section>`:'')+`</div>`;
 
 /* Opening and closing */
-let open=null,opener=null;
+let open=null,opener=null,FT=null;
 const panel=$('panel');
 const setExpanded=id=>document.querySelectorAll('.rb').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.id===id)));
 const closePanel=(restore=true)=>{if(panel.hidden)return;panel.hidden=true;const was=open;open=null;setExpanded(null);
@@ -456,6 +486,70 @@ $('tl-up').innerHTML=D.timeline.filter(t=>t.upcoming).map(tli).join('');
 const past=D.timeline.filter(t=>!t.upcoming).reverse(),KEEP=4;$('tl').innerHTML=past.map(tli).join('');
 const older=[...$('tl').children].slice(KEEP),mb=$('tl-more');
 if(older.length){const set=o=>{older.forEach(li=>li.hidden=!o);mb.setAttribute('aria-expanded',String(o));mb.textContent=o?'Show fewer':`Show ${older.length} earlier ${older.length==1?'entry':'entries'}`};set(false);mb.hidden=false;mb.addEventListener('click',()=>{const o=mb.getAttribute('aria-expanded')!=='true';set(o);if(o)older[0].querySelector('a,.sref')?.focus()})}
+
+/* Survival fountain */
+FT=(()=>{
+  const cv=$('fcv'),cx=cv.getContext('2d'),box=$('ftn'),root=document.documentElement;
+  const over=document.createElement('canvas');over.setAttribute('aria-hidden','true');over.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';box.insertBefore(over,box.querySelector('.ftop'));const ox=over.getContext('2d');
+  const css=n=>getComputedStyle(root).getPropertyValue(n).trim();
+  const rgb=h=>{h=(h||'#a3afc2').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return `${n>>16&255},${n>>8&255},${n&255}`};
+  const COL={};['safe','watch','weak','risk','na','accent','mute','ink'].forEach(k=>COL[k]=rgb(css('--'+k)));COL.broken='255,93,120';
+  const LV=[['safe','Safe'],['watch','Watch'],['weak','Weakened'],['risk','At risk'],['broken','Broken']];
+  let W=0,H=0,ps=[],list=[],mode='worst',hover=-1,vis=true,running=false,seed=7;
+  const moving=()=>root.classList.contains('anim');
+  const rnd=()=>moving()?Math.random():(seed=seed*16807%2147483647)/2147483647;
+  const narrowF=()=>W<520;
+  const x0=()=>narrowF()?62:96,x1=()=>W-18,base=()=>H-(narrowF()?44:34),y0=()=>narrowF()?118:62;
+  const ly=r=>r===0?y0()-8:y0()+r/4*(base()-y0())*.84;
+  const gap=()=>(x1()-x0())/Math.max(1,list.length);
+  const jx=i=>x0()+(i+.5)*gap();
+  const rank=a=>mode==='worst'?AST.worstRank(a,D):S[a[mode].status].rank;
+  const stOf=a=>{if(mode!=='worst')return a[mode].status;const c=a.classical.status,q=a.quantum.status;return S[c].rank>=S[q].rank?c:q};
+  const G=.11;
+  const spawn=i=>{const a=list[i],r=rank(a),k=stOf(a);
+    if(r<0){if(rnd()<.25)ps.push({x:jx(i)+(rnd()-.5)*4,y:base(),vx:(rnd()-.5)*.2,vy:-Math.sqrt(2*G*14),c:COL.na,m:'up',r:-1,l:0});return}
+    const v=Math.sqrt(2*G*(base()-ly(r)))*(.98+rnd()*.05);
+    ps.push({x:jx(i)+(rnd()-.5)*5,y:base(),vx:(rnd()-.5)*.28,vy:-v,c:COL[k],m:'up',r,l:0})};
+  const step=q=>{q.vy+=G;q.x+=q.vx;q.y+=q.vy;q.l++;
+    if(q.m==='up'&&q.vy>=-.15){q.m='top';
+      if(q.r===0){q.vx=(rnd()-.5)*1.6;q.vy=-rnd()*.6}
+      else if(q.r>=3){q.vx=(rnd()-.5)*(q.r===4?2.6:2);q.vy=rnd()*.4}
+      else q.vx=(rnd()-.5)*1.1}};
+  const dot=q=>{const a=q.m==='up'?.8:Math.max(.12,.85-q.l/260);cx.fillStyle=`rgba(${q.c},${a})`;cx.beginPath();cx.arc(q.x,q.y,q.m==='up'?1.5:1.8,0,6.29);cx.fill()};
+  const paint=()=>{const g=ox;g.clearRect(0,0,W,H);
+    if(hover>=0&&list[hover]){g.fillStyle=`rgba(${COL.accent},.07)`;g.fillRect(jx(hover)-gap()/2,y0()-26,gap(),base()-y0()+26)}
+    g.font=`500 ${narrowF()?10.5:11.5}px Geist,Inter,system-ui,sans-serif`;g.textAlign='left';
+    LV.forEach(([k,lab],r)=>{const y=ly(r);g.strokeStyle=`rgba(${COL.mute},.16)`;g.setLineDash([3,5]);g.beginPath();g.moveTo(x0()-8,y);g.lineTo(x1(),y);g.stroke();g.setLineDash([]);g.fillStyle=`rgba(${COL[k]||COL.broken},.92)`;g.fillText(lab,12,y+4)});
+    g.strokeStyle=`rgba(${COL.mute},.3)`;g.beginPath();g.moveTo(x0()-8,base()+1);g.lineTo(x1(),base()+1);g.stroke();
+    g.font=`500 ${narrowF()?9.5:11}px "IBM Plex Mono",ui-monospace,monospace`;g.textAlign='center';const two=gap()<80;
+    list.forEach((a,i)=>{const x=jx(i);g.fillStyle=`rgba(${COL[stOf(a)]||COL.broken},.6)`;g.beginPath();g.ellipse(x,base()+1,Math.min(gap()*.32,18),2.2,0,0,6.29);g.fill();
+      g.fillStyle=i===hover?`rgb(${COL.ink})`:`rgba(${COL.mute},.95)`;g.fillText(a.short||a.name,x,base()+(two&&i%2?29:16))})};
+  function still(){cx.clearRect(0,0,W,H);seed=7;ps=[];
+    list.forEach((a,i)=>{for(let k=0;k<60;k++){spawn(i);const q=ps[ps.length-1];if(!q)continue;const n=Math.floor(rnd()*170);for(let t=0;t<n&&q.y<base();t++)step(q)}});
+    ps.filter(q=>q.y<base()).forEach(dot);ps=[]}
+  function frame(){
+    if(!moving()){running=false;still();return}
+    requestAnimationFrame(frame);
+    if(!vis||document.hidden)return;
+    cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.3)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over';
+    if(ps.length<(narrowF()?420:900))list.forEach((a,i)=>{if(rnd()<(narrowF()?.45:.75))spawn(i)});
+    for(const q of ps){step(q);dot(q)}
+    ps=ps.filter(q=>q.y<base()+2&&q.x>x0()-30&&q.x<W+10&&q.l<500)}
+  const go=()=>{paint();if(moving()){if(!running){running=true;ps=[];requestAnimationFrame(frame)}}else still()};
+  const size=()=>{const r=box.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;for(const [c,g] of [[cv,cx],[over,ox]]){c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)}ps=[];go()};
+  const at=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left;if(x<x0()-10||!list.length)return -1;const i=Math.floor((x-x0())/gap());return i>=0&&i<list.length?i:-1};
+  const MS={worst:'its worst rating',classical:'classical and AI attack',quantum:'quantum attack'};
+  const say=()=>{const a=list[hover];$('fstat').innerHTML=a?`<b>${esc(a.name)}</b> · ${esc(S[stOf(a)].label)} on ${MS[mode]}. ${narrowF()?'Tap':'Click'} for the assessment.`:(narrowF()?'Each jet is an algorithm family. Tap one.':'Each jet is an algorithm family. Safe ones clear the top; weaker ones fall short. Hover or tap a jet.')};
+  const label=()=>cv.setAttribute('aria-label',`Survival fountain. Each jet is an algorithm family and rises only as high as ${MS[mode]==='its worst rating'?'its worst rating':'its rating on '+MS[mode]} allows: `+list.map(a=>`${a.name}, ${S[stOf(a)].label}`).join('; ')+'. The status matrix has the same ratings.');
+  cv.addEventListener('pointermove',e=>{const i=at(e);if(i!==hover){hover=i;say();paint()}});
+  cv.addEventListener('pointerleave',()=>{hover=-1;say();paint()});
+  cv.addEventListener('click',e=>{const i=at(e);if(i<0)return;hover=i;say();paint();show(list[i].id,mode==='worst'?null:mode,null)});
+  document.querySelectorAll('input[name=fax]').forEach(r=>r.addEventListener('change',()=>{mode=r.value;ps=[];label();say();if(!moving())still();paint()}));
+  new ResizeObserver(()=>{size();say()}).observe(box);
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(box);
+  new MutationObserver(go).observe(root,{attributes:true,attributeFilter:['class']});
+  return{set:l=>{list=l;hover=-1;ps=[];label();say();if(W)go()}};
+})();
 
 rows();
 
