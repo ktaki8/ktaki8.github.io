@@ -157,6 +157,11 @@ nav .cv:hover{background:var(--red);opacity:.88}
 .rec li:first-child::before{top:9px}
 .rec small{display:block;color:var(--muted);font-size:13px}
 
+.about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;border:1px solid var(--border);border-radius:var(--r);background:var(--card);padding:28px 32px}
+.about img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid rgba(103,232,249,.4);box-shadow:0 0 0 7px rgba(103,232,249,.07),0 14px 34px -14px rgba(196,18,48,.6)}
+.about p{font-size:16px;line-height:1.7;color:#c4c6d3;max-width:68ch}
+.about p+p{margin-top:10px}
+.about strong{color:var(--text);font-weight:500}
 /* contact */
 .contact{border:1px solid var(--border2);border-radius:18px;padding:40px;background:
   radial-gradient(ellipse 500px 260px at 100% 0%,rgba(196,18,48,.16),transparent 70%),var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
@@ -229,6 +234,8 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
   .fact:nth-child(n+3){border-top:1px solid var(--border)}
   .feat,.two{grid-template-columns:1fr}
   .contact{grid-template-columns:1fr;padding:28px}
+  .about{grid-template-columns:1fr;gap:20px;padding:24px;text-align:left}
+  .about img{width:120px;height:120px}
   .contact .cta{justify-content:flex-start}
 }
 @media (max-width:720px){
@@ -256,6 +263,7 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
       <a href="#talks">Talks</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a class="cv" href="Khadija_Taki_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
@@ -440,6 +448,19 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
           <li>Featured in Heinz College News and The Piper<small>2026</small></li>
           <li>U.S. Army Veteran · CMU Ambassador</li>
         </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2 id="about-h">About</h2><span class="sec-line"></span></div>
+    <div class="about rv">
+      <img src="assets/me.jpg" alt="Khadija Taki" width="150" height="150" loading="lazy">
+      <div>
+        <p>I'm a <strong>Boeing Scholar</strong> in Carnegie Mellon's M.S. in Information Security Policy and Management, a <strong>Senior Fellow</strong> at the Cyber Security Forum Initiative, and a teaching assistant for Software and Security.</p>
+        <p>I like work that sits between the code and the policy: building the tool, running the experiment, then writing down what an institution should do about it.</p>
       </div>
     </div>
   </div>
