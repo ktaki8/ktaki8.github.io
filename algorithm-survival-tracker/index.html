@@ -4,185 +4,285 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algorithm Survival Tracker</title>
-<meta name="claude:search" content="A sourced status board for widely used cryptographic algorithms, rating each one against classical or AI-driven attack and quantum attack with an evidence grade and dated sources. It includes a Mosca timing calculator and a paste-in scanner that rates the algorithms in a cryptographic bill of materials. Styled as a dark, futuristic console with a drifting lattice backdrop and pulsing signal lamps. Also known as a post-quantum readiness tracker or crypto risk dashboard.">
+<meta name="description" content="A sourced status board rating widely used cryptographic algorithms against classical or AI-driven attack and quantum attack, with evidence grades, uncertainty and dated sources.">
+<meta name="claude:search" content="A sourced status board for widely used cryptographic algorithms, rating each one against classical or AI-driven attack and quantum attack with an evidence grade, an uncertainty note and dated sources. Clean research-dashboard design on a deep navy background, with a status matrix, a What changed timeline linked to the rows it affects, a Mosca timing calculator and a paste-in CBOM scanner. Also known as a post-quantum readiness tracker or crypto risk dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a technical status report for security and policy readers
-   IDEA a railway departures board: every algorithm is a line, every threat a signal lamp
-   PICTURE the board itself, two lamp columns per algorithm, tap a row for evidence
-   COLOUR white ground, black ink, signal red accent, one grey; lamps green, yellow, orange, red
-   TYPE Archivo wide 800 for display + Archivo for text
-   LAYOUT finding title over key figures, then the full-width board; calculator and scanner below; stacks on phones */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);--rule:light-dark(#d9d9d9,#2c2c2c);--panel:light-dark(#f4f4f4,#181818);--red:#e4002b;--safe:light-dark(#0a7d3e,#3ddc84);--watch:light-dark(#a87b00,#f2c14e);--weak:light-dark(#c2570c,#ff9f43);--risk:light-dark(#e4002b,#ff4d6a);--broken:light-dark(#7a0016,#ff8a99)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Algorithm Survival Tracker by Khadija Taki.
+   Research dashboard: deep navy ground, off-white text, Geist for the interface,
+   IBM Plex Mono for dates and algorithm identifiers. Subtle dividers, flat status chips. */
+:root{color-scheme:dark;
+  --bg:#0a1224;--bg2:#0e1830;--bg3:#132140;--ink:#e9edf3;--mute:#a3afc2;--line:rgba(233,237,243,.09);--line2:rgba(233,237,243,.17);
+  --accent:#8fb0ff;
+  --safe:#62d6ab;--watch:#f0c562;--weak:#f39f63;--risk:#ff7f8a;--broken:#c62f49;--na:#a3afc2;
+  --sans:Geist,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
-a{color:inherit}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--accent);text-underline-offset:2px}
+a:hover{color:var(--ink)}
 button,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+p{margin:0}
+.mono{font-family:var(--mono);font-size:.92em;letter-spacing:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Status chips and grades */
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
+.chip.broken{color:#fff;background:var(--broken);border-color:var(--broken)}
+.chip.na{color:var(--mute);background:transparent;border-color:var(--line2)}
+.grade{font-size:12.5px;color:var(--mute)}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border:1px solid var(--line2);border-radius:6px;font-size:12px;color:var(--mute);white-space:nowrap}
+.badge b{color:var(--ink);font-weight:500}
 </style>
 </head>
 <body>
 
 <style>
-.top{border-top:10px solid var(--ink)}
-h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
-.dek{font-size:17px;max-width:68ch;margin:14px 0 0}
-.by{color:var(--grey);font-size:14px;margin-top:8px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0 20px;margin-top:26px;border-top:2px solid var(--ink)}
-.fg{padding:12px 16px 4px 0}
-.fg b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(22px,2.4vw,32px);line-height:1.1;white-space:nowrap}
-.fg span{font-size:14px;color:var(--grey)}
+.hdr{border-bottom:1px solid var(--line)}
+.hrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 32px;padding-block:22px 20px}
+.hdr h1{font-size:clamp(22px,2.4vw,28px);font-weight:650}
+.lede{color:var(--mute);margin-top:4px;max-width:72ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mute)}
+.meta a{color:var(--ink)}
+.meta time{color:var(--ink)}
 </style>
-<header class="band top"><div class="wrap">
-  <h1>256-bit elliptic curves are the weak spot. Post-quantum standards hold.</h1>
-  <p class="dek">A sourced status board for the cryptography the internet runs on, after the AI cryptanalysis disclosures of July to December 2026. Every signal carries an evidence grade and dated sources, so you can see what is proven, what is official, and what is still inference.</p>
-  <p class="by"><a href="../">Khadija Taki, portfolio</a>. Prototype. Status as of <span id="asof">December 8, 2026</span>.</p>
-  <div class="figs" id="figs"></div>
+<header class="hdr"><div class="wrap hrow">
+  <div>
+    <h1>Algorithm Survival Tracker</h1>
+    <p class="lede">Widely used cryptography rated against classical or AI attack and quantum attack, with evidence grades and dated sources.</p>
+  </div>
+  <p class="meta"><span>By <a href="../">Khadija Taki</a></span><span>As of <time id="asof" class="mono" datetime="2026-12-08">Dec 8, 2026</time></span></p>
 </div></header>
 
 <style>
-.board{background:var(--panel);border-block:2px solid var(--ink)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
-.filters button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;border-radius:22px;cursor:pointer;font-weight:600}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--grey);margin-bottom:14px}
-.hd,.row summary{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) 28px;gap:16px;align-items:center}
-.hd{font-size:14px;color:var(--grey);padding:0 0 8px;border-bottom:2px solid var(--ink)}
-.row{border-bottom:1px solid var(--rule)}
-.row summary{list-style:none;cursor:pointer;padding:14px 0;min-height:64px}
-.row summary::-webkit-details-marker{display:none}
-.nm b{font-stretch:112%;font-weight:800;font-size:19px;display:block;line-height:1.2}
-.nm span{font-size:14px;color:var(--grey)}
-.sig{display:flex;flex-direction:column;gap:2px}
-.lamp{display:inline-flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
-.lamp i{width:16px;height:16px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
-.ev{font-size:13px;color:var(--grey)}
-.chev{font-size:22px;transition:transform .2s;text-align:center}
-.row[open] .chev{transform:rotate(90deg)}
-.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px;padding:0 0 18px}
-.det h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
-.det p{margin:0;font-size:15px}
-.act{grid-column:1/-1;background:var(--bg);border-left:4px solid var(--red);padding:10px 14px;font-size:15px}
-.srcs{grid-column:1/-1;font-size:14px;color:var(--grey)}
-.srcs a{color:var(--ink)}
-@media(max-width:700px){.hd{display:none}.row summary{grid-template-columns:minmax(0,1fr) 24px;gap:8px}.row summary .nm{grid-column:1/2}.row summary .chev{grid-column:2;grid-row:1}.row summary .sig{grid-column:1/-1}.sig::before{content:attr(data-l);font-size:13px;color:var(--grey)}.det{grid-template-columns:minmax(0,1fr)}}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);grid-template-areas:"board latest" "board changes";grid-template-rows:auto 1fr;gap:28px 40px;padding-block:24px 56px;align-items:start}
+.board{grid-area:board}.latest{grid-area:latest}.changes{grid-area:changes}
+@media (max-width:1080px){.dash{grid-template-columns:minmax(0,1fr);grid-template-areas:"latest" "board" "changes";grid-template-rows:auto}}
+
+/* Latest assessment card */
+.latest{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px}
+.latest h2{font-size:17px;line-height:1.35;margin:8px 0 8px}
+.lt-sum{font-size:14px;color:var(--mute)}
+.claims{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.claims a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none}
+.claims a:hover{background:var(--bg3);border-color:var(--line2)}
+.facts{margin:16px 0 0;padding-top:6px;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0;padding-bottom:0}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:0;font-family:var(--mono);font-size:13px;white-space:nowrap}
+
+/* Status matrix */
+.bhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:14px}
+.bhead h2{font-size:17px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{height:32px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:transparent;color:var(--mute);font-size:13px;font-weight:500;cursor:pointer}
+.filters button:hover{color:var(--ink);background:var(--bg3)}
+.filters button[aria-pressed=true]{color:var(--ink);background:var(--bg3);border-color:var(--accent)}
+.cols,.rb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr) 16px;gap:16px;align-items:center}
+.cols{padding:0 14px 8px;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line2)}
+.rows{list-style:none;margin:0;padding:0}
+.row{border-bottom:1px solid var(--line)}
+.rb{width:100%;padding:13px 14px;background:transparent;border:0;border-radius:0;text-align:left;cursor:pointer;position:relative}
+.rb:hover{background:var(--bg2)}
+.rb[aria-expanded=true]{background:var(--bg3)}
+.rb[aria-expanded=true]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent)}
+.rb:focus-visible{outline-offset:-2px;border-radius:0}
+.nm{display:block;font-weight:600;font-size:15px}
+.aka{display:block;font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ax{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.ax .lbl{display:none}
+.chev{color:var(--mute);font-size:18px;line-height:1;text-align:right;transition:transform .15s}
+.rb[aria-expanded=true] .chev{color:var(--ink)}
+.legend{margin-top:14px}
+.inl{padding:4px 14px 20px;background:var(--bg3)}
+
+@media (max-width:760px){
+  .cols{display:none}
+  .rb{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 16px;gap:10px 14px;padding:14px 12px}
+  .rb .alg{grid-column:1/3}.rb .chev{grid-column:3;grid-row:1}
+  .aka{white-space:normal}
+  .ax .lbl{display:block;font-size:11.5px;color:var(--mute)}
+  .rb[aria-expanded=true] .chev{transform:rotate(90deg)}
+}
+
+/* What changed */
+.changes h2{font-size:17px;margin-bottom:4px}
+.tg{margin-top:14px}
+.tg>p{margin-bottom:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tl li[hidden]{display:none}
+.tl li:last-child,.tl li:has(+ li[hidden]){border-bottom:0}
+.tl time{font-family:var(--mono);font-size:12.5px;color:var(--mute);padding-top:1px}
+.tl li.up time{color:var(--watch)}
+.aff{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tag{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:1px 7px;border:1px solid var(--line2);border-radius:6px;font-size:12.5px;color:var(--ink);text-decoration:none}
+a.tag:hover{background:var(--bg3);border-color:var(--accent)}
+.tag .mono{color:var(--mute);font-size:11.5px}
+.tag.ctx{color:var(--mute)}
+.more{margin-top:8px;height:32px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:transparent;color:var(--mute);font-size:13px;cursor:pointer}
+.more:hover{color:var(--ink);background:var(--bg3)}
+.sref{font-family:var(--mono);font-size:12px;color:var(--mute);text-decoration:none}
+.sref:hover{color:var(--accent)}
 </style>
-<section class="band board" id="board"><div class="wrap">
-  <h2>The board</h2>
-  <div class="filters" id="filters" role="group" aria-label="Filter algorithms"></div>
-  <div class="legend" id="legend"></div>
-  <div class="hd"><span>Algorithm</span><span>Classical and AI attack</span><span>Quantum attack</span><span></span></div>
-  <div id="rows"></div>
-</div></section>
+<main id="top">
+<div class="wrap dash">
+  <section class="board" id="board" aria-labelledby="bd-h">
+    <div class="bhead">
+      <h2 id="bd-h">Status matrix</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filter algorithms by family"></div>
+    </div>
+    <div class="cols" aria-hidden="true"><span>Algorithm</span><span>Classical and AI attack</span><span>Quantum attack</span><span></span></div>
+    <ul class="rows" id="rows" aria-label="Algorithms. Select a row for its assessment, evidence and sources."></ul>
+    <p class="note legend" id="legend"></p>
+  </section>
+
+  <section class="latest" aria-labelledby="lt-h">
+    <p class="eyebrow">Latest assessment</p>
+    <h2 id="lt-h">256-bit elliptic curves are the weak spot. Post-quantum standards hold.</h2>
+    <p class="lt-sum" id="lt-s"></p>
+    <ul class="claims" id="lt-c"></ul>
+    <dl class="facts" id="figs"></dl>
+  </section>
+
+  <section class="changes" aria-labelledby="ch-h">
+    <h2 id="ch-h">What changed</h2>
+    <p class="note">Each entry links to the ratings it affects.</p>
+    <div class="tg"><p class="eyebrow">Ahead</p><ol class="tl" id="tl-up"></ol></div>
+    <div class="tg"><p class="eyebrow">Recent</p><ol class="tl" id="tl"></ol><button type="button" class="more" id="tl-more" aria-expanded="false" aria-controls="tl" hidden></button></div>
+  </section>
+</div>
+</main>
 
 <style>
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.ctl{margin:14px 0}
-.ctl label{display:flex;justify-content:space-between;font-weight:600;gap:12px}
-.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap}
-input[type=range]{width:100%;height:44px;accent-color:var(--red)}
-.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.pre button{min-height:44px;padding:4px 12px;border:1.5px solid var(--rule);background:var(--panel);border-radius:8px;cursor:pointer;font-size:14px;text-align:left}
-.pre button[aria-pressed=true]{border-color:var(--red)}
-.verdict{font-stretch:112%;font-weight:800;font-size:clamp(40px,6vw,64px);line-height:1;margin:6px 0 8px}
-.bars{margin:18px 0}
-.br{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:10px 0;font-size:14px}
-.br .tk{height:26px;background:var(--panel);position:relative}
-.br .tk div{position:absolute;inset:0 auto 0 0;transition:width .3s}
-.br b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.note{font-size:14px;color:var(--grey)}
-@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:7em minmax(0,1fr) 4em}}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--bg2);border-left:1px solid var(--line2);box-shadow:-24px 0 48px rgba(0,0,0,.35);overflow-y:auto;z-index:40;transform:translateX(0);transition:transform .18s ease-out}
+.panel[hidden]{display:block;transform:translateX(105%);visibility:hidden;transition:transform .18s ease-in,visibility 0s .18s}
+.ptop{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;background:var(--bg2);border-bottom:1px solid var(--line);z-index:1}
+.ptop button{height:32px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:transparent;cursor:pointer;font-size:13px}
+.ptop button:hover{background:var(--bg3)}
+.pbody{padding:20px 22px 40px}
+.ev h3{font-size:20px}
+.ev h3:focus{outline:none}
+.ev .aka{white-space:normal;font-size:12.5px;margin-top:4px}
+.ev section{padding:16px 0;border-bottom:1px solid var(--line)}
+.ev section:last-child{border-bottom:0}
+.ev section:focus{outline:none}
+.ev section.hit{box-shadow:inset 2px 0 0 var(--accent);padding-left:12px;margin-left:-12px}
+.ev h4{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.ev .st{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.ev p{font-size:14.5px}
+.ev .do{border-left:2px solid var(--accent);padding-left:12px}
+.ps{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.ps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline}
+.ps time{font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap}
+.pt{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.pt time{font-family:var(--mono);font-size:12px;color:var(--mute);margin-right:8px}
+.inl .ev h3{display:none}.inl .ev .aka{display:none}
+.inl .ev section:first-of-type{padding-top:8px}
+@media (max-width:760px){.panel{display:none!important}}
 </style>
-<section class="band" id="mosca"><div class="wrap two">
+<aside class="panel" id="panel" role="dialog" aria-modal="false" aria-labelledby="p-h" hidden>
+  <div class="ptop"><p class="eyebrow">Assessment</p><button type="button" id="pclose">Close <span class="vh">assessment panel</span></button></div>
+  <div class="pbody" id="pbody"></div>
+</aside>
+
+<style>
+.band{border-top:1px solid var(--line);padding-block:48px}
+.band h2{font-size:19px;margin-bottom:8px}
+.band .intro{color:var(--mute);max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.ctl{margin:16px 0}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:500;font-size:14px}
+.ctl output{font-family:var(--mono);font-size:13px;color:var(--mute);white-space:nowrap}
+input[type=range]{width:100%;height:36px;accent-color:var(--accent)}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pre button,.btns button{min-height:40px;padding:6px 12px;border:1px solid var(--line2);border-radius:8px;background:transparent;cursor:pointer;font-size:13.5px;text-align:left}
+.pre button:hover,.btns button:hover{background:var(--bg3)}
+.pre button[aria-pressed=true]{border-color:var(--accent);background:var(--bg3)}
+.out{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px}
+.verdict{font-size:clamp(30px,4vw,40px);font-weight:650;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.bars{margin:18px 0}
+.br{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:10px 0;font-size:13.5px}
+.br .tk{height:10px;background:var(--bg3);border-radius:5px;overflow:hidden}
+.br .tk div{height:100%;border-radius:5px;transition:width .25s}
+.br b{font-family:var(--mono);font-weight:400;font-size:12.5px;text-align:right;white-space:nowrap}
+textarea{width:100%;min-height:200px;font:13px/1.55 var(--mono);padding:12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg2);resize:vertical}
+textarea:focus{border-color:var(--accent);outline:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btns button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btns button.pri:hover{background:#fff}
+.sum{font-weight:600;margin:4px 0 10px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:500;border-bottom:1px solid var(--line2);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td code{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+@media (max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;font-size:12.5px}}
+.diff{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.diff li{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--mute)}
+.diff b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.sl{columns:2 24em;column-gap:40px;padding-left:1.6em;margin:12px 0 0;font-size:14px}
+.sl li{break-inside:avoid;margin-bottom:8px}
+.sl li::marker{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.sl time{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:6px}
+.sl li:target{background:var(--bg3);border-radius:4px}
+</style>
+<section class="band" id="mosca" aria-labelledby="mo-h"><div class="wrap two">
   <div>
-    <h2>Are you already late? Mosca's test</h2>
-    <p>If the years your data must stay secret (X) plus the years your migration takes (Y) exceed the years until the attack is real (Z), data encrypted today is already exposed to harvest now, decrypt later.</p>
+    <h2 id="mo-h">Are you already late? Mosca's test</h2>
+    <p class="intro">If the years your data must stay secret (X) plus the years your migration takes (Y) exceed the years until the attack is real (Z), data encrypted today is already exposed to harvest now, decrypt later.</p>
     <div class="ctl"><label for="x">X: data must stay secret <output id="xo"></output></label><input id="x" type="range" min="0" max="30" value="10"></div>
     <div class="ctl"><label for="y">Y: migration will take <output id="yo"></output></label><input id="y" type="range" min="0" max="15" value="5"></div>
     <div class="ctl"><label for="z">Z: years until the threat <output id="zo"></output></label><input id="z" type="range" min="0" max="20" step="0.5" value="4"></div>
-    <div class="pre" id="pre"></div>
+    <div class="pre" id="pre" role="group" aria-label="Threat horizon presets"></div>
   </div>
-  <div>
+  <div class="out" aria-live="polite">
     <div class="verdict" id="vd"></div>
-    <p id="vt" style="margin:0"></p>
+    <p id="vt"></p>
     <div class="bars" id="bars"></div>
     <p class="note" id="zn"></p>
   </div>
 </div></section>
 
-<style>
-.scan{background:var(--panel);border-top:2px solid var(--ink)}
-textarea{width:100%;min-height:190px;font:14px/1.5 ui-monospace,Menlo,monospace;padding:12px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg)}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.btns button{min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
-.btns button.alt{background:transparent;color:var(--ink)}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th{text-align:left;font-size:14px;color:var(--grey);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
-td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
-td code{overflow-wrap:anywhere}
-.sum{font-weight:700;margin:6px 0 12px}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--grey);text-align:left}}
-</style>
-<section class="band scan" id="scan"><div class="wrap two">
+<section class="band" id="scan" aria-labelledby="sc-h"><div class="wrap two">
   <div>
-    <h2>Rate your own inventory</h2>
-    <p>Paste a CycloneDX cryptographic bill of materials (CBOM) or a plain list of algorithm names. The scanner matches each entry to the board and ranks what to fix first. This is the hook for the quantum-readiness skill: its scan output can feed straight in here.</p>
-    <textarea id="cb" aria-label="CBOM or algorithm list" spellcheck="false"></textarea>
-    <div class="btns"><button id="go">Scan</button><button class="alt" id="smp">Load sample</button><button class="alt" id="clr">Clear</button></div>
+    <h2 id="sc-h">Rate your own inventory</h2>
+    <p class="intro">Paste a CycloneDX cryptographic bill of materials (CBOM) or a plain list of algorithm names. The scanner matches each entry to the matrix and ranks what to fix first.</p>
+    <textarea id="cb" aria-label="CBOM or algorithm list" spellcheck="false" style="margin-top:14px"></textarea>
+    <div class="btns"><button class="pri" id="go">Scan</button><button id="smp">Load sample</button><button id="clr">Clear</button></div>
     <p class="note">The text box opens with a sample CBOM for illustration. Nothing you paste leaves this page. A command-line version for CI pipelines is available on request.</p>
   </div>
-  <div>
+  <div aria-live="polite">
     <p class="sum" id="ss"></p>
     <p class="note" id="um"></p>
     <div class="tbl"><table class="stack"><thead><tr><th>Entry</th><th>Matches</th><th>Classical / AI</th><th>Quantum</th><th>Do next</th></tr></thead><tbody id="sr"></tbody></table></div>
   </div>
 </div></section>
 
-<style>
-.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--ink)}
-.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:10px 0 10px 16px;position:relative}
-.tl li::before{content:"";position:absolute;left:-7px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
-.tl li.up::before{background:var(--red);border-color:var(--red)}
-.tl time{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.diff{list-style:none;padding:0;margin:0}
-.diff li{padding:10px 0;border-bottom:1px solid var(--rule)}
-.diff b{display:block}
-@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:0}}
-</style>
-<section class="band" id="history"><div class="wrap two">
-  <div>
-    <h2>How we got here</h2>
-    <ol class="tl" id="tl"></ol>
-  </div>
-  <div>
-    <h2>Where the viral infographic overreached</h2>
-    <ul class="diff">
-      <li><b>RSA was rated "not flagged"</b>The joint statement names no algorithm, so RSA is unconfirmed either way. This board marks it "watch, unconfirmed" rather than clear.</li>
-      <li><b>HAWK-256 was called broken</b>True, but HAWK-256 is a deliberately small challenge parameter, not a deployed setting. HAWK-512 and HAWK-1024 were weakened, not broken, and HAWK is not standardized.</li>
-      <li><b>AES was one row</b>The AI result hit AES-128 cut to 7 of its 10 rounds. It says nothing new about full AES-128 or AES-256, so they get separate rows.</li>
-      <li><b>No sources per rating</b>A commenter asked for them. Here every signal carries a grade and links, so a reader can check the call.</li>
-    </ul>
-  </div>
+<section class="band" id="notes" aria-labelledby="nt-h"><div class="wrap">
+  <h2 id="nt-h">Where the viral infographic overreached</h2>
+  <ul class="diff">
+    <li><b>RSA was rated "not flagged"</b>The joint statement names no algorithm, so RSA is unconfirmed either way. This board marks it "watch, unconfirmed" rather than clear.</li>
+    <li><b>HAWK-256 was called broken</b>True, but HAWK-256 is a deliberately small challenge parameter, not a deployed setting. HAWK-512 and HAWK-1024 were weakened, not broken, and HAWK is not standardized.</li>
+    <li><b>AES was one row</b>The AI result hit AES-128 cut to 7 of its 10 rounds. It says nothing new about full AES-128 or AES-256, so they get separate rows.</li>
+    <li><b>No sources per rating</b>A commenter asked for them. Here every signal carries a grade and links, so a reader can check the call.</li>
+  </ul>
 </div></section>
 
-<style>
-.src{border-top:10px solid var(--ink)}
-.sl{columns:2 22em;column-gap:40px;padding-left:1.2em;margin:0}
-.sl li{break-inside:avoid;margin-bottom:8px;font-size:15px}
-.sl span{color:var(--grey)}
-</style>
-<footer class="band src" id="sources"><div class="wrap">
-  <h2>Sources</h2>
+<footer class="band" id="sources" aria-labelledby="so-h"><div class="wrap">
+  <h2 id="so-h">Sources</h2>
   <ol class="sl" id="sl"></ol>
-  <p class="note" style="margin-top:18px">Built by Khadija Taki. <a href="../">More work in my portfolio</a>. This is a research prototype, not security advice. Ratings reflect public information as of the date above and will change as findings are disclosed.</p>
+  <p class="note" id="foot" style="margin-top:22px">Built by Khadija Taki. <a href="../">More work in my portfolio</a>. This is a research prototype, not security advice. Ratings reflect public information as of the date above and will change as findings are disclosed.</p>
 </div></footer>
 
 <script src="js/scanner.js"></script>
@@ -190,147 +290,121 @@ td code{overflow-wrap:anywhere}
 {
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CV={safe:'--safe',watch:'--watch',weak:'--weak',risk:'--risk',broken:'--broken',na:'--grey'};
+const AXES={classical:'Classical and AI attack',quantum:'Quantum attack'};
+const AXS={classical:'Classical',quantum:'Quantum'};
+const narrow=matchMedia('(max-width: 760px)');
 const start=D=>{
 const S=D.statuses,E=D.evidence,SRC=D.sources,A=D.algorithms,keys=Object.keys(SRC),num=id=>keys.indexOf(id)+1;
-const d=new Date(D.asOf+'T12:00:00');$('asof').textContent=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-const lamp=st=>`<span class="lamp" style="--c:var(${CV[st]})"><i></i>${S[st].label}</span>`;
-const sig=(x,l)=>`<span class="sig" data-l="${l}">${lamp(x.status)}<span class="ev">${E[x.evidence]}</span></span>`;
-const src=s=>SRC[s].url?`<a href="${SRC[s].url}">[${num(s)}] ${SRC[s].title}</a>`:`[${num(s)}] ${SRC[s].title}`;
+const byId=Object.fromEntries(A.map(a=>[a.id,a]));
+const short=k=>E[k].split(':')[0].replace(' or action','');
+const chip=st=>`<span class="chip ${st}" style="--c:var(--${st})">${esc(S[st].label)}</span>`;
+const badge=k=>`<span class="badge">Evidence <b>${esc(short(k))}</b></span>`;
+const ref=r=>{const[id,axis]=r.split('/');return{a:byId[id],axis}};
+
+/* Header date */
+const d=new Date(D.asOf+'T12:00:00');$('asof').textContent=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});$('asof').setAttribute('datetime',D.asOf);
+
+/* Latest assessment */
+const L=D.latest;$('lt-h').textContent=L.title;$('lt-s').textContent=L.summary;
+$('lt-c').innerHTML=L.claims.map(c=>{const{a,axis}=ref(c.ref),x=a[axis];return `<li><a href="#a/${a.id}/${axis}"><span>${esc(c.label)}</span><span style="display:flex;gap:6px;flex-wrap:wrap">${chip(x.status)}${badge(x.evidence)}</span></a></li>`}).join('');
 const bad=A.filter(a=>AST.worstRank(a,D)>=3).length;
-$('figs').innerHTML=[[A.length,'algorithm families on the board'],[bad,'rated at risk or broken'],['Mar 15, 2027','Chrome P-256 CA cutoff'],['2030 / 2035','NIST deprecate / disallow']].map(f=>`<div class="fg"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
-$('legend').innerHTML=Object.keys(S).filter(k=>k!=='na').map(lamp).join('')+'<span>Tap a row for evidence and sources.</span>';
+$('figs').innerHTML=[[`${bad} of ${A.length}`,'rated at risk or broken'],['Mar 15, 2027','Chrome P-256 CA cutoff'],['2030 / 2035','NIST deprecate / disallow']].map(f=>`<div><dt>${f[1]}</dt><dd>${f[0]}</dd></div>`).join('');
+
+/* Status matrix */
 let cur='all';try{cur=localStorage.getItem('ast-f')||'all'}catch(e){}
-const rows=()=>{$('rows').innerHTML=A.filter(a=>cur==='all'||a.family===cur).map(a=>`<details class="row" id="r-${a.id}"><summary><span class="nm"><b>${a.name}</b><span>${a.aka}</span></span>${sig(a.classical,'Classical and AI')}${sig(a.quantum,'Quantum')}<span class="chev" aria-hidden="true">›</span></summary><div class="det"><div><h3>Classical and AI attack</h3><p>${a.classical.text}</p></div><div><h3>Quantum attack</h3><p>${a.quantum.text}</p></div><div class="act"><b>Do next: </b>${a.action}</div><div class="srcs">Sources: ${a.sources.map(src).join('; ')}</div></div></details>`).join('');
-$('filters').innerHTML=D.families.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]===cur}">${f[1]}</button>`).join('')};
-$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;try{localStorage.setItem('ast-f',cur)}catch(x){}rows()});
+if(!D.families.some(f=>f[0]===cur))cur='all';
+const axCell=(a,axis)=>`<span class="ax"><span class="lbl">${AXS[axis]}</span><span class="vh">${AXES[axis]}: </span>${chip(a[axis].status)}<span class="grade">${esc(short(a[axis].evidence))}</span></span>`;
+const rows=()=>{
+  $('rows').innerHTML=A.filter(a=>cur==='all'||a.family===cur).map(a=>`<li class="row"><button type="button" class="rb" id="rb-${a.id}" data-id="${a.id}" aria-expanded="false" aria-controls="${narrow.matches?'ex-'+a.id:'panel'}"><span class="alg"><span class="nm">${esc(a.name)}</span><span class="aka">${esc(a.aka)}</span></span>${axCell(a,'classical')}${axCell(a,'quantum')}<span class="chev" aria-hidden="true">›</span></button><div class="inl" id="ex-${a.id}" role="region" aria-label="${esc(a.name)} assessment" hidden></div></li>`).join('');
+  $('filters').innerHTML=D.families.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${f[0]===cur}">${esc(f[1])}</button>`).join('');
+  if(open&&!narrow.matches){const b=$('rb-'+open);if(b)b.setAttribute('aria-expanded','true')}
+};
+$('legend').textContent='Every rating carries an evidence grade: confirmed, official guidance, standing standard, expert inference or unconfirmed. Select a row for the assessment, uncertainty and dated sources.';
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;try{localStorage.setItem('ast-f',cur)}catch(x){}rows();const nb=$('filters').querySelector(`[data-f="${cur}"]`);if(nb)nb.focus()});
+
+/* Evidence content, shared by the desktop panel and the inline mobile view */
+const affecting=id=>D.timeline.filter(t=>t.affects.some(r=>r.split('/')[0]===id));
+const evid=(a,p)=>`<div class="ev"><h3 id="${p}-h" tabindex="-1">${esc(a.name)}</h3><p class="aka">${esc(a.aka)}</p>`+
+  ['classical','quantum'].map(axis=>`<section id="${p}-${axis}" tabindex="-1" aria-labelledby="${p}-${axis}-h"><h4 id="${p}-${axis}-h">${AXES[axis]}</h4><div class="st">${chip(a[axis].status)}${badge(a[axis].evidence)}</div><p>${esc(a[axis].text)}</p></section>`).join('')+
+  `<section><h4>Uncertainty</h4><div class="st"><span class="badge">Level <b>${esc(a.uncertainty.level[0].toUpperCase()+a.uncertainty.level.slice(1))}</b></span></div><p>${esc(a.uncertainty.text)}</p></section>`+
+  `<section><h4>Do next</h4><p class="do">${esc(a.action)}</p></section>`+
+  `<section><h4>Sources</h4><ol class="ps">${a.sources.map(s=>`<li><span><span class="sref">[${num(s)}]</span> ${SRC[s].url?`<a href="${esc(SRC[s].url)}">${esc(SRC[s].title)}</a>`:esc(SRC[s].title)}</span><time>${esc(SRC[s].date||'')}</time></li>`).join('')}</ol></section>`+
+  (affecting(a.id).length?`<section><h4>On the timeline</h4><ul class="pt">${affecting(a.id).map(t=>`<li><time>${esc(t.date)}</time>${esc(t.text)}</li>`).join('')}</ul></section>`:'')+`</div>`;
+
+/* Opening and closing */
+let open=null,opener=null;
+const panel=$('panel');
+const setExpanded=id=>document.querySelectorAll('.rb').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.id===id)));
+const closePanel=(restore=true)=>{if(panel.hidden)return;panel.hidden=true;const was=open;open=null;setExpanded(null);
+  const t=(opener&&document.body.contains(opener))?opener:$('rb-'+was);if(restore&&t)t.focus();opener=null};
+const focusAxis=(p,axis)=>{const el=axis?$(`${p}-${axis}`):$(`${p}-h`);if(!el)return;document.querySelectorAll('.ev section.hit').forEach(s=>s.classList.remove('hit'));if(axis)el.classList.add('hit');el.focus({preventScroll:true});if(p==='p'){panel.scrollTo({top:axis?Math.max(0,el.offsetTop-80):0})}else el.scrollIntoView({block:axis?'center':'nearest'})};
+const show=(id,axis,from,keep)=>{
+  const a=byId[id];if(!a)return;
+  if(cur!=='all'&&a.family!==cur){cur='all';try{localStorage.setItem('ast-f',cur)}catch(x){}rows()}
+  if(narrow.matches){
+    const b=$('rb-'+id),r=$('ex-'+id);
+    r.innerHTML=evid(a,'i-'+id);r.hidden=false;b.setAttribute('aria-expanded','true');
+    if(axis||from!==b)focusAxis('i-'+id,axis);
+  }else{
+    $('pbody').innerHTML=evid(a,'p');panel.hidden=false;open=id;opener=from||$('rb-'+id);setExpanded(id);
+    if(!keep)requestAnimationFrame(()=>focusAxis('p',axis));
+  }
+};
+const collapse=id=>{const b=$('rb-'+id),r=$('ex-'+id);if(r){r.hidden=true;r.innerHTML=''}if(b)b.setAttribute('aria-expanded','false')};
+
+$('rows').addEventListener('click',e=>{const b=e.target.closest('.rb');if(!b)return;const id=b.dataset.id;
+  if(narrow.matches){b.getAttribute('aria-expanded')==='true'?collapse(id):show(id,null,b)}
+  else{open===id?closePanel():show(id,null,b)}});
+$('rows').addEventListener('keydown',e=>{const bs=[...document.querySelectorAll('.rb')],i=bs.indexOf(document.activeElement);if(i<0)return;
+  const go={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:bs.length-1}[e.key];if(go===undefined)return;e.preventDefault();const t=bs[Math.max(0,Math.min(bs.length-1,go))];t.focus();
+  if(!narrow.matches&&open)show(t.dataset.id,null,t,true)});
+$('pclose').addEventListener('click',()=>closePanel());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();closePanel()}});
+narrow.addEventListener('change',()=>{closePanel(false);document.querySelectorAll('.inl').forEach(r=>{r.hidden=true;r.innerHTML=''});rows()});
+
+/* Links into the matrix: #a/<algorithm id>/<axis> */
+const parse=h=>{const m=/^#a\/([a-z0-9]+)(?:\/(classical|quantum))?$/.exec(h||'');return m&&byId[m[1]]?{id:m[1],axis:m[2]||null}:null};
+document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#a/"]');if(!l)return;const t=parse(l.getAttribute('href'));if(!t)return;e.preventDefault();
+  try{history.replaceState(null,'',l.getAttribute('href'))}catch(x){}show(t.id,t.axis,l)});
+addEventListener('hashchange',()=>{const t=parse(location.hash);if(t)show(t.id,t.axis,null)});
+
+/* What changed */
+const tli=t=>`<li class="${t.upcoming?'up':''}"><time>${esc(t.date)}</time><div><p>${esc(t.text)} <a class="sref" href="#src-${t.source}" aria-label="Source ${num(t.source)}">[${num(t.source)}]</a></p><div class="aff">${t.affects.length?t.affects.map(r=>{const{a,axis}=ref(r);return `<a class="tag" href="#a/${a.id}/${axis}" aria-label="${esc(a.name)}, ${AXS[axis].toLowerCase()} rating"><span class="mono" style="color:var(--ink)">${esc(a.short||a.name)}</span> <span class="mono">${AXS[axis]}</span></a>`}).join(''):'<span class="tag ctx">Policy context, no rating change</span>'}</div></div></li>`;
+$('tl-up').innerHTML=D.timeline.filter(t=>t.upcoming).map(tli).join('');
+const past=D.timeline.filter(t=>!t.upcoming).reverse(),KEEP=4;$('tl').innerHTML=past.map(tli).join('');
+const older=[...$('tl').children].slice(KEEP),mb=$('tl-more');
+if(older.length){const set=o=>{older.forEach(li=>li.hidden=!o);mb.setAttribute('aria-expanded',String(o));mb.textContent=o?'Show fewer':`Show ${older.length} earlier ${older.length==1?'entry':'entries'}`};set(false);mb.hidden=false;mb.addEventListener('click',()=>{const o=mb.getAttribute('aria-expanded')!=='true';set(o);if(o)older[0].querySelector('a,.sref')?.focus()})}
+
 rows();
+
+/* Mosca's test */
 const P=D.moscaPresets,yr=v=>`${v} ${v==1?'year':'years'}`;
-$('pre').innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-pressed="false">${p.label}</button>`).join('');
+$('pre').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(p.label)}</button>`).join('');
 const mosca=()=>{const x=+$('x').value,y=+$('y').value,z=+$('z').value,g=x+y-z,late=g>0;$('xo').textContent=yr(x);$('yo').textContent=yr(y);$('zo').textContent=yr(z);
-$('vd').textContent=late?`${yr(g)} late`:g===0?'Zero margin':`${yr(-g)} spare`;$('vd').style.color=late?'var(--red)':'var(--safe)';
+$('vd').textContent=late?`${yr(g)} late`:g===0?'Zero margin':`${yr(-g)} spare`;$('vd').style.color=late?'var(--risk)':'var(--safe)';
 $('vt').textContent=late?`Data you encrypt today with a vulnerable algorithm must stay secret until ${yr(x+y)} from now, but the threat arrives in ${yr(z)}. Start with key exchange, since recorded traffic is the exposure.`:'Your secrecy window plus migration time ends before the threat arrives. Keep the timeline honest: Y is usually underestimated.';
-const m=Math.max(x+y,z,1);$('bars').innerHTML=[['X + Y: exposure',x+y,late?'var(--red)':'var(--ink)'],['Z: threat',z,'var(--grey)']].map(b=>`<div class="br"><span>${b[0]}</span><div class="tk"><div style="width:${b[1]/m*100}%;background:${b[2]}"></div></div><b>${b[1]} yr</b></div>`).join('');
-const p=P.find(q=>q.years===z);document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',!!p&&P[b.dataset.i]===p));$('zn').textContent=p?`${p.note} Source [${num(p.source)}].`:'Custom threat horizon. Use a preset to anchor Z to a published date.'};
+const m=Math.max(x+y,z,1);$('bars').innerHTML=[['X + Y: exposure',x+y,late?'var(--risk)':'var(--ink)'],['Z: threat',z,'var(--mute)']].map(b=>`<div class="br"><span>${b[0]}</span><div class="tk"><div style="width:${b[1]/m*100}%;background:${b[2]}"></div></div><b>${b[1]} yr</b></div>`).join('');
+const p=P.find(q=>q.years===z);document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',String(!!p&&P[b.dataset.i]===p)));$('zn').innerHTML=p?`${esc(p.note)} Source <a class="sref" href="#src-${p.source}">[${num(p.source)}]</a>.`:'Custom threat horizon. Use a preset to anchor Z to a published date.'};
 ['x','y','z'].forEach(i=>$(i).addEventListener('input',mosca));
 $('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('z').value=P[b.dataset.i].years;mosca()});
 mosca();
+
+/* Inventory scanner */
 const doScan=()=>{const t=$('cb').value.trim(),r=AST.scan(t,D),h=r.hits;
 $('ss').textContent=h.length?`${h.length} algorithm ${h.length==1?'entry':'entries'} matched; ${h.filter(x=>x.rank>=3).length} at risk or broken, listed first.`:(t?'No known algorithms found. Paste CBOM JSON or names like RSA-2048, P-256, AES-256-GCM.':'Paste an inventory and press Scan.');
 $('um').textContent=r.unmatched.length?`Not recognised: ${r.unmatched.slice(0,8).join(', ')}${r.unmatched.length>8?' and more':''}`:'';
-$('sr').innerHTML=h.map(x=>`<tr><td data-l="Entry"><code>${esc(x.entry)}</code></td><td data-l="Matches">${x.algorithm.name}${x.note?`<br><span class="note">${x.note}</span>`:''}</td><td data-l="Classical / AI">${lamp(x.algorithm.classical.status)}</td><td data-l="Quantum">${lamp(x.algorithm.quantum.status)}</td><td data-l="Do next">${AST.shortAction(x.algorithm)}</td></tr>`).join('')};
+$('sr').innerHTML=h.map(x=>`<tr><td data-l="Entry"><code>${esc(x.entry)}</code></td><td data-l="Matches"><a href="#a/${x.algorithm.id}">${esc(x.algorithm.name)}</a>${x.note?`<br><span class="note">${esc(x.note)}</span>`:''}</td><td data-l="Classical / AI">${chip(x.algorithm.classical.status)}</td><td data-l="Quantum">${chip(x.algorithm.quantum.status)}</td><td data-l="Do next">${esc(AST.shortAction(x.algorithm))}</td></tr>`).join('')};
 $('go').addEventListener('click',doScan);$('smp').addEventListener('click',()=>{$('cb').value=SAMPLE;doScan()});$('clr').addEventListener('click',()=>{$('cb').value='';doScan()});
 $('cb').value=SAMPLE;doScan();
-$('tl').innerHTML=D.timeline.map(t=>`<li class="${t.upcoming?'up':''}"><time>${t.date}</time><span>${t.text} <span class="note">[${num(t.source)}]</span></span></li>`).join('');
-$('sl').innerHTML=keys.map(k=>{const s=SRC[k];return `<li>${s.url?`<a href="${s.url}">${s.title}</a>`:s.title}${s.date?` <span>${s.date}</span>`:''}</li>`}).join('');
+
+/* Sources */
+$('sl').innerHTML=keys.map(k=>{const s=SRC[k];return `<li id="src-${k}">${s.url?`<a href="${esc(s.url)}">${esc(s.title)}</a>`:esc(s.title)}${s.date?`<time>${esc(s.date)}</time>`:''}</li>`}).join('');
+
+/* Deep link on load */
+const t0=parse(location.hash);if(t0)show(t0.id,t0.axis,null);
 };
 const SAMPLE=JSON.stringify({bomFormat:'CycloneDX',specVersion:'1.6',components:['RSA-2048','ECDSA-P256','X25519MLKEM768','AES-128-GCM','AES-256-GCM','SHA-256','SHA-1','ML-DSA-65','secp384r1'].map(n=>({type:'cryptographic-asset',name:n}))},null,2);
-fetch('data/algorithms.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(e=>{$('rows').innerHTML='<p>Could not load data/algorithms.json. If you opened this file directly, serve the folder instead (for example: python3 -m http.server).</p>'});
-}
-</script>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style id="fx-theme">
-/* FUTURE THEME: one night world, fixed palette. Lattice field behind glass panels, neon signal lamps, scanning sweeps. */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#04060b;--ink:#e6eefc;--grey:#8b98b0;--rule:rgba(120,170,255,.16);--panel:rgba(10,16,28,.72);--red:#ff2e4d;--cy:#36e2ff;--safe:#21f0a0;--watch:#ffd23f;--weak:#ff9a3c;--risk:#ff2e4d;--broken:#ff6b8a;--glow:0 0 18px rgba(54,226,255,.35)}
-html{background:radial-gradient(1200px 700px at 80% -10%,rgba(255,46,77,.16),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(54,226,255,.12),transparent 60%),#04060b}
-body{background:transparent!important;font-family:Inter,system-ui,sans-serif!important}
-#fx-field{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
-h1,h2,h3,.vw,.big,.fg b,.verdict .vw{font-family:"Chakra Petch",Inter,sans-serif!important;font-stretch:normal!important;letter-spacing:.01em!important}
-h1{background:linear-gradient(90deg,#e6eefc 0%,#e6eefc 35%,var(--cy) 50%,#ff8aa0 60%,#e6eefc 75%,#e6eefc 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fx-shimmer 9s linear infinite}
-h2{position:relative;padding-left:16px}
-h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:4px;border-radius:2px;background:linear-gradient(var(--cy),var(--red));box-shadow:var(--glow)}
-.top,.src,.check{border-top:0!important;position:relative}
-.top::before,.src::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--cy),var(--red),transparent);background-size:200% 100%;animation:fx-flow 4s linear infinite}
-code,textarea,pre{font-family:"JetBrains Mono",ui-monospace,monospace!important}
-a{color:var(--cy)}
-.board,.scan,.ctx,.conf{background:var(--panel)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-block:1px solid var(--rule)!important;position:relative;overflow:hidden}
-.board::after{content:"";position:absolute;left:0;right:0;top:-160px;height:160px;background:linear-gradient(180deg,transparent,rgba(54,226,255,.07),rgba(54,226,255,.16),transparent);animation:fx-sweep 7s cubic-bezier(.5,0,.5,1) infinite;pointer-events:none}
-.figs{border-top:1px solid var(--rule)!important}
-.fg b{color:#fff;text-shadow:0 0 16px rgba(54,226,255,.45)}
-.hd{border-bottom:1px solid var(--cy)!important;color:var(--cy)!important;text-transform:none}
-.row{border-bottom:1px solid var(--rule)!important;transition:background .25s}
-.row:hover{background:rgba(54,226,255,.05)}
-.row[open]{background:rgba(54,226,255,.06)}
-.nm b{color:#fff}
-.act{background:rgba(255,46,77,.08)!important;border-left-color:var(--red)!important}
-.lamp i{background:var(--c)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent),0 0 14px var(--c)!important;animation:fx-pulse 2.6s ease-in-out infinite}
-.lamp[style*="--risk"] i,.lamp[style*="--broken"] i{animation-duration:1.15s}
-.filters button,.btn,.pre button,.btns button{border:1px solid var(--cy)!important;background:rgba(54,226,255,.06)!important;color:var(--ink)!important;border-radius:10px!important;transition:box-shadow .2s,background .2s,transform .1s}
-.filters button:hover,.btn:hover,.pre button:hover,.btns button:hover{box-shadow:var(--glow);background:rgba(54,226,255,.14)!important}
-.filters button:active,.btn:active{transform:translateY(1px)}
-.filters button[aria-pressed=true],.pre button[aria-pressed=true],.btn:not(.alt),.btns button:not(.alt){background:linear-gradient(90deg,rgba(54,226,255,.28),rgba(255,46,77,.28))!important;box-shadow:var(--glow)}
-textarea,input[type=text],select{background:rgba(4,8,16,.8)!important;border:1px solid var(--rule)!important;color:var(--ink)!important;transition:border-color .2s,box-shadow .2s}
-textarea:focus,input[type=text]:focus,select:focus{border-color:var(--cy)!important;box-shadow:var(--glow);outline:none}
-input[type=range]{accent-color:var(--cy)!important}
-.br .tk{background:rgba(255,255,255,.06)!important;border-radius:4px;overflow:hidden}
-.br .tk div{box-shadow:0 0 12px currentColor}
-.verdict{background:rgba(6,12,22,.85)!important;border:1px solid var(--cy)!important;position:relative;box-shadow:inset 0 0 40px rgba(54,226,255,.06),var(--glow)}
-.verdict::before,.verdict::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--cy)}
-.verdict::before{left:-1px;top:-1px;border-right:0;border-bottom:0}.verdict::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
-.vw{text-shadow:0 0 22px currentColor}
-.fx-flash{animation:fx-flash .7s ease-out}
-.stamps li,.kv div{background:rgba(6,12,22,.75)!important;border:1px solid var(--rule)!important}
-.stamps li.ok{border-color:color-mix(in srgb,var(--safe) 45%,transparent)!important}
-.stamps li.bad{border-color:color-mix(in srgb,var(--red) 60%,transparent)!important;box-shadow:0 0 16px rgba(255,46,77,.25)}
-.stamps li .mk{box-shadow:0 0 12px currentColor}
-.finding{background:rgba(255,46,77,.08)!important}
-.banner{background:rgba(255,154,60,.08)}
-th{color:var(--cy)!important;border-bottom-color:var(--cy)!important}
-td{border-bottom-color:var(--rule)!important}
-.tl{border-left:2px solid var(--cy)!important}
-.tl li::before{background:var(--bg)!important;border-color:var(--cy)!important;box-shadow:var(--glow)}
-.tl li.up::before{background:var(--red)!important;border-color:var(--red)!important;animation:fx-pulse 1.4s ease-in-out infinite}
-.diff li{border-bottom-color:var(--rule)!important}
-.fx-in{animation:fx-rise .6s cubic-bezier(.2,.7,.2,1) both}
-@keyframes fx-rise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-@keyframes fx-pulse{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(1.6);transform:scale(1.15)}}
-@keyframes fx-shimmer{to{background-position:-300% 0}}
-@keyframes fx-flow{to{background-position:-200% 0}}
-@keyframes fx-sweep{0%{top:-160px}60%,100%{top:110%}}
-@keyframes fx-flash{0%{transform:scale(.92);opacity:.2;filter:blur(6px)}60%{transform:scale(1.03)}100%{transform:none;opacity:1;filter:none}}
-#fx-motion{position:fixed;right:14px;bottom:14px;z-index:50;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--cy);background:rgba(4,8,16,.85);color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
-#fx-motion:hover{box-shadow:var(--glow)}
-.fx-still h1,.fx-still .lamp i,.fx-still .board::after,.fx-still .top::before,.fx-still .src::before,.fx-still .tl li.up::before{animation:none!important}
-@media (prefers-reduced-motion:reduce){h1,.lamp i,.board::after,.top::before,.src::before,.tl li.up::before{animation:none!important}.fx-in,.fx-flash{animation:none!important}}
-</style>
-<script>
-/* FUTURE THEME: lattice field, staggered reveals, verdict flash, count-up figures. */
-{
-const prefReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const M=window.FXM=window.FXM||{on:(()=>{try{return localStorage.getItem('fx-motion')!=='off'}catch(e){return true}})(),subs:[]};
-let reduce=prefReduce||!M.on;document.documentElement.classList.toggle('fx-still',reduce);
-/* Motion switch: one button for every animation on the page, remembered in this browser. */
-const sw=document.createElement('button');sw.type='button';sw.id='fx-motion';sw.setAttribute('aria-pressed',String(!reduce));
-const label=()=>{sw.textContent=M.on?'Motion: on':'Motion: off';sw.setAttribute('aria-pressed',String(M.on))};label();
-sw.addEventListener('click',()=>{M.on=!M.on;try{localStorage.setItem('fx-motion',M.on?'on':'off')}catch(e){}label();reduce=prefReduce||!M.on;document.documentElement.classList.toggle('fx-still',reduce);M.subs.forEach(f=>f(M.on))});
-if(!prefReduce)document.body.appendChild(sw);
-/* Lattice field: jittered grid points drifting, linked to near neighbours; a few red nodes flicker. */
-const cv=document.createElement('canvas');cv.id='fx-field';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
-const cx=cv.getContext('2d');let W=0,H=0,pts=[],mx=0,my=0,seed=7;
-const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const build=()=>{const dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-  const step=W<600?78:96;pts=[];seed=7;for(let y=-step;y<H+step;y+=step)for(let x=-step;x<W+step;x+=step)pts.push({x:x+(rnd()-.5)*step*.6,y:y+(rnd()-.5)*step*.6,p:rnd()*6.28,s:.4+rnd()*.8,hot:rnd()<.06})};
-const draw=t=>{cx.clearRect(0,0,W,H);const k=t/1000,ox=(mx-W/2)*.012,oy=(my-H/2)*.012;
-  const P=pts.map(q=>({x:q.x+Math.sin(k*q.s*.5+q.p)*9+ox,y:q.y+Math.cos(k*q.s*.4+q.p)*9+oy,hot:q.hot,a:.5+.5*Math.sin(k*q.s*2+q.p)}));
-  const lim=(W<600?78:96)*1.25;cx.lineWidth=1;
-  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=Math.hypot(dx,dy);if(d<lim){const hot=P[i].hot||P[j].hot;cx.strokeStyle=hot?`rgba(255,46,77,${.18*(1-d/lim)*(.5+.5*P[i].a)})`:`rgba(54,226,255,${.13*(1-d/lim)})`;cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}
-  for(const q of P){cx.fillStyle=q.hot?`rgba(255,46,77,${.35+.6*q.a})`:`rgba(150,230,255,${.25+.35*q.a})`;cx.beginPath();cx.arc(q.x,q.y,q.hot?2.4:1.5,0,6.29);cx.fill()}
-  if(!reduce&&!document.hidden)requestAnimationFrame(draw);else running=false};
-let running=false;const go=()=>{if(!running){running=true;requestAnimationFrame(draw)}};
-build();addEventListener('resize',()=>{build();if(reduce)requestAnimationFrame(draw)});addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});mx=innerWidth/2;my=innerHeight/2;
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduce)go()});
-M.subs.push(()=>{if(reduce)requestAnimationFrame(draw);else go()});go();
-if(!prefReduce){
-  /* Staggered reveal for every item a page renders into these lists. */
-  const SEL='.row,.fg,.stamps li,.cr,.kv>div,#sr tr,#cbr tr,#comp tr,.tl li,.sl li,.diff li,.br';
-  const stagger=root=>{const seen=new Map();root.querySelectorAll(SEL).forEach(el=>{if(el.dataset.fx)return;el.dataset.fx='1';const p=el.parentElement;const n=seen.get(p)||0;seen.set(p,n+1);el.style.animationDelay=(Math.min(n,14)*55)+'ms';el.classList.add('fx-in')})};
-  new MutationObserver(()=>stagger(document)).observe(document.body,{childList:true,subtree:true});stagger(document);
-  /* Verdict flash when it changes. */
-  const vw=document.getElementById('vw');if(vw)new MutationObserver(()=>{vw.classList.remove('fx-flash');void vw.offsetWidth;vw.classList.add('fx-flash')}).observe(vw,{childList:true,characterData:true,subtree:true});
-  /* Count up whole-number key figures once. */
-  const countUp=()=>document.querySelectorAll('.fg b,.big').forEach(el=>{if(el.dataset.cu)return;const m=/^(\d+)(.*)$/.exec(el.textContent.trim());if(!m||+m[1]>500)return;el.dataset.cu='1';const end=+m[1],rest=m[2],t0=performance.now();const tick=t=>{const f=Math.min(1,(t-t0)/900);el.textContent=Math.round(end*(1-Math.pow(1-f,3)))+rest;if(f<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
-  new MutationObserver(countUp).observe(document.body,{childList:true,subtree:true});countUp();
-}
+fetch('data/algorithms.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(e=>{console.error(e);$('rows').innerHTML='<li class="note" style="padding:14px">Could not load data/algorithms.json. If you opened this file directly, serve the folder instead (for example: python3 -m http.server).</li>'});
 }
 </script>
 </body>
