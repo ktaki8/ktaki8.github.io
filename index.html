@@ -22,7 +22,7 @@
   --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.12);
   --text:#eeeef2;--muted:#9a9cad;--faint:#5d5f72;
   --red:#d4161a;--red-ink:#ff5a5e;--red-dim:rgba(212,22,26,.13);
-  --r:14px;--maxw:1120px;
+  --r:14px;--maxw:1120px;--cy:#67e8f9;--cy-dim:rgba(103,232,249,.12);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -30,7 +30,8 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body::before{content:'';position:fixed;inset:0;z-index:-1;background:
   radial-gradient(ellipse 900px 600px at 0% 0%,rgba(212,22,26,.16),transparent 65%),
-  radial-gradient(ellipse 700px 500px at 100% 55%,rgba(212,22,26,.06),transparent 60%),var(--bg)}
+  radial-gradient(ellipse 700px 500px at 100% 55%,rgba(103,232,249,.05),transparent 60%),var(--bg)}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000,transparent 75%)}
 a{color:inherit;text-decoration:none}
 ul,ol{list-style:none}
 img{max-width:100%;display:block}
@@ -55,7 +56,7 @@ nav .cv:hover{background:var(--red);opacity:.88}
 
 /* hero */
 .hero{padding:84px 0 56px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:11.5px;color:var(--red-ink);letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
 .eyebrow::before{content:'';width:24px;height:1px;background:var(--red-ink)}
 .hero h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(34px,4.4vw,52px);line-height:1.06;letter-spacing:-.02em;margin-bottom:24px;max-width:20ch}
@@ -74,22 +75,21 @@ nav .cv:hover{background:var(--red);opacity:.88}
 .links a:hover{color:var(--text)}
 .links svg{width:14px;height:14px}
 
-.now{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border2);border-radius:var(--r);padding:22px 22px 20px;position:relative;overflow:hidden}
-.now::before{content:'';position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),transparent)}
-.now h2{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--red-ink);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
-.now li{padding:11px 0;border-top:1px solid var(--border)}
-.now li:first-child{border-top:0;padding-top:0}
-.now .k{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:2px}
-.now .v{font-size:14.5px;line-height:1.45}
-.now .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-
+.now{border:1px solid var(--border2);border-radius:var(--r);padding:18px 22px;position:relative;margin-top:48px;display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:22px;align-items:start}
+.now h2{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--cy);letter-spacing:.14em;text-transform:uppercase;padding-top:2px;white-space:nowrap}
+.now ul{display:contents}
+.now li{border-left:1px solid var(--border);padding-left:18px}
+.now .k{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+.now .v{font-size:14px;line-height:1.4;font-weight:500}
+.now .v small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;font-weight:400}
+.viz{min-height:440px}
 /* evidence strip */
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:var(--r);background:rgba(17,18,26,.6);margin-top:56px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:var(--r);background:rgba(17,18,26,.6);margin-top:14px}
 .fact{padding:20px 22px;border-left:1px solid var(--border)}
 .fact:first-child{border-left:0}
 .fact b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:30px;line-height:1.1;letter-spacing:-.01em;margin-bottom:6px}
 .fact b i{font-style:normal;color:var(--red-ink)}
-.fact span{font-size:13px;color:var(--muted);line-height:1.45;display:block}
+.fact>span{font-size:13px;color:var(--muted);line-height:1.45;display:block}
 
 /* sections */
 .sec{padding:76px 0 8px}
@@ -173,9 +173,54 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.fp,.fp .shot img,.btn{transition:none}}
 
+
+/* motion layer */
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--cy))}
+.hero{position:relative;overflow:hidden}
+#orbit{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero h1 em{background:linear-gradient(100deg,#ff5a5e 0%,#ff9a8b 30%,#ff5a5e 55%,#ff3d6e 80%,#ff5a5e 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite;padding-right:.08em}
+@keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.js .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease;transition-delay:calc(var(--i)*55ms)}
+.js .hero h1.on .w{opacity:1;transform:none;filter:none}
+.js .hero .eyebrow,.js .hero .lede,.js .hero .cta,.js .hero .links{opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease}
+.js .hero.on .eyebrow{opacity:1;transform:none}
+.js .hero.on .lede{opacity:1;transform:none;transition-delay:.55s}
+.js .hero.on .cta{opacity:1;transform:none;transition-delay:.7s}
+.js .hero.on .links{opacity:1;transform:none;transition-delay:.8s}
+.now{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(17,18,26,.72)}
+.now::after{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,rgba(103,232,249,.55) 80%,rgba(255,90,94,.6) 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 9s linear infinite;pointer-events:none}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 0 rgba(103,232,249,.6);animation:ping 2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(103,232,249,.55)}100%{box-shadow:0 0 0 9px rgba(103,232,249,0)}}
+.fact b i{color:var(--cy)}
+.fact{position:relative;overflow:hidden}
+.fact::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--red),var(--cy));transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .2s}
+.facts.in .fact::after{transform:scaleX(1)}
+.sec-line{transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,90,94,.55),rgba(103,232,249,.25) 40%,var(--border))}
+.js .sec-line{transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .sec-head.in .sec-line{transform:scaleX(1)}
+.glow{position:relative}
+.glow::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(103,232,249,.09),transparent 45%)}
+.glow:hover::before{opacity:1}
+.fp .shot{position:relative}
+.fp .shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.fp .shot.playing video{opacity:1}
+.fp .shot .hint{position:absolute;right:12px;bottom:12px;z-index:2;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(8,9,13,.72);border:1px solid rgba(255,255,255,.18);padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px);transition:opacity .3s}
+.fp .shot.playing .hint{opacity:0}
+.badge.pr{color:var(--red-ink)}
+.acts a:not(:first-child):hover{border-color:rgba(103,232,249,.5);color:#dffbff}
+@media (prefers-reduced-motion:reduce){.hero h1 em,.now::after,.live::before{animation:none}.js .hero h1 .w,.js .hero .eyebrow,.js .hero .lede,.js .hero .cta,.js .hero .links{opacity:1;transform:none;filter:none;transition:none}.js .sec-line{transform:none}}
+
 @media (max-width:920px){
   .hero{padding:56px 0 40px}
-  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .hero-grid{grid-template-columns:1fr;gap:0}
+  .viz{display:none}
+  .now{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .now h2{grid-column:1/-1}
+  .now li{border-left:0;padding-left:0}
   .facts{grid-template-columns:repeat(2,1fr)}
   .fact:nth-child(3){border-left:0}
   .fact:nth-child(n+3){border-top:1px solid var(--border)}
@@ -191,9 +236,10 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
   .tl li{grid-template-columns:1fr;gap:2px}
   .sec{padding-top:60px}
 }
-@media (max-width:420px){.facts{grid-template-columns:1fr}.fact{border-left:0!important;border-top:1px solid var(--border)}.fact:first-child{border-top:0}}
+@media (max-width:420px){.now{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.fact{border-left:0!important;border-top:1px solid var(--border)}.fact:first-child{border-top:0}}
 </style>
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -211,10 +257,12 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
       <a class="cv" href="Khadija_Taki_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
   </div>
+  <div class="prog" aria-hidden="true"></div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
+  <canvas id="orbit" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -234,8 +282,11 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
           <a href="mailto:ktaki@andrew.cmu.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
         </div>
       </div>
-      <aside class="now" aria-labelledby="now-h">
-        <h2 id="now-h">Now</h2>
+      <div class="viz" aria-hidden="true"></div>
+    </div>
+
+    <aside class="now rv" aria-labelledby="now-h">
+        <h2 id="now-h"><span class="live">Now</span></h2>
         <ul>
           <li><span class="k">Thesis</span><span class="v">OrbitalWatch<small>Detecting adversarial satellite behavior from public orbital data. Advisor: Dr. Thomas Scanlon.</small></span></li>
           <li><span class="k">Presenting</span><span class="v">Black Hat MEA Arsenal, Riyadh<small>May 2027 · Governing the Intelligence Loop</small></span></li>
@@ -243,11 +294,10 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
           <li><span class="k">Degree</span><span class="v">M.S. Information Security Policy and Management<small>Heinz College · Boeing Scholar · May 2027</small></span></li>
         </ul>
       </aside>
-    </div>
 
     <div class="facts rv" role="list">
-      <div class="fact" role="listitem"><b>83.1<i>%</i></b><span>Cut in measured cloud AI exposure under least privilege (BlastMap)</span></div>
-      <div class="fact" role="listitem"><b>23.3<i>%</i> → 0<i>%</i></b><span>Identifier fabrication once governance protocols were added (Space Cyber Brief Crew)</span></div>
+      <div class="fact" role="listitem"><b><span data-count="83.1" data-dec="1">83.1</span><i>%</i></b><span>Cut in measured cloud AI exposure under least privilege (BlastMap)</span></div>
+      <div class="fact" role="listitem"><b><span data-count="23.3" data-dec="1">23.3</span><i>%</i> → 0<i>%</i></b><span>Identifier fabrication once governance protocols were added (Space Cyber Brief Crew)</span></div>
       <div class="fact" role="listitem"><b>AAAI</b><span>Peer-reviewed paper on multi-agent cyber defense for nuclear OT (SuSS-26)</span></div>
       <div class="fact" role="listitem"><b>DEF CON <i>34</i></b><span>Live demonstration at the ICS Village, Las Vegas, August 2026</span></div>
     </div>
@@ -260,7 +310,7 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
     <p class="sec-intro">Papers, preprints and policy writing on AI security, autonomous systems and critical infrastructure. Each preprint has a permanent DOI.</p>
     <div class="pubs">
       <p class="pub-group">Peer-reviewed</p>
-      <article class="pub rv">
+      <article class="pub rv glow">
         <span class="when">2026</span>
         <div><span class="badge pr">AAAI SuSS-26</span>
           <h3>Human-Aware Multi-Agent Cyber Defense for Distributed Nuclear OT Systems</h3>
@@ -269,21 +319,21 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
       </article>
 
       <p class="pub-group">Preprints</p>
-      <article class="pub rv">
+      <article class="pub rv glow">
         <span class="when">2026</span>
         <div><span class="badge">Preprint · Zenodo</span>
           <h3>Governing the Intelligence Loop: Architectural Mitigations for Epistemic Fragility in Autonomous Space-Cyber Threat Analysis</h3>
           <p><em>Taki, K.</em> Governance protocols for a multi-agent intelligence pipeline, tested in controlled comparisons against prompt injection and fabrication.</p></div>
         <a class="go" href="https://doi.org/10.5281/zenodo.22839736" target="_blank" rel="noopener">DOI</a>
       </article>
-      <article class="pub rv">
+      <article class="pub rv glow">
         <span class="when">2026</span>
         <div><span class="badge">Preprint · Zenodo</span>
           <h3>Quantum Risk and the Governance Gap: A Threat-Informed Prioritization Framework for Critical Infrastructure and Space Systems</h3>
           <p><em>Taki, K.</em> Faculty-reviewed. Introduces the Quantum Migration Priority Score, extending Mosca's inequality, applied to water-utility SCADA and satellite constellations.</p></div>
         <a class="go" href="https://doi.org/10.5281/zenodo.22839785" target="_blank" rel="noopener">DOI</a>
       </article>
-      <article class="pub rv">
+      <article class="pub rv glow">
         <span class="when">2026</span>
         <div><span class="badge">Preprint · Zenodo</span>
           <h3>BlastMap: A Policy-Level Score for How Machine Identity Over-Privilege Amplifies Cloud AI Attack Vectors</h3>
@@ -292,21 +342,21 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
       </article>
 
       <p class="pub-group">In progress and policy writing</p>
-      <article class="pub rv">
+      <article class="pub rv glow">
         <span class="when">2026–27</span>
         <div><span class="badge">Master's thesis</span>
           <h3>OrbitalWatch: Detecting Adversarial Satellite Behavior from Public Orbital Data</h3>
           <p><em>Taki, K.</em> An open-source anomaly detection tool that flags potentially adversarial satellite maneuvers from public two-line element data. Completion Spring 2027.</p></div>
         <span class="go none">Spring 2027</span>
       </article>
-      <article class="pub rv">
+      <article class="pub rv glow">
         <span class="when">2026</span>
         <div><span class="badge">Working paper</span>
           <h3>Programmable Authority: Governing Autonomous Systems When They Can No Longer Trust Their Sensors</h3>
           <p><em>Taki, K.</em> Working paper on who holds authority when an autonomous system's inputs can no longer be trusted.</p></div>
         <span class="go none">Draft</span>
       </article>
-      <article class="pub rv">
+      <article class="pub rv glow">
         <span class="when">May 2026</span>
         <div><span class="badge">Policy brief</span>
           <h3>Recognition Is Not Reasoning: The Mythos AI Problem No One Is Governing</h3>
@@ -322,29 +372,29 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
     <div class="sec-head"><span class="sec-num">02</span><h2 id="projects-h">Selected projects</h2><span class="sec-line"></span></div>
     <p class="sec-intro">Working tools you can open in a browser. Each one has a 12-second silent tour.</p>
     <div class="feat">
-      <article class="fp rv">
-        <a class="shot" href="agent-trust-check/" tabindex="-1" aria-hidden="true"><img src="assets/tours/agent-clearance-thumb.jpg" alt="" width="1200" height="627" loading="lazy"></a>
+      <article class="fp rv glow">
+        <a class="shot" href="agent-trust-check/" tabindex="-1" aria-hidden="true"><img src="assets/tours/agent-clearance-thumb.jpg" alt="" width="1200" height="627" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/tours/agent-clearance-preview.mp4"></video><span class="hint">▶ Preview</span></a>
         <div class="body"><p class="tag">AI agent governance · Post-quantum</p>
           <h3>Agent Clearance</h3>
           <p>Checks whether an AI agent is cleared to act. It verifies the agent's signed credential and revocation status, applies a policy gate across delegation chains, keeps a tamper-evident decision log, and rates how long the cryptography behind the credential will hold.</p>
           <div class="acts"><a href="agent-trust-check/">Open the tool</a><a href="tours/agent-clearance.html">Watch the tour</a></div></div>
       </article>
-      <article class="fp rv">
-        <a class="shot" href="algorithm-survival-tracker/" tabindex="-1" aria-hidden="true"><img src="assets/tours/algo-surv-thumb.jpg" alt="" width="1200" height="627" loading="lazy"></a>
+      <article class="fp rv glow">
+        <a class="shot" href="algorithm-survival-tracker/" tabindex="-1" aria-hidden="true"><img src="assets/tours/algo-surv-thumb.jpg" alt="" width="1200" height="627" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/tours/algo-surv-preview.mp4"></video><span class="hint">▶ Preview</span></a>
         <div class="body"><p class="tag">Post-quantum · Cryptographic risk</p>
           <h3>Algo Surv</h3>
           <p>A sourced status board rating common cryptography against AI-assisted and quantum attack, with an evidence grade and dated sources for every rating, a Mosca timing check, a CBOM scanner and an Open Policy Agent export.</p>
           <div class="acts"><a href="algorithm-survival-tracker/">Open the tracker</a><a href="tours/algo-surv.html">Watch the tour</a></div></div>
       </article>
-      <article class="fp rv">
-        <a class="shot" href="blastmap.html" tabindex="-1" aria-hidden="true"><img src="assets/tours/blastmap-thumb.jpg" alt="" width="1200" height="627" loading="lazy"></a>
+      <article class="fp rv glow">
+        <a class="shot" href="blastmap.html" tabindex="-1" aria-hidden="true"><img src="assets/tours/blastmap-thumb.jpg" alt="" width="1200" height="627" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/tours/blastmap-preview.mp4"></video><span class="hint">▶ Preview</span></a>
         <div class="body"><p class="tag">Cloud security · AI infrastructure</p>
           <h3>BlastMap</h3>
           <p>A policy-level score for how machine identity over-privilege amplifies cloud AI attack paths, mapped to MITRE ATT&amp;CK and ATLAS. Least privilege cut measured exposure by <b>83.1%</b> (59/64 to 10/64), holding across a 10,000-draw Monte Carlo sensitivity analysis.</p>
           <div class="acts"><a href="blastmap.html">Read more</a><a href="tours/blastmap.html">Watch the tour</a></div></div>
       </article>
-      <article class="fp rv">
-        <a class="shot" href="space-cyber.html" tabindex="-1" aria-hidden="true"><img src="assets/tours/space-cyber-thumb.jpg" alt="" width="1200" height="627" loading="lazy"></a>
+      <article class="fp rv glow">
+        <a class="shot" href="space-cyber.html" tabindex="-1" aria-hidden="true"><img src="assets/tours/space-cyber-thumb.jpg" alt="" width="1200" height="627" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/tours/space-cyber-preview.mp4"></video><span class="hint">▶ Preview</span></a>
         <div class="body"><p class="tag">Multi-agent AI · Threat intelligence</p>
           <h3>Space Cyber Brief Crew</h3>
           <p>A governed CrewAI intelligence pipeline for space and critical infrastructure threats. Its governance protocols cut identifier fabrication from <b>23.3% to 0%</b> and agent tool-execution attempts under prompt injection from 8 of 10 runs to 0 of 10.</p>
@@ -354,11 +404,11 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
 
     <p class="more-h">More projects</p>
     <div class="more">
-      <a class="mp rv" href="socrm.html"><h3>SOCRM</h3><p>Cyber risk mapper for optical and hybrid space communications, with NIST SP 800-53 and MITRE ATLAS mappings.</p></a>
-      <a class="mp rv" href="deepsight.html"><h3>DeepSight</h3><p>Browser-based video authenticity analyzer running six forensic checks for signs of AI generation.</p></a>
-      <a class="mp rv" href="breachguard.html"><h3>BreachGuard</h3><p>Credential breach aggregation and policy analysis tool with entropy scoring, designed to cut manual credential review.</p></a>
-      <a class="mp rv" href="silentfall.html"><h3>SILENTFALL</h3><p>Threat intelligence and detection framework for zero-click exploitation, aligned with MITRE ATT&amp;CK.</p></a>
-      <a class="mp rv" href="tabletop.html"><h3>Cyber Resilience Tabletop</h3><p>Critical infrastructure exercise combining incident response with governance-level decisions.</p></a>
+      <a class="mp rv glow" href="socrm.html"><h3>SOCRM</h3><p>Cyber risk mapper for optical and hybrid space communications, with NIST SP 800-53 and MITRE ATLAS mappings.</p></a>
+      <a class="mp rv glow" href="deepsight.html"><h3>DeepSight</h3><p>Browser-based video authenticity analyzer running six forensic checks for signs of AI generation.</p></a>
+      <a class="mp rv glow" href="breachguard.html"><h3>BreachGuard</h3><p>Credential breach aggregation and policy analysis tool with entropy scoring, designed to cut manual credential review.</p></a>
+      <a class="mp rv glow" href="silentfall.html"><h3>SILENTFALL</h3><p>Threat intelligence and detection framework for zero-click exploitation, aligned with MITRE ATT&amp;CK.</p></a>
+      <a class="mp rv glow" href="tabletop.html"><h3>Cyber Resilience Tabletop</h3><p>Critical infrastructure exercise combining incident response with governance-level decisions.</p></a>
     </div>
   </div>
 </section>
@@ -416,12 +466,135 @@ footer{margin-top:80px;border-top:1px solid var(--border)}
 </footer>
 <script>
 (function(){
-  var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  document.documentElement.classList.add('js');
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(el){io.observe(el);});
-  setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},4000);
+  var root=document.documentElement, motion=root.classList.contains('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero=document.querySelector('.hero'), h1=hero.querySelector('h1');
+
+  /* split headline into words, keeping the italic phrase */
+  (function split(node){
+    var i=0;
+    function walk(n){
+      [].slice.call(n.childNodes).forEach(function(c){
+        if(c.nodeType===3){
+          var f=document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function(p){
+            if(!p)return;
+            if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return;}
+            var sp=document.createElement('span');sp.className='w';sp.style.setProperty('--i',i++);sp.textContent=p;f.appendChild(sp);
+          });
+          n.replaceChild(f,c);
+        } else if(c.nodeType===1){walk(c);}
+      });
+    }
+    walk(node);
+  })(h1);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){h1.classList.add('on');hero.classList.add('on');});});
+
+  /* reveal on scroll */
+  var rv=document.querySelectorAll('.rv,.sec-head,.facts');
+  if(motion){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.classList.contains('facts'))count();}});},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){io.observe(el);});
+    setTimeout(function(){rv.forEach(function(el){el.classList.add('in');});},5000);
+  } else { rv.forEach(function(el){el.classList.add('in');}); }
+
+  /* count-up */
+  var counted=false;
+  function count(){
+    if(counted||reduce)return;counted=true;
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,t0=null;
+      function step(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/1400);p=1-Math.pow(1-p,3);el.textContent=(to*p).toFixed(dec);if(p<1)requestAnimationFrame(step);else el.textContent=to.toFixed(dec);}
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* scroll progress */
+  var bar=document.querySelector('.prog'),tick=false;
+  function prog(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';tick=false;}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(prog);}},{passive:true});prog();
+
+  /* pointer glow */
+  document.querySelectorAll('.glow').forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');});
+  });
+
+  /* project previews: hover on desktop, in view on touch */
+  var shots=document.querySelectorAll('.fp .shot');
+  function play(a){var v=a.querySelector('video');if(!v)return;if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.then)p.then(function(){a.classList.add('playing');}).catch(function(){});else a.classList.add('playing');}
+  function stop(a){var v=a.querySelector('video');if(!v)return;v.pause();a.classList.remove('playing');}
+  if(!reduce){
+    if(matchMedia('(hover: hover)').matches){
+      document.querySelectorAll('.fp').forEach(function(card){var a=card.querySelector('.shot');card.addEventListener('pointerenter',function(){play(a);});card.addEventListener('pointerleave',function(){stop(a);});});
+    } else if('IntersectionObserver' in window){
+      var vo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play(e.target):stop(e.target);});},{threshold:.6});
+      shots.forEach(function(a){vo.observe(a);});
+    }
+  }
+
+  /* orbital canvas */
+  var cv=document.getElementById('orbit'),cx=cv.getContext('2d');
+  var W,H,DPR,C,R,stars=[],orbits=[],sats=[],running=false,last=0,anom=null,nextAnom=2500;
+  var CY='103,232,249',RD='255,90,94';
+  function size(){
+    DPR=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;
+    cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+    var narrow=W<920;
+    var vz=document.querySelector('.viz'),hr=hero.getBoundingClientRect(),vr=vz.getBoundingClientRect();
+    C=narrow?{x:W*0.93,y:64}:{x:vr.left-hr.left+vr.width/2,y:vr.top-hr.top+vr.height/2};
+    R=narrow?70:Math.min(175,vr.width*0.32);
+    cv.style.opacity=narrow?'.4':'1';
+    stars=[];for(var i=0;i<(narrow?40:90);i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.2,p:Math.random()*6.28});
+    orbits=[{rx:R*1.05,ry:R*.34,rot:-.38,sp:.00016},{rx:R*1.45,ry:R*.46,rot:.22,sp:-.00011},{rx:R*1.9,ry:R*.6,rot:-.12,sp:.00008}];
+    sats=[];orbits.forEach(function(o,oi){var n=[4,5,5][oi];for(var k=0;k<n;k++)sats.push({o:o,t:k/n*6.283+oi,dr:0,red:0,trail:[]});});
+  }
+  function pos(s){var o=s.o,rx=o.rx+s.dr,ry=o.ry+s.dr*.33,x=rx*Math.cos(s.t),y=ry*Math.sin(s.t),c=Math.cos(o.rot),n=Math.sin(o.rot);return{x:C.x+x*c-y*n,y:C.y+x*n+y*c,front:Math.sin(s.t)>0};}
+  function ellipse(o,alpha){cx.save();cx.translate(C.x,C.y);cx.rotate(o.rot);cx.beginPath();cx.ellipse(0,0,o.rx,o.ry,0,0,6.2832);cx.setLineDash([2,6]);cx.strokeStyle='rgba(255,255,255,'+alpha+')';cx.lineWidth=1;cx.stroke();cx.restore();}
+  function planet(){
+    var pr=R*.46,g=cx.createRadialGradient(C.x-pr*.35,C.y-pr*.4,pr*.1,C.x,C.y,pr);
+    g.addColorStop(0,'rgba(40,48,70,.95)');g.addColorStop(1,'rgba(10,12,20,.95)');
+    cx.beginPath();cx.arc(C.x,C.y,pr,0,6.2832);cx.fillStyle=g;cx.fill();
+    cx.save();cx.beginPath();cx.arc(C.x,C.y,pr,0,6.2832);cx.clip();cx.strokeStyle='rgba('+CY+',.10)';cx.lineWidth=1;
+    for(var i=-2;i<=2;i++){cx.beginPath();cx.ellipse(C.x,C.y+i*pr*.36,pr*Math.sqrt(1-Math.pow(i*.36,2)),pr*.08,0,0,6.2832);cx.stroke();}
+    for(var j=0;j<3;j++){cx.beginPath();cx.ellipse(C.x,C.y,pr*(.3+j*.32),pr,0,0,6.2832);cx.stroke();}
+    cx.restore();
+    var h=cx.createRadialGradient(C.x,C.y,pr*.9,C.x,C.y,pr*1.5);h.addColorStop(0,'rgba('+CY+',.10)');h.addColorStop(1,'rgba('+CY+',0)');
+    cx.beginPath();cx.arc(C.x,C.y,pr*1.5,0,6.2832);cx.fillStyle=h;cx.fill();
+    cx.beginPath();cx.arc(C.x,C.y,pr,0,6.2832);cx.strokeStyle='rgba('+CY+',.22)';cx.stroke();
+  }
+  function frame(t){
+    var dt=last?Math.min(50,t-last):16;last=t;
+    cx.clearRect(0,0,W,H);
+    stars.forEach(function(s){var a=.25+.25*Math.sin(t*.001+s.p);cx.fillStyle='rgba(255,255,255,'+a.toFixed(3)+')';cx.fillRect(s.x,s.y,s.r,s.r);});
+    if(!reduce){
+      nextAnom-=dt;
+      if(!anom&&nextAnom<=0){anom={s:sats[Math.floor(Math.random()*sats.length)],age:0};nextAnom=6500;}
+      if(anom){anom.age+=dt;var k=anom.age/3200;anom.s.red=k<.15?k/.15:(k>.8?Math.max(0,(1-k)/.2):1);anom.s.dr=Math.sin(Math.min(1,k)*Math.PI)*R*.22;if(k>=1){anom.s.red=0;anom.s.dr=0;anom=null;}}
+    }
+    var P=sats.map(function(s){if(!reduce)s.t+=s.o.sp*dt*(1+s.dr/R);var p=pos(s);s.trail.push(p);if(s.trail.length>18)s.trail.shift();return p;});
+    orbits.forEach(function(o,i){ellipse(o,.11+i*.02);});
+    // links
+    for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){var dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<R*.85){cx.strokeStyle='rgba('+CY+','+((1-d/(R*.85))*.18).toFixed(3)+')';cx.lineWidth=1;cx.setLineDash([]);cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke();}}
+    function sat(s,p){
+      var col=s.red>0?RD:CY,a=p.front?1:.45;
+      for(var q=1;q<s.trail.length;q++){var A=s.trail[q-1],B=s.trail[q];cx.strokeStyle='rgba('+col+','+(q/s.trail.length*.35*a).toFixed(3)+')';cx.lineWidth=1.4;cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke();}
+      cx.fillStyle='rgba('+col+','+a+')';cx.beginPath();cx.arc(p.x,p.y,s.red>0?3:2.2,0,6.2832);cx.fill();
+      if(s.red>0){var rr=6+((t*.04)%22);cx.strokeStyle='rgba('+RD+','+((1-rr/28)*s.red).toFixed(3)+')';cx.lineWidth=1.2;cx.beginPath();cx.arc(p.x,p.y,rr,0,6.2832);cx.stroke();
+        cx.font='10px "DM Mono",monospace';cx.fillStyle='rgba('+RD+','+(.9*s.red).toFixed(3)+')';cx.fillText('MANEUVER FLAGGED',p.x+10,p.y-10);}
+    }
+    sats.forEach(function(s,i){if(!P[i].front)sat(s,P[i]);});
+    planet();
+    sats.forEach(function(s,i){if(P[i].front)sat(s,P[i]);});
+    if(running)requestAnimationFrame(frame);
+  }
+  function start(){if(running||reduce)return;running=true;last=0;requestAnimationFrame(frame);}
+  function stopA(){running=false;}
+  size();
+  if(reduce){frame(0);} else {
+    var ho=new IntersectionObserver(function(es){es[0].isIntersecting&&!document.hidden?start():stopA();});ho.observe(hero);
+    document.addEventListener('visibilitychange',function(){document.hidden?stopA():start();});
+  }
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();if(reduce)frame(0);},150);});
 })();
 </script>
 <script>
