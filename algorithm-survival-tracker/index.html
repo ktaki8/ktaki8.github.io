@@ -288,12 +288,22 @@ td{border-bottom-color:var(--rule)!important}
 @keyframes fx-flow{to{background-position:-200% 0}}
 @keyframes fx-sweep{0%{top:-160px}60%,100%{top:110%}}
 @keyframes fx-flash{0%{transform:scale(.92);opacity:.2;filter:blur(6px)}60%{transform:scale(1.03)}100%{transform:none;opacity:1;filter:none}}
+#fx-motion{position:fixed;right:14px;bottom:14px;z-index:50;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--cy);background:rgba(4,8,16,.85);color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+#fx-motion:hover{box-shadow:var(--glow)}
+.fx-still h1,.fx-still .lamp i,.fx-still .board::after,.fx-still .top::before,.fx-still .src::before,.fx-still .tl li.up::before{animation:none!important}
 @media (prefers-reduced-motion:reduce){h1,.lamp i,.board::after,.top::before,.src::before,.tl li.up::before{animation:none!important}.fx-in,.fx-flash{animation:none!important}}
 </style>
 <script>
 /* FUTURE THEME: lattice field, staggered reveals, verdict flash, count-up figures. */
 {
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M=window.FXM=window.FXM||{on:(()=>{try{return localStorage.getItem('fx-motion')!=='off'}catch(e){return true}})(),subs:[]};
+let reduce=prefReduce||!M.on;document.documentElement.classList.toggle('fx-still',reduce);
+/* Motion switch: one button for every animation on the page, remembered in this browser. */
+const sw=document.createElement('button');sw.type='button';sw.id='fx-motion';sw.setAttribute('aria-pressed',String(!reduce));
+const label=()=>{sw.textContent=M.on?'Motion: on':'Motion: off';sw.setAttribute('aria-pressed',String(M.on))};label();
+sw.addEventListener('click',()=>{M.on=!M.on;try{localStorage.setItem('fx-motion',M.on?'on':'off')}catch(e){}label();reduce=prefReduce||!M.on;document.documentElement.classList.toggle('fx-still',reduce);M.subs.forEach(f=>f(M.on))});
+if(!prefReduce)document.body.appendChild(sw);
 /* Lattice field: jittered grid points drifting, linked to near neighbours; a few red nodes flicker. */
 const cv=document.createElement('canvas');cv.id='fx-field';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
 const cx=cv.getContext('2d');let W=0,H=0,pts=[],mx=0,my=0,seed=7;
@@ -305,10 +315,12 @@ const draw=t=>{cx.clearRect(0,0,W,H);const k=t/1000,ox=(mx-W/2)*.012,oy=(my-H/2)
   const lim=(W<600?78:96)*1.25;cx.lineWidth=1;
   for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=Math.hypot(dx,dy);if(d<lim){const hot=P[i].hot||P[j].hot;cx.strokeStyle=hot?`rgba(255,46,77,${.18*(1-d/lim)*(.5+.5*P[i].a)})`:`rgba(54,226,255,${.13*(1-d/lim)})`;cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}
   for(const q of P){cx.fillStyle=q.hot?`rgba(255,46,77,${.35+.6*q.a})`:`rgba(150,230,255,${.25+.35*q.a})`;cx.beginPath();cx.arc(q.x,q.y,q.hot?2.4:1.5,0,6.29);cx.fill()}
-  if(!reduce)requestAnimationFrame(draw)};
-build();addEventListener('resize',build);addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});mx=innerWidth/2;my=innerHeight/2;
-requestAnimationFrame(draw);
-if(!reduce){
+  if(!reduce&&!document.hidden)requestAnimationFrame(draw);else running=false};
+let running=false;const go=()=>{if(!running){running=true;requestAnimationFrame(draw)}};
+build();addEventListener('resize',()=>{build();if(reduce)requestAnimationFrame(draw)});addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});mx=innerWidth/2;my=innerHeight/2;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduce)go()});
+M.subs.push(()=>{if(reduce)requestAnimationFrame(draw);else go()});go();
+if(!prefReduce){
   /* Staggered reveal for every item a page renders into these lists. */
   const SEL='.row,.fg,.stamps li,.cr,.kv>div,#sr tr,#cbr tr,#comp tr,.tl li,.sl li,.diff li,.br';
   const stagger=root=>{const seen=new Map();root.querySelectorAll(SEL).forEach(el=>{if(el.dataset.fx)return;el.dataset.fx='1';const p=el.parentElement;const n=seen.get(p)||0;seen.set(p,n+1);el.style.animationDelay=(Math.min(n,14)*55)+'ms';el.classList.add('fx-in')})};
