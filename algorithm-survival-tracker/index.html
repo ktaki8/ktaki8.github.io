@@ -156,7 +156,7 @@ a.tag:hover{background:var(--bg3);border-color:var(--accent)}
   <div class="ftn" id="ftn">
     <canvas id="fcv" role="img" aria-label="Survival tree"></canvas>
     <div class="ftop">
-      <p class="fstat" id="fstat">Each leaf is an algorithm. Healthy leaves are safe; drooping ones are at risk. Hover or tap a leaf.</p>
+      <p class="fstat" id="fstat">Each leaf is an algorithm family. Healthy leaves are safe; drooping ones are at risk. Hover or tap a leaf.</p>
       <div class="fseg" role="radiogroup" aria-label="Leaf health shows">
         <label><input type="radio" name="fax" value="worst" checked> Worst rating</label>
         <label><input type="radio" name="fax" value="classical"> Classical and AI</label>
@@ -574,8 +574,8 @@ FT=(()=>{
   const pick=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(!L)return -1;let best=-1,bd=1e9;
     L.leaves.forEach((l,i)=>{if(!l)return;const lx=L.v?l.x:l.x+40,ly=L.v?l.y-4:l.y;const d=L.v?Math.abs(x-l.x)+(y>(L.fams[0].y)?999:0)*0+Math.max(0,Math.abs(y-ly)-30):Math.abs(y-l.y)+(x<L.fams[0].x?999:0);if(d<bd){bd=d;best=i}});
     return bd<(L.v?L.unit*.55:L.unit*.6)?best:-1};
-  const say=()=>{const l=L&&L.leaves[hover];$('fstat').innerHTML=l?`<b>${esc(l.a.name)}</b> · ${esc(S[stOf(l.a)].label)} on ${MS[mode]}. ${narrowT()?'Tap':'Click'} for the assessment.`:(narrowT()?'Each leaf is an algorithm. Tap one.':'Each leaf is an algorithm. Healthy leaves are safe; drooping ones are at risk. Hover or tap a leaf.')};
-  const label=()=>cv.setAttribute('aria-label',`Survival tree. The trunk branches into algorithm families, with one leaf per algorithm; a leaf's health shows ${MS[mode]}: `+A.map(a=>`${a.name}, ${S[stOf(a)].label}`).join('; ')+'. The status matrix has the same ratings.');
+  const say=()=>{const l=L&&L.leaves[hover];$('fstat').innerHTML=l?`<b>${esc(l.a.name)}</b> · ${esc(S[stOf(l.a)].label)} on ${MS[mode]}. ${narrowT()?'Tap':'Click'} for the assessment.`:(narrowT()?'Each leaf is an algorithm family. Tap one.':'Each leaf is an algorithm family. Healthy leaves are safe; drooping ones are at risk. Hover or tap a leaf.')};
+  const label=()=>cv.setAttribute('aria-label',`Survival tree. The trunk branches into algorithm families, with one leaf per algorithm family; a leaf's health shows ${MS[mode]}: `+A.map(a=>`${a.name}, ${S[stOf(a)].label}`).join('; ')+'. The status matrix has the same ratings.');
   cv.addEventListener('pointermove',e=>{const i=pick(e);if(i!==hover){hover=i;say();if(!moving())draw(performance.now())}});
   cv.addEventListener('pointerleave',()=>{hover=-1;say();if(!moving())draw(performance.now())});
   cv.addEventListener('click',e=>{const i=pick(e);if(i<0)return;hover=i;say();show(A[i].id,mode==='worst'?null:mode,null)});
