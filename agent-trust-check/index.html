@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Clearance</title>
-<meta name="claude:search" content="Agent Clearance is a browser tool that checks whether an AI agent is cleared to act: it verifies the agent's signed credential in the AI Passport v1 format, reads its revocation answer and business context, and rates the cryptography the credential relies on. An animated fountain shows requests rising through six checkpoints, and an advisory brief turns the result into findings and a Now, Next, Later roadmap. Dark futuristic console styling.">
+<meta name="claude:search" content="Agent Clearance is a browser tool that checks whether an AI agent is cleared to act: it verifies the agent's signed credential in an open agent-credential format, reads its revocation answer and business context, and rates the cryptography the credential relies on. An animated fountain shows requests rising through six checkpoints, and an advisory brief turns the result into findings and a Now, Next, Later roadmap. Dark futuristic console styling.">
 <style>
 /* VOICE work: an advisory instrument for security and governance leaders
    IDEA a clearance fountain: every request rises through six checkpoint rings and either clears the top or falls back
@@ -50,7 +50,7 @@ h1{font-size:clamp(32px,4.8vw,52px)}
     <h1>Clear an AI agent to act, then see how long its cryptography will hold.</h1>
     <p class="dek">Paste an agent's signed credential. Agent Clearance checks it the way a gateway should, reads who answers for the agent, and rates the cryptography it is signed with. Every result becomes an advisory brief you can act on.</p>
     <div class="heroact"><a class="btn" href="#check">Run a clearance check</a><a class="btn alt" href="#advisory">Read the advisory brief</a></div>
-    <p class="by"><a href="../">Khadija Taki, portfolio</a>. Runs in your browser; only a live revocation call leaves it.</p>
+    <p class="by">Designed and built by <a href="../">Khadija Taki</a>. Runs in your browser; only a live revocation call leaves it.</p>
   </div>
   <div class="fountain" id="ftn" role="img" aria-label="Requests rising through six checkpoints of the current clearance check">
     <canvas id="fcv"></canvas>
@@ -97,8 +97,8 @@ code{overflow-wrap:anywhere;font-size:13.5px}
     <h2>Clearance check</h2>
     <div class="fld"><label for="ex">Start from an example</label>
       <select id="ex"><option>Loading examples...</option></select>
-      <p class="note" style="margin:6px 0 0">Examples are test credentials from the AI Passport conformance suite, signed with a published test key.</p></div>
-    <div class="fld"><label for="pp">Agent credential (signed JSON, AI Passport v1 format)</label><textarea id="pp" spellcheck="false"></textarea></div>
+      <p class="note" style="margin:6px 0 0">Examples are test credentials from the credential standard's conformance suite, signed with a published test key.</p></div>
+    <div class="fld"><label for="pp">Agent credential (signed JSON)</label><textarea id="pp" spellcheck="false"></textarea></div>
     <div class="fld row2">
       <div><label for="iss" class="lbl">Trusted issuer</label><input type="text" id="iss" spellcheck="false"></div>
       <div><label for="now" class="lbl">Check time (RFC 3339)</label><div class="inline"><input type="text" id="now" spellcheck="false"><button type="button" class="btn alt" id="nowb">Now</button></div></div>
@@ -126,7 +126,7 @@ code{overflow-wrap:anywhere;font-size:13.5px}
     <ol class="stamps" id="stamps"></ol>
     <div id="chain"></div>
     <div class="crypto"><h3>Cryptography outlook</h3><div id="crypto"></div>
-      <p class="finding"><b>Finding.</b> The AI Passport v1 standard (1.0-draft.1) makes ES256, ECDSA on the P-256 curve, its one mandatory signature algorithm and names no other, post-quantum or classical; its reference verifier accepts ES256 only. The Algorithm Survival Tracker rates 256-bit elliptic curves at risk after the NSA's December 2026 advisory and Chrome's P-256 CA cutoff of March 15, 2027. A credential can verify today and still rest on cryptography with a short runway.</p>
+      <p class="finding"><b>Finding.</b> The open credential standard this tool implements (draft 1.0) makes ES256, ECDSA on the P-256 curve, its one mandatory signature algorithm and names no other, post-quantum or classical; its reference verifier accepts ES256 only. The Algorithm Survival Tracker rates 256-bit elliptic curves at risk after the NSA's December 2026 advisory and Chrome's P-256 CA cutoff of March 15, 2027. A credential can verify today and still rest on cryptography with a short runway.</p>
       <p class="note" id="hash"></p>
     </div>
   </div>
@@ -286,7 +286,7 @@ tr.flag td{background:rgba(255,46,77,.1)}
   <h2>Work with me</h2>
   <p style="max-width:70ch;margin:0 0 14px">Advisory for organisations putting AI agents into production: how gateways decide which agents may act, who answers for each one, and when the cryptography underneath needs to move.</p>
   <div class="cards">
-    <div class="card" style="--c:var(--cy)"><h3>Agent clearance review</h3><p>How your gateways and policy engines decide whether an agent may act.</p><ul><li>Credential verification and fail-closed revocation, tested against the AI Passport conformance suite</li><li>Identity bindings and issuer trust configuration</li><li>Policy reading of risk, autonomy and human involvement</li></ul></div>
+    <div class="card" style="--c:var(--cy)"><h3>Agent clearance review</h3><p>How your gateways and policy engines decide whether an agent may act.</p><ul><li>Credential verification and fail-closed revocation, tested against the standard's conformance suite</li><li>Identity bindings and issuer trust configuration</li><li>Policy reading of risk, autonomy and human involvement</li></ul></div>
     <div class="card" style="--c:var(--weak)"><h3>Post-quantum readiness assessment</h3><p>Where your cryptography is, how worried to be, and in what order to move.</p><ul><li>CBOM inventory and evidence-graded ratings</li><li>Mosca timing for the data each system protects</li><li>A worst-first migration list tied to NIST and CNSA 2.0 dates</li></ul></div>
     <div class="card" style="--c:var(--red)"><h3>AI governance roadmap</h3><p>Accountability that survives staff changes, audits and incidents.</p><ul><li>Owner and manager records for every agent</li><li>Risk classification and human-in-the-loop controls</li><li>A Now, Next, Later plan your leadership can sign off</li></ul></div>
   </div>
@@ -301,7 +301,7 @@ tr.flag td{background:rgba(255,46,77,.1)}
 <section class="band conf" id="conformance"><div class="wrap two">
   <div>
     <h2>Conformance, checked in the open</h2>
-    <p>The verifier and revocation caller behind this page pass the AI Passport conformance suite (1.0-draft.1): all 81 verifier cases and all 74 caller cases, run with the suite's own runner. Run the bundled cases here to see it for yourself.</p>
+    <p>The verifier and revocation caller behind this page pass the credential standard's own conformance suite (draft 1.0): all 81 verifier cases and all 74 caller cases, run with the suite's own runner. Run the bundled cases here to see it for yourself.</p>
     <button class="btn" type="button" id="run">Run the test cases in this browser</button>
   </div>
   <div>
@@ -317,12 +317,12 @@ tr.flag td{background:rgba(255,46,77,.1)}
 <footer class="band src"><div class="wrap">
   <h2>Sources and notices</h2>
   <ul>
-    <li>Credential format: AI Passport v1 and AI Passport Revocation Check v1, open draft specifications <span class="note">1.0-draft.1</span></li>
+    <li>Credential format: an open draft standard for signed AI agent credentials and their revocation check <span class="note">draft 1.0</span></li>
     <li><a href="../algorithm-survival-tracker/">Algorithm Survival Tracker</a> <span class="note">ratings as of <span id="asof"></span>, with their own dated sources</span></li>
-    <li>Test credentials and test key: AI Passport conformance suite, Apache License 2.0 (<a href="vectors/LICENSE">licence</a>). The verifier on this page is an independent implementation that follows the structure of that suite's reference implementation.</li>
+    <li>Test credentials and test key: that standard's conformance suite, Apache License 2.0 (<a href="vectors/LICENSE">licence</a>). The verifier on this page is an independent implementation that follows the structure of that suite's reference implementation.</li>
     <li><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a> and the ML-DSA standard define the post-quantum algorithms a later version of the standard could adopt.</li>
   </ul>
-  <p class="note" style="margin-top:16px">Built by Khadija Taki. A research prototype, not a production gateway or security advice. Business context values in the examples are fictional test data.</p>
+  <p class="note" style="margin-top:16px">Agent Clearance is designed and built by Khadija Taki: the verifier, policy gate, decision log, advisory brief and cryptography ratings. A research prototype, not a production gateway or security advice. Business context values in the examples are fictional test data.</p>
 </div></footer>
 
 <script src="js/scanner.js"></script>
@@ -425,7 +425,7 @@ function readCtx(p){
 function renderContext(res){
   const p=res.passport;$('ctxbanner').innerHTML='';
   if(!p||typeof p!=='object'||!p.business_context){$('kv').innerHTML='<p class="note">No verified business context to show. The credential failed before its contents could be trusted.</p>';$('comp').innerHTML='';$('compnote').textContent='';return}
-  if(res.outcome!=='accept')$('ctxbanner').innerHTML=`<p class="banner"><b>Shown for inspection only.</b> A gateway reads business context only after every check passes (AI Passport v1, section 1, step 6). This check ended ${esc(VERDICT[res.outcome][0].toLowerCase())}.</p>`;
+  if(res.outcome!=='accept')$('ctxbanner').innerHTML=`<p class="banner"><b>Shown for inspection only.</b> A gateway reads business context only after every check passes (the standard's section 1, step 6). This check ended ${esc(VERDICT[res.outcome][0].toLowerCase())}.</p>`;
   const {bc,pu,risk,auto,hum}=readCtx(p),acc=Array.isArray(bc.accountable)?bc.accountable:[];
   const ord=(r,raw)=>`<b>${esc(r.value.replace(/_/g,' '))}</b>${r.note?`<br><span class="note">${esc(r.note)}${raw!=null?`: "${esc(raw)}"`:''}</span>`:''}`;
   const cells=[
@@ -479,7 +479,7 @@ function advise(){
   if(ok&&POL)F_.push(`<b>Policy.</b> ${POL.allow?'Every rule passes under the current settings.':'Blocked. '+esc(POL.first)}`);
   if(UP)F_.push(`<b>Delegation.</b> An upstream agent directs this one and is ${esc(VERDICT[UP.outcome][0].toLowerCase())}. The chain is judged by its weakest link, so the upstream agent's risk counts too.`);
   let days=null;if(p&&p.valid_from&&p.valid_to){try{const w=(APV.ts(p.valid_to)-APV.ts(p.valid_from))/86400,age=(APV.ts($('now').value.trim())-APV.ts(p.valid_from))/86400;days=Math.round(w);F_.push(`<b>Record freshness.</b> The credential is valid for ${Math.round(w)} days, so its business context may be up to ${Math.max(0,Math.round(age))} days old at this check. A gateway cannot verify the issuer's records, only the signature over them.`)}catch(x){}}
-  F_.push(`<b>Cryptography.</b> The credential is signed with ES256 on P-256, rated at risk. The AI Passport v1 draft offers no post-quantum signature yet.${INV.length?` The agent's inventory has ${INV.filter(h=>h.rank>=3).length} of ${INV.length} algorithms at risk or broken.`:''}`);
+  F_.push(`<b>Cryptography.</b> The credential is signed with ES256 on P-256, rated at risk. The credential standard's current draft offers no post-quantum signature yet.${INV.length?` The agent's inventory has ${INV.filter(h=>h.rank>=3).length} of ${INV.length} algorithms at risk or broken.`:''}`);
   $('fnd').innerHTML=F_.map(x=>`<li>${x}</li>`).join('');
   const now=[],next=[],later=[];
   if(!ok){if(res.outcome==='refetch')now.push('Fetch the current credential once and re-run the check; deny if it still fails.');else if(res.step==='revocation')now.push('Keep the agent stopped until revocation clears; confirm the reason with the issuer.');else now.push('Do not let the agent act on this credential. Ask the issuer for a corrected, signed credential.');}
@@ -532,7 +532,7 @@ function rego(){
   'autonomy_rank := {"assistive": 0, "semi_automated": 1, "condition_based": 2, "event_triggered": 3, "fully_automated": 4}',
   'human_rank := {"full_user_control": 0, "user_guided": 1, "shared_control": 2, "ai_initiated_with_approval": 3, "fully_automated": 4}','',
   'ctx := input.passport.business_context','',
-  '# Absent or unrecognised values read as the most restrictive (AI Passport v1, section 8.5).',
+  '# Absent or unrecognised values read as the most restrictive (credential standard, section 8.5).',
   'risk := object.get(risk_rank, object.get(ctx, ["risk_classification", "value"], "unassessed"), 3)',
   'autonomy := object.get(autonomy_rank, object.get(ctx, ["purpose", "autonomy_level"], ""), 4)',
   'human := object.get(human_rank, object.get(ctx, ["purpose", "human_involvement_level"], ""), 4)','',
