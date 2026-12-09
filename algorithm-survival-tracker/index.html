@@ -282,9 +282,6 @@ td code{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
 .dl ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
 .dl li{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px}
 .dl li .mono{color:var(--mute);font-size:12px}
-.diff{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
-.diff li{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--mute)}
-.diff b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
 .sl{columns:2 24em;column-gap:40px;padding-left:1.6em;margin:12px 0 0;font-size:14px}
 .sl li{break-inside:avoid;margin-bottom:8px}
 .sl li::marker{font-family:var(--mono);font-size:12px;color:var(--mute)}
@@ -346,16 +343,6 @@ td code{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
 <section id="tour" aria-labelledby="tour-h" style="padding:56px 0"><div class="wrap" style="max-width:1000px"><h2 id="tour-h" style="font-size:22px;line-height:1.2;margin:0 0 6px">Watch a 12-second tour</h2>
 <p style="opacity:.75;margin:0 0 16px;line-height:1.5">A quick look at Algo Surv, no sound.</p>
 <video controls muted playsinline preload="none" poster="/assets/tours/algo-surv.jpg" aria-label="12-second silent tour of Algo Surv" style="width:100%;height:auto;aspect-ratio:1920/1004;border-radius:12px;border:1px solid rgba(255,255,255,.14);display:block;background:#000"><source src="/assets/tours/algo-surv.mp4" type="video/mp4"><a href="/assets/tours/algo-surv.mp4">Download the tour video</a></video></div></section>
-<section class="band" id="notes" aria-labelledby="nt-h"><div class="wrap">
-  <h2 id="nt-h">Where the viral infographic overreached</h2>
-  <ul class="diff">
-    <li><b>RSA was rated "not flagged"</b>The joint statement names no algorithm, so RSA is unconfirmed either way. This board marks it "watch, unconfirmed" rather than clear.</li>
-    <li><b>HAWK-256 was called broken</b>True, but HAWK-256 is a deliberately small challenge parameter, not a deployed setting. HAWK-512 and HAWK-1024 were weakened, not broken, and HAWK is not standardized.</li>
-    <li><b>AES was one row</b>The AI result hit AES-128 cut to 7 of its 10 rounds. It says nothing new about full AES-128 or AES-256, so they get separate rows.</li>
-    <li><b>No sources per rating</b>A commenter asked for them. Here every signal carries a grade and links, so a reader can check the call.</li>
-  </ul>
-</div></section>
-
 <footer class="band" id="sources" aria-labelledby="so-h"><div class="wrap">
   <h2 id="so-h">Sources</h2>
   <ol class="sl" id="sl"></ol>
