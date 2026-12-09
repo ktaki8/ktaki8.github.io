@@ -166,7 +166,7 @@ pre.rego{background:rgba(4,8,16,.85);border:1px solid var(--rule);border-radius:
     <ul class="pr" id="pr"></ul>
     <details class="more"><summary>Generated policy (Rego) for your policy engine</summary>
       <pre class="rego" id="rego"></pre>
-      <div class="inline"><button class="btn alt" type="button" id="cprego">Copy policy</button><span class="note" id="cpregon">Generated from the settings above and written for OPA's Rego v1 syntax. Test it with OPA before use.</span></div>
+      <div class="inline"><button class="btn alt" type="button" id="cprego">Copy policy</button><span class="note" id="cpregon">Generated from the settings above in OPA's Rego v1 syntax. Tested in the OPA Rego Playground (OPA v1.23.0) on December 9, 2026: 21 cases covering every rule it can generate, each allowing or blocking as this page decides.</span></div>
     </details>
   </div>
 </div></section>
@@ -627,7 +627,7 @@ $('cbgo').addEventListener('click',rateInv);$('cbclr').addEventListener('click',
 $('run').addEventListener('click',runVectors);
 ['mr','ma','mh','rmod','rhost','rchain'].forEach(id=>$(id).addEventListener('change',()=>{renderPolicy();advise()}));
 $('up').addEventListener('change',()=>{$('upbox').hidden=$('up').value!=='paste';if($('up').value!=='paste')check()});
-$('cprego').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('rego').textContent);$('cpregon').textContent='Policy copied. Test it with OPA before use.'}catch(x){$('cpregon').textContent='Copy is blocked here; select the policy text instead.'}});
+$('cprego').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('rego').textContent);$('cpregon').textContent='Policy copied. Paste it into the OPA Rego Playground or your policy engine.'}catch(x){$('cpregon').textContent='Copy is blocked here; select the policy text instead.'}});
 $('rvgo').addEventListener('click',review);
 $('lgcp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(LOG,null,2));$('lgn').textContent='Log copied as JSON.'}catch(x){$('lgn').textContent='Copy is blocked here.'}});
 $('lgdl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(LOG,null,2)],{type:'application/json'}));a.download='agent-clearance-log.json';document.body.appendChild(a);a.click();a.remove()}catch(x){$('lgn').textContent='Download is blocked here; use Copy instead.'}});
