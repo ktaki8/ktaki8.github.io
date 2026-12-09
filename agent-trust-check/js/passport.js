@@ -2,7 +2,7 @@
  * Agent Clearance: verifier and revocation caller for AI Passport v1 credentials
  *
  * Implements the verifier role of AI Passport v1 and the caller role of
- * AI Passport Revocation Check v1 (github.com/ServiceNow/ai-passport, 1.0-draft.1),
+ * AI Passport Revocation Check v1 (1.0-draft.1),
  * following the structure of that project's reference implementation
  * (conformance/vectors/generate.py, Apache License 2.0). Works in the browser and in
  * Node 18+ (Web Crypto). Every function that verifies a signature is async.
