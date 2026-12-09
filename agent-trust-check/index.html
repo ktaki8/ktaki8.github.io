@@ -120,7 +120,7 @@ code{overflow-wrap:anywhere;font-size:13.5px}
     <div class="verdict"><div class="vw" id="vw">...</div><p class="vwhy" id="vwhy"></p></div>
     <ol class="stamps" id="stamps"></ol>
     <div class="crypto"><h3>Cryptography outlook</h3><div id="crypto"></div>
-      <p class="finding"><b>Finding.</b> The AI Passport v1 standard (1.0-draft.1) makes ES256, ECDSA on the P-256 curve, the only signature a conforming verifier accepts, and names no post-quantum signature such as ML-DSA. The Algorithm Survival Tracker rates 256-bit elliptic curves at risk after the NSA's December 2026 advisory and Chrome's P-256 CA cutoff of March 15, 2027. A credential can verify today and still rest on cryptography with a short runway.</p>
+      <p class="finding"><b>Finding.</b> The AI Passport v1 standard (1.0-draft.1) makes ES256, ECDSA on the P-256 curve, its one mandatory signature algorithm and names no other, post-quantum or classical; its reference verifier accepts ES256 only. The Algorithm Survival Tracker rates 256-bit elliptic curves at risk after the NSA's December 2026 advisory and Chrome's P-256 CA cutoff of March 15, 2027. A credential can verify today and still rest on cryptography with a short runway.</p>
       <p class="note" id="hash"></p>
     </div>
   </div>
