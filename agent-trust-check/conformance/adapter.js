@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Adapter for the AI Passport conformance suite:
+ * Adapter for the credential standard's conformance suite:
  *   python3 conformance/run.py --role verifier --adapter "node /path/to/adapter.js"
  *   python3 conformance/run.py --role caller   --adapter "node /path/to/adapter.js"
  * Reads one JSON request per line on stdin and writes one JSON answer per line.
