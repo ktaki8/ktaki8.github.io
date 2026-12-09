@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algorithm Survival Tracker</title>
 <meta name="description" content="A sourced status board rating widely used cryptographic algorithms against classical or AI-driven attack and quantum attack, with evidence grades, uncertainty and dated sources.">
-<meta name="claude:search" content="A sourced status board for widely used cryptographic algorithms, rating each one against classical or AI-driven attack and quantum attack with an evidence grade, an uncertainty note and dated sources, plus an Open Policy Agent (Rego) policy export. Clean research-dashboard design on a deep navy background with an animated survival fountain where each algorithm family is a jet that rises only as high as its rating allows, with a status matrix, a What changed timeline linked to the rows it affects, a Mosca timing calculator and a paste-in CBOM scanner. Also known as a post-quantum readiness tracker or crypto risk dashboard.">
+<meta name="claude:search" content="A sourced status board for widely used cryptographic algorithms, rating each one against classical or AI-driven attack and quantum attack with an evidence grade, an uncertainty note and dated sources, plus an Open Policy Agent (Rego) policy export. Clean research-dashboard design on a deep navy background with an animated survival tree that unfolds from a trunk to one leaf per algorithm, each leaf healthy or withering by its rating, with a status matrix, a What changed timeline linked to the rows it affects, a Mosca timing calculator and a paste-in CBOM scanner. Also known as a post-quantum readiness tracker or crypto risk dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -136,27 +136,28 @@ a.tag:hover{background:var(--bg3);border-color:var(--accent)}
 </style>
 <main id="top">
 <style>
-/* Survival fountain: one jet per algorithm family; a jet rises only as high as its rating lets it. */
+/* Survival tree: the tree unfolds from the trunk to one leaf per algorithm; a leaf's health shows its rating. */
 .fband{padding-top:20px}
-.ftn{position:relative;height:clamp(210px,22vw,250px);border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);overflow:hidden}
-.ftn canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;display:block}
-.ftop{position:absolute;left:12px;right:12px;top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:1}
+.ftn{position:relative;height:300px;border:1px solid var(--line);border-radius:12px;background:radial-gradient(120% 90% at 50% 105%,var(--bg3) 0%,var(--bg2) 45%,var(--bg) 100%);overflow:hidden}
+.ftn canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fcv{cursor:pointer}
+.ftop{position:absolute;left:12px;right:12px;bottom:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;pointer-events:none;z-index:1}
 .ftop>*{pointer-events:auto}
-.fstat{margin:0;font-size:12.5px;color:var(--mute);background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--line);border-radius:8px;padding:4px 10px;max-width:100%}
+.fstat{margin:0;font-size:12.5px;color:var(--mute);background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--line);border-radius:8px;padding:4px 10px;max-width:min(100%,520px)}
 .fstat b{color:var(--ink);font-weight:600}
-.fseg{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.fseg{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--bg) 85%,transparent)}
 .fseg label{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:6px;font-size:12px;color:var(--mute);cursor:pointer}
 .fseg input{position:absolute;opacity:0;width:1px;height:1px}
 .fseg label:has(input:checked){background:var(--bg3);color:var(--ink)}
 .fseg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:1px}
-@media (max-width:760px){.ftn{height:300px}.ftop{flex-direction:column;gap:6px}.fstat{font-size:12px}}
+@media (max-width:760px){.ftn{height:440px}.ftop{flex-direction:column-reverse;align-items:stretch;gap:6px}.fstat{font-size:12px}}
 </style>
 <div class="wrap fband">
   <div class="ftn" id="ftn">
-    <canvas id="fcv" role="img" aria-label="Survival fountain"></canvas>
+    <canvas id="fcv" role="img" aria-label="Survival tree"></canvas>
     <div class="ftop">
-      <p class="fstat" id="fstat">Each jet is an algorithm family. Safe ones clear the top; weaker ones fall short. Hover or tap a jet.</p>
-      <div class="fseg" role="radiogroup" aria-label="Jet height shows">
+      <p class="fstat" id="fstat">Each leaf is an algorithm. Healthy leaves are safe; drooping ones are at risk. Hover or tap a leaf.</p>
+      <div class="fseg" role="radiogroup" aria-label="Leaf health shows">
         <label><input type="radio" name="fax" value="worst" checked> Worst rating</label>
         <label><input type="radio" name="fax" value="classical"> Classical and AI</label>
         <label><input type="radio" name="fax" value="quantum"> Quantum</label>
@@ -487,68 +488,103 @@ const past=D.timeline.filter(t=>!t.upcoming).reverse(),KEEP=4;$('tl').innerHTML=
 const older=[...$('tl').children].slice(KEEP),mb=$('tl-more');
 if(older.length){const set=o=>{older.forEach(li=>li.hidden=!o);mb.setAttribute('aria-expanded',String(o));mb.textContent=o?'Show fewer':`Show ${older.length} earlier ${older.length==1?'entry':'entries'}`};set(false);mb.hidden=false;mb.addEventListener('click',()=>{const o=mb.getAttribute('aria-expanded')!=='true';set(o);if(o)older[0].querySelector('a,.sref')?.focus()})}
 
-/* Survival fountain */
+/* Survival tree */
 FT=(()=>{
   const cv=$('fcv'),cx=cv.getContext('2d'),box=$('ftn'),root=document.documentElement;
-  const over=document.createElement('canvas');over.setAttribute('aria-hidden','true');over.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';box.insertBefore(over,box.querySelector('.ftop'));const ox=over.getContext('2d');
   const css=n=>getComputedStyle(root).getPropertyValue(n).trim();
   const rgb=h=>{h=(h||'#a3afc2').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return `${n>>16&255},${n>>8&255},${n&255}`};
-  const COL={};['safe','watch','weak','risk','na','accent','mute','ink'].forEach(k=>COL[k]=rgb(css('--'+k)));COL.broken='255,93,120';
-  const LV=[['safe','Safe'],['watch','Watch'],['weak','Weakened'],['risk','At risk'],['broken','Broken']];
-  let W=0,H=0,ps=[],list=[],mode='worst',hover=-1,vis=true,running=false,seed=7;
-  const moving=()=>root.classList.contains('anim');
-  const rnd=()=>moving()?Math.random():(seed=seed*16807%2147483647)/2147483647;
-  const narrowF=()=>W<520;
-  const x0=()=>narrowF()?62:96,x1=()=>W-18,base=()=>H-(narrowF()?44:34),y0=()=>narrowF()?118:62;
-  const ly=r=>r===0?y0()-8:y0()+r/4*(base()-y0())*.84;
-  const gap=()=>(x1()-x0())/Math.max(1,list.length);
-  const jx=i=>x0()+(i+.5)*gap();
-  const rank=a=>mode==='worst'?AST.worstRank(a,D):S[a[mode].status].rank;
-  const stOf=a=>{if(mode!=='worst')return a[mode].status;const c=a.classical.status,q=a.quantum.status;return S[c].rank>=S[q].rank?c:q};
-  const G=.11;
-  const spawn=i=>{const a=list[i],r=rank(a),k=stOf(a);
-    if(r<0){if(rnd()<.25)ps.push({x:jx(i)+(rnd()-.5)*4,y:base(),vx:(rnd()-.5)*.2,vy:-Math.sqrt(2*G*14),c:COL.na,m:'up',r:-1,l:0});return}
-    const v=Math.sqrt(2*G*(base()-ly(r)))*(.98+rnd()*.05);
-    ps.push({x:jx(i)+(rnd()-.5)*5,y:base(),vx:(rnd()-.5)*.28,vy:-v,c:COL[k],m:'up',r,l:0})};
-  const step=q=>{q.vy+=G;q.x+=q.vx;q.y+=q.vy;q.l++;
-    if(q.m==='up'&&q.vy>=-.15){q.m='top';
-      if(q.r===0){q.vx=(rnd()-.5)*1.6;q.vy=-rnd()*.6}
-      else if(q.r>=3){q.vx=(rnd()-.5)*(q.r===4?2.6:2);q.vy=rnd()*.4}
-      else q.vx=(rnd()-.5)*1.1}};
-  const dot=q=>{const a=q.m==='up'?.8:Math.max(.12,.85-q.l/260);cx.fillStyle=`rgba(${q.c},${a})`;cx.beginPath();cx.arc(q.x,q.y,q.m==='up'?1.5:1.8,0,6.29);cx.fill()};
-  const paint=()=>{const g=ox;g.clearRect(0,0,W,H);
-    if(hover>=0&&list[hover]){g.fillStyle=`rgba(${COL.accent},.07)`;g.fillRect(jx(hover)-gap()/2,y0()-26,gap(),base()-y0()+26)}
-    g.font=`500 ${narrowF()?10.5:11.5}px Geist,Inter,system-ui,sans-serif`;g.textAlign='left';
-    LV.forEach(([k,lab],r)=>{const y=ly(r);g.strokeStyle=`rgba(${COL.mute},.16)`;g.setLineDash([3,5]);g.beginPath();g.moveTo(x0()-8,y);g.lineTo(x1(),y);g.stroke();g.setLineDash([]);g.fillStyle=`rgba(${COL[k]||COL.broken},.92)`;g.fillText(lab,12,y+4)});
-    g.strokeStyle=`rgba(${COL.mute},.3)`;g.beginPath();g.moveTo(x0()-8,base()+1);g.lineTo(x1(),base()+1);g.stroke();
-    g.font=`500 ${narrowF()?9.5:11}px "IBM Plex Mono",ui-monospace,monospace`;g.textAlign='center';const two=gap()<80;
-    list.forEach((a,i)=>{const x=jx(i);g.fillStyle=`rgba(${COL[stOf(a)]||COL.broken},.6)`;g.beginPath();g.ellipse(x,base()+1,Math.min(gap()*.32,18),2.2,0,0,6.29);g.fill();
-      g.fillStyle=i===hover?`rgb(${COL.ink})`:`rgba(${COL.mute},.95)`;g.fillText(a.short||a.name,x,base()+(two&&i%2?29:16))})};
-  function still(){cx.clearRect(0,0,W,H);seed=7;ps=[];
-    list.forEach((a,i)=>{for(let k=0;k<60;k++){spawn(i);const q=ps[ps.length-1];if(!q)continue;const n=Math.floor(rnd()*170);for(let t=0;t<n&&q.y<base();t++)step(q)}});
-    ps.filter(q=>q.y<base()).forEach(dot);ps=[]}
-  function frame(){
-    if(!moving()){running=false;still();return}
-    requestAnimationFrame(frame);
-    if(!vis||document.hidden)return;
-    cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.3)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over';
-    if(ps.length<(narrowF()?420:900))list.forEach((a,i)=>{if(rnd()<(narrowF()?.45:.75))spawn(i)});
-    for(const q of ps){step(q);dot(q)}
-    ps=ps.filter(q=>q.y<base()+2&&q.x>x0()-30&&q.x<W+10&&q.l<500)}
-  const go=()=>{paint();if(moving()){if(!running){running=true;ps=[];requestAnimationFrame(frame)}}else still()};
-  const size=()=>{const r=box.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;for(const [c,g] of [[cv,cx],[over,ox]]){c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)}ps=[];go()};
-  const at=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left;if(x<x0()-10||!list.length)return -1;const i=Math.floor((x-x0())/gap());return i>=0&&i<list.length?i:-1};
+  const COL={};['safe','watch','weak','risk','na','accent','mute','ink'].forEach(k=>COL[k]=rgb(css('--'+k)));COL.broken='255,93,120';COL.wood='150,164,190';
+  const FAM=D.families.filter(f=>f[0]!=='all');
   const MS={worst:'its worst rating',classical:'classical and AI attack',quantum:'quantum attack'};
-  const say=()=>{const a=list[hover];$('fstat').innerHTML=a?`<b>${esc(a.name)}</b> · ${esc(S[stOf(a)].label)} on ${MS[mode]}. ${narrowF()?'Tap':'Click'} for the assessment.`:(narrowF()?'Each jet is an algorithm family. Tap one.':'Each jet is an algorithm family. Safe ones clear the top; weaker ones fall short. Hover or tap a jet.')};
-  const label=()=>cv.setAttribute('aria-label',`Survival fountain. Each jet is an algorithm family and rises only as high as ${MS[mode]==='its worst rating'?'its worst rating':'its rating on '+MS[mode]} allows: `+list.map(a=>`${a.name}, ${S[stOf(a)].label}`).join('; ')+'. The status matrix has the same ratings.');
-  cv.addEventListener('pointermove',e=>{const i=at(e);if(i!==hover){hover=i;say();paint()}});
-  cv.addEventListener('pointerleave',()=>{hover=-1;say();paint()});
-  cv.addEventListener('click',e=>{const i=at(e);if(i<0)return;hover=i;say();paint();show(list[i].id,mode==='worst'?null:mode,null)});
-  document.querySelectorAll('input[name=fax]').forEach(r=>r.addEventListener('change',()=>{mode=r.value;ps=[];label();say();if(!moving())still();paint()}));
+  let W=0,H=0,mode='worst',hover=-1,focusFam='all',vis=true,running=false,t0=0,L=null,pulses=[],lastPulse=0;
+  const moving=()=>root.classList.contains('anim');
+  const narrowT=()=>W<620;
+  const stOf=a=>{if(mode!=='worst')return a[mode].status;const c=a.classical.status,q=a.quantum.status;return S[c].rank>=S[q].rank?c:q};
+  const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+  const seg=(t,a,b)=>ease((t-a)/(b-a));
+  /* Layout: upright tree on wide screens, sideways on phones. */
+  const layout=()=>{
+    const fams=FAM.map(f=>({id:f[0],name:f[1],algs:A.filter(a=>a.family===f[0])})).filter(f=>f.algs.length);
+    const n=A.length,groups=fams.length,leaves=[];let k=0;
+    if(!narrowT()){
+      const top=64,famY=H*.5,trunkTop=H*.7,rx=W/2,ry=H-16,padX=Math.max(40,W*.06),span=W-2*padX,unit=span/(n+(groups-1)*.9);
+      let x=padX+unit/2;
+      fams.forEach((f,g)=>{f.leaves=[];f.algs.forEach(a=>{const i=A.indexOf(a);leaves[i]={a,x,y:top,fam:f};f.leaves.push(leaves[i]);x+=unit});x+=unit*.9;
+        f.x=f.leaves.reduce((s,l)=>s+l.x,0)/f.leaves.length*.55+rx*.45;f.y=famY});
+      return{v:true,root:{x:rx,y:ry},trunk:{x:rx,y:trunkTop},fams,leaves,unit};
+    }
+    const left=18,trunkX=W*.17,famX=W*.36,leafX=W*.55,y0=26,y1=H-92,rowH=(y1-y0)/(n+(groups-1)*.6);
+    let y=y0+rowH/2;
+    fams.forEach(f=>{f.leaves=[];f.algs.forEach(a=>{const i=A.indexOf(a);leaves[i]={a,x:leafX,y,fam:f};f.leaves.push(leaves[i]);y+=rowH});y+=rowH*.6;
+      f.y=f.leaves.reduce((s,l)=>s+l.y,0)/f.leaves.length;f.x=famX});
+    const my=(y0+y1)/2;
+    return{v:false,root:{x:left,y:my},trunk:{x:trunkX,y:my},fams,leaves,unit:rowH};
+  };
+  const curve=(p,c,v)=>{const pts=[];for(let i=0;i<=24;i++){const t=i/24,u=1-t;let c1,c2;
+      if(v){c1={x:p.x,y:p.y-(p.y-c.y)*.55};c2={x:c.x,y:c.y+(p.y-c.y)*.45}}else{c1={x:p.x+(c.x-p.x)*.55,y:p.y};c2={x:c.x-(c.x-p.x)*.45,y:c.y}}
+      pts.push({x:u*u*u*p.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*c.x,y:u*u*u*p.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*c.y})}return pts};
+  const build=()=>{L=layout();L.trunkPts=curve(L.root,L.trunk,L.v);L.fams.forEach(f=>{f.pts=curve(L.trunk,f,L.v);f.leaves.forEach(l=>{l.base=L.v?{x:l.x,y:l.y+16}:{x:l.x-14,y:l.y};l.pts=curve(f,l.base,L.v)})})};
+  const stroke=(pts,f,w,c,a)=>{if(f<=0)return;const n=Math.max(1,Math.round(f*(pts.length-1)));cx.strokeStyle=`rgba(${c},${a})`;cx.lineWidth=w;cx.lineCap='round';cx.beginPath();cx.moveTo(pts[0].x,pts[0].y);for(let i=1;i<=n;i++)cx.lineTo(pts[i].x,pts[i].y);cx.stroke()};
+  const at=(pts,f)=>{const x=f*(pts.length-1),i=Math.min(pts.length-2,Math.floor(x)),r=x-i;return{x:pts[i].x+(pts[i+1].x-pts[i].x)*r,y:pts[i].y+(pts[i+1].y-pts[i].y)*r}};
+  /* A leaf: full and upright when safe, smaller and drooping as the rating falls. */
+  const HEALTH={safe:{s:15,droop:0},watch:{s:14,droop:.18},weak:{s:12.5,droop:.45},risk:{s:11,droop:.85},broken:{s:10,droop:1.3},na:{s:0,droop:0}};
+  const drawLeaf=(x,y,ang,size,c,a,dark)=>{cx.save();cx.translate(x,y);cx.rotate(ang);cx.globalAlpha=a;
+    cx.fillStyle=`rgba(${c},${dark?.55:.88})`;cx.beginPath();cx.moveTo(0,0);cx.quadraticCurveTo(size*.5,-size*.46,size*1.25,0);cx.quadraticCurveTo(size*.5,size*.46,0,0);cx.fill();
+    cx.strokeStyle='rgba(10,18,36,.55)';cx.lineWidth=.9;cx.beginPath();cx.moveTo(1,0);cx.lineTo(size*1.05,0);cx.stroke();cx.restore();cx.globalAlpha=1};
+  const draw=now=>{
+    const t=moving()?(now-t0)/1000:99,tt=now/1000;
+    cx.clearRect(0,0,W,H);if(!L)return;
+    const dim=f=>focusFam==='all'||focusFam===f.id?1:.22;
+    /* trunk */
+    stroke(L.trunkPts,seg(t,0,.7),L.v?9:7,COL.wood,.55);
+    /* root flare */
+    if(L.v){cx.strokeStyle=`rgba(${COL.wood},.25)`;cx.lineWidth=1.2;[-1,1].forEach(d=>{const g=seg(t,0,.5);cx.beginPath();cx.moveTo(L.root.x,L.root.y);cx.quadraticCurveTo(L.root.x+d*20*g,L.root.y+2,L.root.x+d*42*g,L.root.y+10);cx.stroke()})}
+    L.fams.forEach((f,g)=>{const a=dim(f),d=g*.12;
+      stroke(f.pts,seg(t,.55+d,1.25+d),L.v?3.6:3,COL.wood,.55*a);
+      f.leaves.forEach((l,j)=>{const st=stOf(l.a),dd=d+j*.08;stroke(l.pts,seg(t,1.05+dd,1.7+dd),1.5,COL[st]||COL.broken,.5*a)})});
+    /* labels for trunk and families */
+    const lab=seg(t,.9,1.6);cx.font=`500 ${narrowT()?10.5:11.5}px Geist,Inter,system-ui,sans-serif`;
+    L.fams.forEach(f=>{cx.globalAlpha=lab*dim(f);cx.fillStyle=`rgba(${COL.mute},.95)`;if(L.v){cx.textAlign='center';const w=cx.measureText(f.name).width;cx.fillStyle='rgba(14,24,48,.88)';cx.beginPath();cx.roundRect(f.x-w/2-7,f.y+7,w+14,19,9);cx.fill();cx.fillStyle=`rgba(${COL.mute},.95)`;cx.fillText(f.name,f.x,f.y+20)}else{cx.textAlign='left';cx.save();cx.translate(f.x-6,f.y-8);cx.fillText(f.name.replace('Classical public key','Public key').replace('Symmetric and hash','Symmetric'),-cx.measureText('Public key').width*0.6,0);cx.restore()}});
+    cx.globalAlpha=1;
+    /* leaves */
+    cx.font=`500 ${narrowT()?10.5:11}px "IBM Plex Mono",ui-monospace,monospace`;
+    L.leaves.forEach((l,i)=>{if(!l)return;const st=stOf(l.a),h=HEALTH[st]||HEALTH.broken,a=dim(l.fam),c=COL[st]||COL.broken,g=l.fam?L.fams.indexOf(l.fam):0,j=l.fam.leaves.indexOf(l);
+      const open=seg(t,1.6+g*.12+j*.08,2.1+g*.12+j*.08);const sway=moving()?Math.sin(tt*1.3+i*1.7)*.07*(1+h.droop):0;
+      const up=L.v?-Math.PI/2:0,side=L.v?(i%2?1:-1):1,dr=L.v?h.droop:h.droop*.55;
+      const ang=up+side*dr+sway,hv=i===hover?1.18:1;
+      if(st==='na'){cx.globalAlpha=open*a;cx.fillStyle=`rgba(${COL.na},.7)`;cx.beginPath();cx.arc(l.base.x,l.base.y+(L.v?-4:0)+(L.v?0:0),3.5*open,0,6.29);cx.fill();cx.globalAlpha=1}
+      else if(st==='broken'&&moving()){const cyc=(tt+i*.7)%7;let fx=l.base.x,fy=l.base.y,ff=1,rot=ang;
+        if(cyc>4&&cyc<6){const k=(cyc-4)/2;fy+=k*(L.v?H*.55:60);fx+=Math.sin(k*9)*10*k+(L.v?0:k*20);rot=ang+k*4;ff=1-k}else if(cyc>=6)ff=(cyc-6);
+        drawLeaf(fx,fy,rot,h.s*open*Math.max(.05,ff===1?1:ff)*hv,c,a*Math.max(0,Math.min(1,ff+.1)),true)}
+      else drawLeaf(l.base.x,l.base.y,ang,h.s*(L.v?2.3:2)*open*hv,c,a,st==='risk'||st==='broken');
+      /* label */
+      cx.globalAlpha=open*a;cx.fillStyle=i===hover?`rgb(${COL.ink})`:`rgba(${COL.mute},.95)`;
+      if(L.v){cx.textAlign='center';const two=L.unit<84,y=l.y-26-(two&&i%2?13:0);cx.fillText(l.a.short||l.a.name,l.x,y)}
+      else{cx.textAlign='left';cx.fillText(l.a.short||l.a.name,l.x+34,l.y+4);cx.fillStyle=`rgba(${c},.95)`;cx.fillText(S[st].label,l.x+34+cx.measureText((l.a.short||l.a.name)+'  ').width,l.y+4)}
+      cx.globalAlpha=1});
+    /* sap pulses from the root to the leaves */
+    if(moving()&&t>2.2){if(tt-lastPulse>.35){lastPulse=tt;const i=Math.floor(Math.random()*A.length);if(L.leaves[i]&&(focusFam==='all'||L.leaves[i].fam.id===focusFam))pulses.push({i,s:tt})}
+      pulses=pulses.filter(p=>tt-p.s<1.8);pulses.forEach(p=>{const l=L.leaves[p.i],k=(tt-p.s)/1.8;let q;if(k<.3)q=at(L.trunkPts,k/.3);else if(k<.65)q=at(l.fam.pts,(k-.3)/.35);else q=at(l.pts,(k-.65)/.35);
+        const c=COL[stOf(l.a)]||COL.broken;cx.fillStyle=`rgba(${c},${.9*Math.sin(Math.PI*k)})`;cx.beginPath();cx.arc(q.x,q.y,2.2,0,6.29);cx.fill()})}
+    if(hover>=0&&L.leaves[hover]){const l=L.leaves[hover];cx.strokeStyle=`rgba(${COL.accent},.6)`;cx.lineWidth=1;cx.beginPath();cx.arc(l.base.x+(L.v?0:14),l.base.y+(L.v?-16:0),22,0,6.29);cx.stroke()}
+  };
+  function frame(now){if(!moving()){running=false;draw(performance.now());return}requestAnimationFrame(frame);if(!vis||document.hidden)return;draw(now)}
+  const go=(replay)=>{if(replay)t0=performance.now();if(moving()){if(!running){running=true;requestAnimationFrame(frame)}}else draw(performance.now())};
+  const size=()=>{const r=box.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);build();go(false)};
+  const pick=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(!L)return -1;let best=-1,bd=1e9;
+    L.leaves.forEach((l,i)=>{if(!l)return;const lx=L.v?l.x:l.x+40,ly=L.v?l.y-4:l.y;const d=L.v?Math.abs(x-l.x)+(y>(L.fams[0].y)?999:0)*0+Math.max(0,Math.abs(y-ly)-30):Math.abs(y-l.y)+(x<L.fams[0].x?999:0);if(d<bd){bd=d;best=i}});
+    return bd<(L.v?L.unit*.55:L.unit*.6)?best:-1};
+  const say=()=>{const l=L&&L.leaves[hover];$('fstat').innerHTML=l?`<b>${esc(l.a.name)}</b> · ${esc(S[stOf(l.a)].label)} on ${MS[mode]}. ${narrowT()?'Tap':'Click'} for the assessment.`:(narrowT()?'Each leaf is an algorithm. Tap one.':'Each leaf is an algorithm. Healthy leaves are safe; drooping ones are at risk. Hover or tap a leaf.')};
+  const label=()=>cv.setAttribute('aria-label',`Survival tree. The trunk branches into algorithm families, with one leaf per algorithm; a leaf's health shows ${MS[mode]}: `+A.map(a=>`${a.name}, ${S[stOf(a)].label}`).join('; ')+'. The status matrix has the same ratings.');
+  cv.addEventListener('pointermove',e=>{const i=pick(e);if(i!==hover){hover=i;say();if(!moving())draw(performance.now())}});
+  cv.addEventListener('pointerleave',()=>{hover=-1;say();if(!moving())draw(performance.now())});
+  cv.addEventListener('click',e=>{const i=pick(e);if(i<0)return;hover=i;say();show(A[i].id,mode==='worst'?null:mode,null)});
+  document.querySelectorAll('input[name=fax]').forEach(r=>r.addEventListener('change',()=>{mode=r.value;label();say();go(false)}));
   new ResizeObserver(()=>{size();say()}).observe(box);
   new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(box);
-  new MutationObserver(go).observe(root,{attributes:true,attributeFilter:['class']});
-  return{set:l=>{list=l;hover=-1;ps=[];label();say();if(W)go()}};
+  new MutationObserver(()=>go(true)).observe(root,{attributes:true,attributeFilter:['class']});
+  t0=performance.now();
+  return{set:l=>{const f=l.length===A.length?'all':(l[0]&&l[0].family)||'all';focusFam=f;hover=-1;label();say();if(W)go(false)}};
 })();
 
 rows();
