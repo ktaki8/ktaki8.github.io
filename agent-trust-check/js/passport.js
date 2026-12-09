@@ -1,5 +1,5 @@
 /*
- * Agent Trust Check: AI Passport v1 verifier and revocation caller
+ * Agent Clearance: verifier and revocation caller for AI Passport v1 credentials
  *
  * Implements the verifier role of AI Passport v1 and the caller role of
  * AI Passport Revocation Check v1 (github.com/ServiceNow/ai-passport, 1.0-draft.1),
@@ -221,10 +221,10 @@
     if (body.subject === null) return no('The responder could not resolve the subject' + (body.reason ? ' (' + body.reason + ')' : '') + '.');
     if (asked && 'subject' in asked && body.subject !== asked.subject) return no('The answer is about a different subject than the one asked.');
     if (held && 'issuer' in held && 'issuer' in r && r.issuer !== held.issuer) return no('The answer came from another issuer.');
-    if (held && body.subject !== held.subject) return no('The answer is about a different subject than the Passport.');
+    if (held && body.subject !== held.subject) return no('The answer is about a different subject than the credential.');
     if (body.revoked !== false) return no('Revoked' + (body.reason ? ': ' + body.reason : '') + '. Only the literal false allows.');
     if (!Array.isArray(body.revoked_scopes) || body.revoked_scopes.length) return no('revoked_scopes is not empty; this version defines no scope a caller may ignore.');
-    if (held && held.revision < mr) return { outcome: 'refetch', why: 'The responder requires revision ' + mr + ' or later; this Passport is revision ' + held.revision + '. Fetch the current Passport once.' };
+    if (held && held.revision < mr) return { outcome: 'refetch', why: 'The responder requires revision ' + mr + ' or later; this credential is revision ' + held.revision + '. Fetch the current credential once.' };
     return { outcome: 'proceed', why: 'Not revoked, no revoked scopes, revision current.' };
   }
 
@@ -300,10 +300,10 @@
     const ok = (step, what) => trace.push({ step, ok: true, what });
     let p;
     try { p = 'passport_text' in inp ? strictJson(inp.passport_text) : inp.passport; }
-    catch (e) { return out('reject', 'signature', 'The Passport is not I-JSON: ' + e.message + '.'); }
-    if (!p || typeof p !== 'object' || Array.isArray(p) || notIJson(p)) return out('reject', 'signature', 'The Passport is not an I-JSON object.');
+    catch (e) { return out('reject', 'signature', 'The credential is not I-JSON: ' + e.message + '.'); }
+    if (!p || typeof p !== 'object' || Array.isArray(p) || notIJson(p)) return out('reject', 'signature', 'The credential is not an I-JSON object.');
     const sigs = p.signatures;
-    if (!Array.isArray(sigs) || sigs.length !== 1 || !sigs[0] || typeof sigs[0] !== 'object') return out('reject', 'signature', 'A Passport must carry exactly one signature.');
+    if (!Array.isArray(sigs) || sigs.length !== 1 || !sigs[0] || typeof sigs[0] !== 'object') return out('reject', 'signature', 'A credential must carry exactly one signature.');
     let hdr, sig;
     try {
       hdr = strictJson(new TextDecoder('utf-8', { fatal: true }).decode(b64uDecode(sigs[0].protected)));
@@ -314,7 +314,7 @@
     if (!typOk(hdr)) return out('reject', 'signature', 'The header "typ" is not one this version accepts.', { header: hdr });
     const anchors = inp.trust_anchors || { [issuer]: { jwks } };
     const anchor = typeof p.issuer === 'string' && Object.prototype.hasOwnProperty.call(anchors, p.issuer) ? anchors[p.issuer] : null;
-    if (!anchor) return out('reject', 'signature', 'No trust anchor is configured for issuer "' + p.issuer + '". Keys never come from the Passport itself.', { header: hdr });
+    if (!anchor) return out('reject', 'signature', 'No trust anchor is configured for issuer "' + p.issuer + '". Keys never come from the credential itself.', { header: hdr });
     const key = ((anchor.jwks && anchor.jwks.keys) || []).find(k => k.kid === hdr.kid);
     if (!key) return out('reject', 'signature', 'No key with kid "' + hdr.kid + '" in the issuer’s configured key set.', { header: hdr });
     if (hdr.alg !== key.alg || hdr.alg !== 'ES256') return out('reject', 'signature', 'The algorithm must be ES256 and match the key’s alg.', { header: hdr, key });
@@ -342,10 +342,10 @@
     const refetched = inp.refetched || inp.fetched_by_presenter_identity;
     const pres = inp.presenter;
     if (pres) {
-      if (('authenticated' in pres ? pres.authenticated : true) !== true) return out('deny', 'bindings', 'The presenter was not authenticated. Holding a Passport proves nothing about the presenter.', extra);
+      if (('authenticated' in pres ? pres.authenticated : true) !== true) return out('deny', 'bindings', 'The presenter was not authenticated. Holding a credential proves nothing about the presenter.', extra);
       if (!RESOLVERS.includes(pres.resolved_by || 'authentication')) return out('deny', 'bindings', 'The identifier was not resolved by authentication or a trusted mapping.', extra);
       if (!p.bindings.map(bindingPair).includes(pres.authority + '\u0000' + pres.identifier)) {
-        return out(refetched ? 'deny' : 'refetch', 'bindings', 'The authenticated identity is not one of the Passport’s bindings (matched on authority.id only).' + (refetched ? '' : ' Fetch the current Passport once.'), extra);
+        return out(refetched ? 'deny' : 'refetch', 'bindings', 'The authenticated identity is not one of the credential’s bindings (matched on authority.id only).' + (refetched ? '' : ' Fetch the current credential once.'), extra);
       }
       if (!issuerAccepted(anchors, p.issuer, pres.authority, inp, pres.tenant)) return out('deny', 'bindings', 'This issuer is not configured to vouch for that authority.', extra);
       ok('bindings', 'The authenticated presenter matches a binding.');

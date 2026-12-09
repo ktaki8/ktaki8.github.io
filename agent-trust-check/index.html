@@ -3,89 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Trust Check</title>
-<meta name="claude:search" content="A browser tool that verifies an AI agent's AI Passport (signature, required members, validity, bindings and revocation) and then rates the cryptography the Passport relies on against AI-assisted and quantum attack. It shows a verdict, a step-by-step checklist, the agent's business context, and can run the conformance test vectors in the browser. Styled as a dark, futuristic console with a drifting lattice backdrop and pulsing signal lamps.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<title>Agent Clearance</title>
+<meta name="claude:search" content="Agent Clearance is a browser tool that checks whether an AI agent is cleared to act: it verifies the agent's signed credential in the AI Passport v1 format, reads its revocation answer and business context, and rates the cryptography the credential relies on. An animated fountain shows requests rising through six checkpoints, and an advisory brief turns the result into findings and a Now, Next, Later roadmap. Dark futuristic console styling.">
 <style>
-/* VOICE work: a verification instrument for security and governance readers
-   IDEA a border checkpoint: a Passport is inspected stamp by stamp, then the ink it is signed with is tested
-   PICTURE the live verdict and the six inspection stamps beside the inputs, the crypto outlook under them
-   COLOUR white ground, black ink, signal red accent, one grey; lamps green, yellow, orange, red
-   TYPE Archivo wide 800 for display + Archivo for text, monospace for documents
-   LAYOUT title over a two-column checkpoint (inputs left, result right); stacks on phones with the result first after the title */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f2f2f2);--grey:light-dark(#666,#a3a3a3);--rule:light-dark(#d9d9d9,#2c2c2c);--panel:light-dark(#f4f4f4,#181818);--red:#e4002b;--safe:light-dark(#0a7d3e,#3ddc84);--watch:light-dark(#a87b00,#f2c14e);--weak:light-dark(#c2570c,#ff9f43);--risk:light-dark(#e4002b,#ff4d6a);--broken:light-dark(#7a0016,#ff8a99)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE work: an advisory instrument for security and governance leaders
+   IDEA a clearance fountain: every request rises through six checkpoint rings and either clears the top or falls back
+   PICTURE the live fountain in the hero, then the verdict and checkpoints beside the inputs, then the advisory brief
+   COLOUR night ground, ice-blue ink, cyan and signal red, lamps green, yellow, orange, red
+   TYPE Chakra Petch for display, Inter for text, JetBrains Mono for documents
+   LAYOUT hero title left, fountain right; checkpoint two columns; advisory brief full width; stacks on phones */
+:root{--bg:#04060b;--ink:#e6eefc;--grey:#8b98b0;--rule:rgba(120,170,255,.16);--panel:rgba(10,16,28,.72);--red:#ff2e4d;--cy:#36e2ff;--safe:#21f0a0;--watch:#ffd23f;--weak:#ff9a3c;--risk:#ff2e4d;--broken:#ff6b8a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1,h2{font-weight:700;letter-spacing:.01em;line-height:1.05;text-wrap:balance;margin:0}
 h2{font-size:clamp(24px,3vw,34px);margin-bottom:12px}
-a{color:inherit}
 button,input,textarea,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
 .note{font-size:14px;color:var(--grey)}
 .lamp{display:inline-flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
-.lamp i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.lamp i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--c)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{border-top:10px solid var(--ink);padding-bottom:18px}
-h1{font-size:clamp(30px,4.6vw,48px);max-width:24ch}
-.dek{font-size:17px;max-width:72ch;margin:12px 0 0}
-.by{font-size:14px;color:var(--grey);margin-top:8px}
+.top{padding-bottom:10px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(32px,4.8vw,52px)}
+.kick{font-size:15px;color:var(--cy);font-weight:600;margin:0 0 12px}
+.dek{font-size:17px;max-width:60ch;margin:14px 0 0}
+.by{font-size:14px;color:var(--grey);margin-top:10px}
+.heroact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.heroact a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.fountain{position:relative;height:clamp(320px,40vw,430px);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,rgba(54,226,255,.16),transparent 60%),rgba(6,10,20,.6);border:1px solid var(--rule)}
+.fountain canvas{position:absolute;inset:0;width:100%;height:100%}
+.fstat{position:absolute;left:12px;top:10px;margin:0;font-size:13px;color:var(--grey);background:rgba(4,6,11,.72);border:1px solid var(--rule);border-radius:8px;padding:4px 10px;z-index:1}
+.fstat b{color:var(--ink)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.fountain{height:320px}}
 </style>
-<header class="band top"><div class="wrap">
-  <h1>Verify an AI agent's Passport, then ask whether its cryptography will last.</h1>
-  <p class="dek">Paste an AI Passport, the signed credential that says who answers for an agent and whether it may still act. This checkpoint verifies it against the AI Passport v1 specification, calls or reads the revocation answer, and rates the cryptography it is signed with using the Algorithm Survival Tracker.</p>
-  <p class="by"><a href="../">Khadija Taki, portfolio</a>. Runs entirely in your browser; only a live revocation call leaves it.</p>
+<header class="band top"><div class="wrap hero">
+  <div>
+    <p class="kick">AI agent governance, post-quantum ready</p>
+    <h1>Clear an AI agent to act, then see how long its cryptography will hold.</h1>
+    <p class="dek">Paste an agent's signed credential. Agent Clearance checks it the way a gateway should, reads who answers for the agent, and rates the cryptography it is signed with. Every result becomes an advisory brief you can act on.</p>
+    <div class="heroact"><a class="btn" href="#check">Run a clearance check</a><a class="btn alt" href="#advisory">Read the advisory brief</a></div>
+    <p class="by"><a href="../">Khadija Taki, portfolio</a>. Runs in your browser; only a live revocation call leaves it.</p>
+  </div>
+  <div class="fountain" id="ftn" role="img" aria-label="Requests rising through six checkpoints of the current clearance check">
+    <canvas id="fcv"></canvas>
+    <p class="fstat" id="fstat">Checking...</p>
+  </div>
 </div></header>
 
 <style>
-.check{border-top:2px solid var(--ink)}
+.check{border-top:1px solid var(--rule)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3.5vw,48px);align-items:start}
 .fld{margin:0 0 14px}
-.fld>label,.fld>.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
-textarea,input[type=text],select{width:100%;font-size:16px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);padding:10px 12px}
-textarea{font:13.5px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
-#pp{min-height:260px}#jw{min-height:96px}#rb{min-height:120px}
+.fld>label,.fld>.lbl,.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+textarea,input[type=text],select{width:100%;font-size:16px;border:1px solid var(--rule);border-radius:8px;background:rgba(4,8,16,.8);padding:10px 12px}
+textarea{font:13.5px/1.45 "JetBrains Mono",ui-monospace,monospace;resize:vertical}
+#pp{min-height:250px}#jw{min-height:96px}#rb{min-height:120px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.inline input[type=text]{flex:1 1 14em}
-.radio{display:flex;flex-wrap:wrap;gap:8px 16px;margin:2px 0 8px}
+.inline input[type=text]{flex:1 1 12em}
+.radio{display:flex;flex-wrap:wrap;gap:4px 16px;margin:2px 0 8px}
 .radio label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600}
-input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
-.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
-.btn.alt{background:transparent;color:var(--ink)}
-details.more{border-top:1px solid var(--rule);padding:8px 0}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--cy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--cy);background:rgba(54,226,255,.08);color:var(--ink);font-weight:700;cursor:pointer}
+details.more{border-top:1px solid var(--rule);padding:6px 0}
 details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-.verdict{border:2px solid var(--ink);border-radius:12px;padding:18px 20px;background:var(--panel)}
-.vw{font-stretch:118%;font-weight:800;font-size:clamp(44px,6vw,68px);line-height:1;letter-spacing:-.02em}
+.verdict{border-radius:12px;padding:18px 20px}
+.vw{font-weight:700;font-size:clamp(44px,6vw,66px);line-height:1}
 .vwhy{margin:8px 0 0;font-size:16px}
 .stamps{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px}
-.stamps li{border:1.5px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:14px;background:var(--bg)}
+.stamps li{border-radius:10px;padding:8px 10px;font-size:14px}
 .stamps li b{display:flex;gap:8px;align-items:center;font-size:15px}
-.stamps li .mk{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;font-weight:800;color:#fff;flex:none}
-.stamps li.ok .mk{background:var(--safe)}.stamps li.bad .mk{background:var(--red)}.stamps li.wait .mk{background:var(--weak)}.stamps li.na .mk{background:var(--rule);color:var(--grey)}
+.stamps li .mk{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;font-weight:800;color:#04060b;flex:none}
+.stamps li.ok .mk{background:var(--safe)}.stamps li.bad .mk{background:var(--red);color:#fff}.stamps li.wait .mk{background:var(--weak)}.stamps li.na .mk{background:rgba(255,255,255,.12);color:var(--grey)}
 .stamps li span{color:var(--grey);overflow-wrap:anywhere}
 .crypto{margin-top:22px}
-.crypto h3{font-size:19px;margin:0 0 6px;font-stretch:112%}
+.crypto h3{font-size:19px;margin:0 0 6px}
 .cr{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .cr .ev{font-size:13px;color:var(--grey)}
-.finding{margin-top:12px;border-left:4px solid var(--red);padding:8px 12px;background:var(--panel);font-size:15px}
+.finding{margin-top:12px;border-left:4px solid var(--red);padding:8px 12px;font-size:15px}
 code{overflow-wrap:anywhere;font-size:13.5px}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.res{order:-1}.cr{grid-template-columns:minmax(0,1fr) auto}.cr .q{grid-column:2}}
 </style>
 <section class="band check" id="check"><div class="wrap cols">
   <form id="f" autocomplete="off">
+    <h2>Clearance check</h2>
     <div class="fld"><label for="ex">Start from an example</label>
       <select id="ex"><option>Loading examples...</option></select>
-      <p class="note" style="margin:6px 0 0">Examples are test vectors from ServiceNow's AI Passport conformance suite, signed with a published test key.</p></div>
-    <div class="fld"><label for="pp">AI Passport (signed JSON)</label><textarea id="pp" spellcheck="false"></textarea></div>
+      <p class="note" style="margin:6px 0 0">Examples are test credentials from the conformance suite of ServiceNow's AI Passport standard, signed with a published test key.</p></div>
+    <div class="fld"><label for="pp">Agent credential (signed JSON, AI Passport v1 format)</label><textarea id="pp" spellcheck="false"></textarea></div>
     <div class="fld row2">
       <div><label for="iss" class="lbl">Trusted issuer</label><input type="text" id="iss" spellcheck="false"></div>
       <div><label for="now" class="lbl">Check time (RFC 3339)</label><div class="inline"><input type="text" id="now" spellcheck="false"><button type="button" class="btn alt" id="nowb">Now</button></div></div>
@@ -94,40 +107,75 @@ code{overflow-wrap:anywhere;font-size:13.5px}
     <details class="more" id="presd"><summary>Presenter identity (optional)</summary>
       <div class="fld row2"><div><label for="pa" class="lbl">Authority it authenticated</label><input type="text" id="pa" placeholder="https://login.example.net/tenant-42" spellcheck="false"></div>
       <div><label for="pi" class="lbl">Identifier</label><input type="text" id="pi" placeholder="4f1c9a2e-77b0" spellcheck="false"></div></div>
-      <label class="inline" style="min-height:44px"><input type="checkbox" id="pauth" checked> Authenticated by the gateway (not just claimed)</label>
+      <label class="inline" style="min-height:44px"><input type="checkbox" id="pauth" checked> Authenticated by the gateway, not just claimed</label>
     </details>
     <div class="fld"><span class="lbl">Revocation answer</span>
       <div class="radio"><label><input type="radio" name="rm" value="paste" checked> Use the answer below</label><label><input type="radio" name="rm" value="live"> Call the issuer's endpoint live</label></div>
       <div id="pastebox" class="row2" style="grid-template-columns:7em minmax(0,1fr)"><div><label for="rs" class="lbl">HTTP status</label><input type="text" id="rs" value="200"></div><div><label for="rb" class="lbl">Body</label><textarea id="rb" spellcheck="false"></textarea></div></div>
-      <p class="note" id="livenote" hidden>The tool will call the URI from the Passport's status member with a 3 second limit and no redirects. Unable to ask, including a browser CORS block, means deny.</p>
+      <p class="note" id="livenote" hidden>Calls the URI in the credential's status member, with a 3 second limit and no redirects. Unable to ask, including a browser CORS block, means denied.</p>
     </div>
-    <div class="inline"><button class="btn" type="submit">Check this Passport</button><button class="btn alt" type="button" id="reset">Reload example</button></div>
+    <div class="inline"><button class="btn" type="submit">Run clearance check</button><button class="btn alt" type="button" id="reset">Reload example</button></div>
   </form>
   <div class="res" aria-live="polite">
     <div class="verdict"><div class="vw" id="vw">...</div><p class="vwhy" id="vwhy"></p></div>
     <ol class="stamps" id="stamps"></ol>
     <div class="crypto"><h3>Cryptography outlook</h3><div id="crypto"></div>
-      <p class="finding"><b>Finding.</b> AI Passport v1 (1.0-draft.1) makes ES256, ECDSA on the P-256 curve, the only signature a conforming verifier accepts, and names no post-quantum signature such as ML-DSA. The Algorithm Survival Tracker rates 256-bit elliptic curves at risk after the NSA's December 2026 advisory and Chrome's P-256 CA cutoff of March 15, 2027. A Passport can verify today and still rest on cryptography with a short runway.</p>
+      <p class="finding"><b>Finding.</b> The AI Passport v1 standard (1.0-draft.1) makes ES256, ECDSA on the P-256 curve, the only signature a conforming verifier accepts, and names no post-quantum signature such as ML-DSA. The Algorithm Survival Tracker rates 256-bit elliptic curves at risk after the NSA's December 2026 advisory and Chrome's P-256 CA cutoff of March 15, 2027. A credential can verify today and still rest on cryptography with a short runway.</p>
       <p class="note" id="hash"></p>
     </div>
   </div>
 </div></section>
 
 <style>
-.ctx{background:var(--panel);border-top:2px solid var(--ink)}
-.banner{border:1.5px solid var(--weak);border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:15px}
-.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
-.kv div{background:var(--bg);border-radius:10px;padding:12px 14px;border:1px solid var(--rule)}
-.kv h3{font-size:14px;color:var(--grey);font-weight:600;margin:0 0 4px}
+.adv{border-top:1px solid var(--rule);position:relative}
+.advhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.headline{font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.2;margin:6px 0 0;font-family:"Chakra Petch",Inter,sans-serif}
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gauge{border:1px solid var(--rule);border-radius:12px;padding:12px;background:rgba(6,12,22,.75)}
+.gauge span{display:block;font-size:13px;color:var(--grey)}
+.gauge b{display:block;font-family:"Chakra Petch",Inter,sans-serif;font-size:clamp(20px,2.2vw,26px);margin-top:2px}
+.meter{height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.fnd{margin:22px 0 0;padding-left:1.2em}
+.fnd li{margin-bottom:8px}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px;position:relative}
+.road::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:linear-gradient(90deg,var(--red),var(--weak),var(--cy));opacity:.7}
+.phase{position:relative;padding-top:40px}
+.phase::before{content:"";position:absolute;left:0;top:13px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--c);box-shadow:0 0 14px var(--c)}
+.phase h3{font-size:18px;margin:0;font-family:"Chakra Petch",Inter,sans-serif}
+.phase .when{font-size:13px;color:var(--grey)}
+.phase ul{padding-left:1.1em;margin:8px 0 0;font-size:15px}
+.phase li{margin-bottom:6px}
+.advact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+@media(max-width:820px){.advhead{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:minmax(0,1fr)}.road::before{left:8px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--red),var(--weak),var(--cy))}.phase{padding:0 0 0 34px}.phase::before{top:2px}}
+@media(max-width:520px){.gauges{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band adv" id="advisory"><div class="wrap">
+  <div class="advhead">
+    <div><h2>Advisory brief</h2><p class="headline" id="advh"></p></div>
+    <div class="gauges" id="gauges"></div>
+  </div>
+  <ul class="fnd" id="fnd"></ul>
+  <div class="road" id="road"></div>
+  <div class="advact"><button class="btn" type="button" id="copy">Copy brief</button><a class="btn alt" href="../#contact">Book a review</a><span class="note" id="copied">Or write to ktaki@andrew.cmu.edu</span></div>
+  <p class="note">The brief is generated from this check and the tracker's dated ratings. It is a starting point for a review, not a substitute for one.</p>
+</div></section>
+
+<style>
+.ctx{border-top:1px solid var(--rule)}
+.banner{border:1px solid var(--weak);border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:15px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.kv div{border-radius:10px;padding:12px 14px}
+.kv h3{font-size:14px;color:var(--grey);font-weight:600;margin:0 0 4px;font-family:Inter,sans-serif!important}
 .kv p{margin:0}
 .tbl{overflow-x:auto;margin-top:16px}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th{text-align:left;font-size:14px;color:var(--grey);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
-td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+th{text-align:left;font-size:14px;font-weight:600;padding:8px 10px 8px 0;border-bottom:1px solid}
+td{padding:9px 10px 9px 0;vertical-align:top;border-bottom:1px solid}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--grey);text-align:left}}
 </style>
 <section class="band ctx" id="context"><div class="wrap">
-  <h2>Business context</h2>
+  <h2>Who answers for this agent</h2>
   <div id="ctxbanner"></div>
   <div class="kv" id="kv"></div>
   <div class="tbl"><table class="stack"><thead><tr><th>Component</th><th>Kind</th><th>Vendor</th><th>Risk as read</th></tr></thead><tbody id="comp"></tbody></table></div>
@@ -137,13 +185,13 @@ td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px)}
 #cb{min-height:170px}
-.big{font-stretch:112%;font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1}
+.big{font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="inventory"><div class="wrap two">
   <div>
     <h2>The agent's own cryptography</h2>
-    <p>The Passport covers who answers for the agent. Paste the agent's cryptographic bill of materials (CycloneDX CBOM) or a list of algorithm names to rate what it uses at run time, worst first.</p>
+    <p>The credential says who answers for the agent. Paste the agent's cryptographic bill of materials (CycloneDX CBOM) or a list of algorithm names to rate what it uses at run time, worst first. The advisory brief updates with it.</p>
     <textarea id="cb" spellcheck="false" aria-label="CBOM or algorithm list"></textarea>
     <div class="inline" style="margin-top:10px"><button class="btn" type="button" id="cbgo">Rate inventory</button><button class="btn alt" type="button" id="cbclr">Clear</button></div>
     <p class="note">Opens with a sample inventory for illustration.</p>
@@ -156,15 +204,39 @@ td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top
 </div></section>
 
 <style>
-.conf{background:var(--panel);border-top:2px solid var(--ink)}
+.svc{border-top:1px solid var(--rule)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.card{border:1px solid var(--rule);border-radius:14px;padding:18px;background:rgba(6,12,22,.75);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--cy);box-shadow:0 0 24px rgba(54,226,255,.18)}
+.card::after{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);opacity:.16}
+.card h3{font-size:20px;margin:0 0 6px;font-family:"Chakra Petch",Inter,sans-serif}
+.card p{margin:0 0 10px;font-size:15px}
+.card ul{margin:0;padding-left:1.1em;font-size:15px}
+.card li{margin-bottom:5px}
+.svcfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band svc" id="services"><div class="wrap">
+  <h2>Work with me</h2>
+  <p style="max-width:70ch;margin:0 0 14px">Advisory for organisations putting AI agents into production: how gateways decide which agents may act, who answers for each one, and when the cryptography underneath needs to move.</p>
+  <div class="cards">
+    <div class="card" style="--c:var(--cy)"><h3>Agent clearance review</h3><p>How your gateways and policy engines decide whether an agent may act.</p><ul><li>Credential verification and fail-closed revocation, tested against the AI Passport conformance suite</li><li>Identity bindings and issuer trust configuration</li><li>Policy reading of risk, autonomy and human involvement</li></ul></div>
+    <div class="card" style="--c:var(--weak)"><h3>Post-quantum readiness assessment</h3><p>Where your cryptography is, how worried to be, and in what order to move.</p><ul><li>CBOM inventory and evidence-graded ratings</li><li>Mosca timing for the data each system protects</li><li>A worst-first migration list tied to NIST and CNSA 2.0 dates</li></ul></div>
+    <div class="card" style="--c:var(--red)"><h3>AI governance roadmap</h3><p>Accountability that survives staff changes, audits and incidents.</p><ul><li>Owner and manager records for every agent</li><li>Risk classification and human-in-the-loop controls</li><li>A Now, Next, Later plan your leadership can sign off</li></ul></div>
+  </div>
+  <div class="svcfoot"><a class="btn" href="../#contact">Book a review</a><span class="note">ktaki@andrew.cmu.edu</span></div>
+</div></section>
+
+<style>
+.conf{border-top:1px solid var(--rule)}
 .cnt{display:flex;flex-wrap:wrap;gap:12px 40px;margin:14px 0}
 .cnt div span{display:block;font-size:14px;color:var(--grey)}
 </style>
 <section class="band conf" id="conformance"><div class="wrap two">
   <div>
     <h2>Conformance, checked in the open</h2>
-    <p>The verifier and revocation caller behind this page pass ServiceNow's AI Passport conformance suite (1.0-draft.1): all 81 verifier cases and all 74 caller cases, run with the suite's own runner. Run the bundled verifier and caller vectors here to see it for yourself.</p>
-    <button class="btn" type="button" id="run">Run the vectors in this browser</button>
+    <p>The verifier and revocation caller behind this page pass the AI Passport conformance suite (1.0-draft.1): all 81 verifier cases and all 74 caller cases, run with the suite's own runner. Run the bundled cases here to see it for yourself.</p>
+    <button class="btn" type="button" id="run">Run the test cases in this browser</button>
   </div>
   <div>
     <div class="cnt" id="cnt"><div><b class="big">81 / 81</b><span>verifier cases, suite runner</span></div><div><b class="big">74 / 74</b><span>caller cases, suite runner</span></div></div>
@@ -173,7 +245,6 @@ td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top
 </div></section>
 
 <style>
-.src{border-top:10px solid var(--ink)}
 .src ul{padding-left:1.2em;margin:0;columns:2 22em;column-gap:40px}
 .src li{margin-bottom:8px;break-inside:avoid}
 </style>
@@ -182,8 +253,8 @@ td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top
   <ul>
     <li><a href="https://github.com/ServiceNow/ai-passport">ServiceNow, AI Passport v1 and Revocation Check v1 specifications and conformance suite</a> <span class="note">1.0-draft.1</span></li>
     <li><a href="../algorithm-survival-tracker/">Algorithm Survival Tracker</a> <span class="note">ratings as of <span id="asof"></span>, with their own dated sources</span></li>
-    <li>Test vectors and test key: ServiceNow AI Passport conformance suite, Apache License 2.0 (<a href="vectors/LICENSE">licence</a>). The verifier on this page is an independent implementation that follows the structure of that suite's reference implementation.</li>
-    <li><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a> and the ML-DSA standard define the post-quantum algorithms a later Passport version could adopt.</li>
+    <li>Test credentials and test key: ServiceNow AI Passport conformance suite, Apache License 2.0 (<a href="vectors/LICENSE">licence</a>). The verifier on this page is an independent implementation that follows the structure of that suite's reference implementation.</li>
+    <li><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a> and the ML-DSA standard define the post-quantum algorithms a later version of the standard could adopt.</li>
   </ul>
   <p class="note" style="margin-top:16px">Built by Khadija Taki. A research prototype, not a production gateway or security advice. Business context values in the examples are fictional test data.</p>
 </div></footer>
@@ -195,11 +266,51 @@ td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CV={safe:'--safe',watch:'--watch',weak:'--weak',risk:'--risk',broken:'--broken',na:'--grey'};
-let D=null,PV=[],CVEC=[],JWKS=null,ISS='';
+const VERDICT={accept:['Cleared','var(--safe)'],reject:['Rejected','var(--red)'],deny:['Denied','var(--red)'],refetch:['Recheck','var(--weak)']};
+let D=null,PV=[],CVEC=[],JWKS=null,ISS='',LAST=null,INV=[];
 const EXAMPLES=[['P01','Current and not revoked'],['P14','Presenter authenticated and listed'],['P02','Tampered after signing'],['P09','Expired'],['P18','Revoked: the manager left'],['P19','Revocation check timed out'],['P20','A newer revision is required'],['P39','No manager named'],['P46','Revocation endpoint on another origin'],['P15','Presenter not in bindings'],['P41','Names only, for authenticated readers'],['P58','Unknown autonomy level']];
 const lamp=st=>`<span class="lamp" style="--c:var(${CV[st]||'--grey'})"><i></i>${esc(D?D.statuses[st].label:st)}</span>`;
 const nowIso=()=>new Date().toISOString().replace(/\.\d+Z$/,'Z');
 const STEPS=[['signature','Signature'],['members','Members'],['validity','Validity'],['bindings','Bindings'],['status','Revocation endpoint'],['revocation','Revocation answer']];
+
+/* ---------- the fountain ---------- */
+const F={stage:0,state:'run',col:'54,226,255'};
+{
+  const cv=$('fcv'),cx=cv.getContext('2d'),box=$('ftn'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,ps=[],vis=true,last=0;
+  const size=()=>{const r=box.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+  new ResizeObserver(size).observe(box);size();
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(box);
+  const base=()=>H-34,top=()=>58,gy=i=>base()-(i+1)*(base()-top())/6.3;
+  const G=0.16;
+  const spawn=n=>{for(let k=0;k<n;k++){const target=F.state==='clear'?top()-46:gy(F.stage)-4;const h=base()-target;const v=Math.sqrt(2*G*h)*(0.97+Math.random()*.07);ps.push({x:W/2+(Math.random()-.5)*10,y:base(),vx:(Math.random()-.5)*.55,vy:-v,c:F.col,life:0,mode:'up'})}};
+  const ringCol=i=>i<F.stage||F.state==='clear'?'33,240,160':i===F.stage&&F.state==='fail'?'255,46,77':i===F.stage&&F.state==='wait'?'255,154,60':'120,170,255';
+  function frame(t){
+    if(!reduce)requestAnimationFrame(frame);
+    if(!vis&&!reduce)return;
+    cx.globalCompositeOperation='destination-out';cx.fillStyle=`rgba(0,0,0,${reduce?1:.28})`;cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+    const rx=Math.min(W*(W<520?.24:.3),150);
+    for(let i=0;i<6;i++){const y=gy(i),c=ringCol(i),pulse=.55+.25*Math.sin(t/400+i);cx.strokeStyle=`rgba(${c},${pulse})`;cx.lineWidth=i===F.stage&&F.state!=='clear'?2.5:1.5;cx.beginPath();cx.ellipse(W/2,y,rx*(1-i*.07),9,0,0,6.29);cx.stroke()}
+    cx.globalCompositeOperation='source-over';cx.font='600 13px Inter,system-ui,sans-serif';cx.textAlign='left';
+    for(let i=0;i<6;i++){const y=gy(i),c=ringCol(i);cx.fillStyle=`rgba(${c},.95)`;const x=W/2+rx*(1-i*.07)+10;let lab=STEPS[i][1];if(x+cx.measureText(lab).width+6>=W)lab=['Signature','Members','Validity','Bindings','Endpoint','Revocation'][i];if(x+cx.measureText(lab).width+6<W)cx.fillText(lab,x,y+4);else{const w=cx.measureText(lab).width;cx.textAlign='right';if(W/2-rx*(1-i*.07)-10-w>4)cx.fillText(lab,W/2-rx*(1-i*.07)-10,y+4);cx.textAlign='left'}}
+    cx.globalCompositeOperation='lighter';
+    const pool=cx.createRadialGradient(W/2,base()+6,2,W/2,base()+6,rx*1.2);pool.addColorStop(0,`rgba(${F.col},.35)`);pool.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=pool;cx.beginPath();cx.ellipse(W/2,base()+6,rx*1.2,16,0,0,6.29);cx.fill();
+    if(!reduce)spawn(ps.length<700?5:0);else if(!ps.length){for(let k=0;k<160;k++){spawn(1);const q=ps[ps.length-1];const s=Math.random()*(-q.vy/G);q.x+=q.vx*s;q.y+=q.vy*s+G*s*s/2}}
+    const stopY=gy(F.stage);
+    for(const q of ps){
+      if(!reduce){q.vy+=G;q.x+=q.vx;q.y+=q.vy;q.life++}
+      if(q.mode==='up'&&F.state!=='clear'&&q.vy<0&&q.y<=stopY+2){q.mode='blocked';q.c=F.state==='wait'?'255,154,60':'255,46,77';q.vy=Math.abs(q.vy)*.25;q.vx=(Math.random()-.5)*3.2}
+      if(q.mode==='up'&&F.state==='clear'&&q.vy>-0.6&&q.y<top()+10){q.mode='burst';q.c='33,240,160';q.vx=(Math.random()-.5)*4.2;q.vy=Math.random()*-1.2}
+      const a=q.mode==='up'?.75:.9;cx.fillStyle=`rgba(${q.c},${a})`;cx.beginPath();cx.arc(q.x,q.y,q.mode==='up'?1.6:2,0,6.29);cx.fill();
+    }
+    ps=ps.filter(q=>q.y<H+10&&q.x>-10&&q.x<W+10&&q.life<600);
+  }
+  requestAnimationFrame(frame);
+  F.set=(res)=>{const idx=STEPS.findIndex(s=>s[0]===(res.step==='parent'?'status':res.step));
+    if(res.outcome==='accept'){F.state='clear';F.stage=6;F.col='54,226,255'}else{F.state=res.outcome==='refetch'?'wait':'fail';F.stage=Math.max(0,idx);F.col='54,226,255'}
+    $('fstat').innerHTML=res.outcome==='accept'?'<b>Cleared</b>: every request passes all six checkpoints':`<b>${esc(VERDICT[res.outcome][0])}</b> at ${esc(STEPS[Math.max(0,idx)][1].toLowerCase())}`;
+    if(reduce)ps=[]};
+}
 
 function loadExample(id){
   const v=PV.find(x=>x.id===id);if(!v)return;const i=v.input;
@@ -212,7 +323,6 @@ function loadExample(id){
   $('f').dataset.refetched=i.refetched||i.fetched_by_presenter_identity?'1':'';
 }
 function modeUI(){const live=document.querySelector('input[name=rm]:checked').value==='live';$('pastebox').hidden=live;$('livenote').hidden=!live}
-
 async function liveRevocation(p){
   const url=APV.revocationUrl(p);if(!url)return{error:'no revocation uri'};
   const ac=new AbortController();const t=setTimeout(()=>ac.abort(),3000);
@@ -222,39 +332,42 @@ async function liveRevocation(p){
     return{status:r.status,body_text:await r.text(),headers:h};
   }catch(e){return{error:e.name==='AbortError'?'timeout':'network error or blocked by the browser (CORS)'}}finally{clearTimeout(t)}
 }
-
 function keyAlg(k){
   if(!k||typeof k!=='object')return null;
   if(k.kty==='EC')return k.crv==='P-256'?'ECDSA P-256':k.crv==='P-384'?'ECDSA P-384':k.crv==='P-521'?'ECDSA P-521':'EC '+(k.crv||'unknown curve');
-  if(k.kty==='OKP')return k.crv||'OKP';if(k.kty==='RSA')return 'RSA';if(k.kty==='AKP'||/ML-DSA/i.test(k.alg||''))return k.alg||'ML-DSA';return k.kty||null;
+  if(k.kty==='OKP')return k.crv||'OKP';if(k.kty==='RSA')return 'RSA';if(/ML-DSA/i.test(k.alg||''))return k.alg;return k.kty||null;
 }
+let CRYPTO=[];
 function rateRow(label,detail,name){
-  const h=AST.scan(name,D).hits[0];if(!h)return `<div class="cr"><span><b>${esc(label)}</b><br><span class="ev">${esc(detail)}: not in the tracker</span></span><span class="lamp">unrated</span><span></span></div>`;
-  const a=h.algorithm;return `<div class="cr"><span><b>${esc(label)}</b><br><span class="ev">${esc(detail)}, rated as ${esc(a.name)}. ${esc(AST.shortAction(a))}</span></span><span>${lamp(a.classical.status)}<br><span class="ev">Classical / AI</span></span><span class="q">${lamp(a.quantum.status)}<br><span class="ev">Quantum</span></span></div>`;
+  const h=AST.scan(name,D).hits[0];if(!h){CRYPTO.push({label,rank:-1});return `<div class="cr"><span><b>${esc(label)}</b><br><span class="ev">${esc(detail)}: not in the tracker</span></span><span class="lamp">unrated</span><span></span></div>`}
+  const a=h.algorithm;CRYPTO.push({label,rank:h.rank,a});return `<div class="cr"><span><b>${esc(label)}</b><br><span class="ev">${esc(detail)}, rated as ${esc(a.name)}. ${esc(AST.shortAction(a))}</span></span><span>${lamp(a.classical.status)}<br><span class="ev">Classical / AI</span></span><span class="q">${lamp(a.quantum.status)}<br><span class="ev">Quantum</span></span></div>`;
 }
 function renderCrypto(res,jwks){
-  const rows=[];const hdr=res.header;
-  rows.push(rateRow('Passport signature',hdr&&hdr.alg?`${hdr.alg} (JWS)`:'ES256, the algorithm AI Passport v1 requires','ECDSA-P256'));
-  const keys=(jwks&&jwks.keys)||[];keys.forEach(k=>{const n=keyAlg(k);if(n)rows.push(rateRow(`Issuer key "${k.kid||'no kid'}"`,`${k.kty||''} ${k.crv||''} ${k.alg||''}`.trim(),n))});
+  CRYPTO=[];const rows=[];const hdr=res.header;
+  rows.push(rateRow('Credential signature',hdr&&hdr.alg?`${hdr.alg} (JWS)`:'ES256, the algorithm the standard requires','ECDSA-P256'));
+  ((jwks&&jwks.keys)||[]).forEach(k=>{const n=keyAlg(k);if(n)rows.push(rateRow(`Issuer key "${k.kid||'no kid'}"`,`${k.kty||''} ${k.crv||''} ${k.alg||''}`.trim(),n))});
   rows.push(rateRow('Content hash','SHA-256 over the RFC 8785 canonical form','SHA-256'));
   $('crypto').innerHTML=rows.join('');
   $('hash').textContent=res.contentHash?`Content hash (SHA-256, base64url): ${res.contentHash}`:'';
 }
 function party(o,ref){if(!o||typeof o!=='object')return '<span class="note">absent, read as least favourable</span>';const r=o[ref],n=o.name;if(!r&&!n)return '<span class="note">no reference or name: read as absent</span>';return [n?`<b>${esc(n)}</b>`:'',r?`<code>${esc(r)}</code>`:''].filter(Boolean).join('<br>')}
+function readCtx(p){
+  const bc=(p&&p.business_context)||{},pu=bc.purpose||{};
+  return{bc,pu,risk:APV.readOrdered('risk',bc.risk_classification&&bc.risk_classification.value),auto:APV.readOrdered('autonomy_level',pu.autonomy_level),hum:APV.readOrdered('human_involvement_level',pu.human_involvement_level)};
+}
 function renderContext(res){
   const p=res.passport;$('ctxbanner').innerHTML='';
-  if(!p||typeof p!=='object'||!p.business_context){$('kv').innerHTML='<p class="note">No verified business context to show. The Passport failed before its contents could be trusted.</p>';$('comp').innerHTML='';$('compnote').textContent='';return}
-  if(res.outcome!=='accept')$('ctxbanner').innerHTML=`<p class="banner"><b>Shown for inspection only.</b> A verifier reads business context only after every check passes (Passport v1 section 1, step 6). This one ended in ${esc(res.outcome)}.</p>`;
-  const bc=p.business_context,pu=bc.purpose||{},acc=Array.isArray(bc.accountable)?bc.accountable:[];
-  const rk=APV.readOrdered('risk',bc.risk_classification&&bc.risk_classification.value),al=APV.readOrdered('autonomy_level',pu.autonomy_level),hi=APV.readOrdered('human_involvement_level',pu.human_involvement_level);
+  if(!p||typeof p!=='object'||!p.business_context){$('kv').innerHTML='<p class="note">No verified business context to show. The credential failed before its contents could be trusted.</p>';$('comp').innerHTML='';$('compnote').textContent='';return}
+  if(res.outcome!=='accept')$('ctxbanner').innerHTML=`<p class="banner"><b>Shown for inspection only.</b> A gateway reads business context only after every check passes (AI Passport v1, section 1, step 6). This check ended ${esc(VERDICT[res.outcome][0].toLowerCase())}.</p>`;
+  const {bc,pu,risk,auto,hum}=readCtx(p),acc=Array.isArray(bc.accountable)?bc.accountable:[];
   const ord=(r,raw)=>`<b>${esc(r.value.replace(/_/g,' '))}</b>${r.note?`<br><span class="note">${esc(r.note)}${raw!=null?`: "${esc(raw)}"`:''}</span>`:''}`;
   const cells=[
-    ['Subject',`<b>${esc(p.name||'(no name)')}</b><br><span class="note">${esc(p.subject_type)} <code>${esc(p.subject)}</code>, revision ${esc(p.revision)}</span>`],
+    ['Agent',`<b>${esc(p.name||'(no name)')}</b><br><span class="note">${esc(p.subject_type)} <code>${esc(p.subject)}</code>, revision ${esc(p.revision)}</span>`],
     ['Accountable',acc.map(e=>`${esc(e.role||'?')}: ${party(e,'principal')}`).join('<br>')||'<span class="note">none</span>'],
     ['Organisational unit',party(bc.org_unit,'id')],['Vendor (who built it)',party(bc.vendor,'entity')],
     ['Hosted',p.issuance_class?`<b>${esc(p.issuance_class)}</b>`:'<span class="note">unknown: a check that reads it does not pass</span>'],
-    ['Risk classification, as a policy reads it',ord(rk,bc.risk_classification&&bc.risk_classification.value)],
-    ['Autonomy level',ord(al,pu.autonomy_level)],['Human involvement',ord(hi,pu.human_involvement_level)],
+    ['Risk classification, as a policy reads it',ord(risk,bc.risk_classification&&bc.risk_classification.value)],
+    ['Autonomy level',ord(auto,pu.autonomy_level)],['Human involvement',ord(hum,pu.human_involvement_level)],
     ['Purpose',[pu.additional_details?esc(pu.additional_details):'',(pu.usage_area||[]).length?`<span class="note">usage: ${esc(pu.usage_area.join(', ').replace(/_/g,' '))}</span>`:''].filter(Boolean).join('<br>')||'<span class="note">not stated</span>'],
     ['Cost centre',party(bc.cost_center,'id')]];
   $('kv').innerHTML=cells.map(c=>`<div><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
@@ -263,13 +376,57 @@ function renderContext(res){
   $('compnote').textContent=ents.length?`Complete for: ${complete.length?complete.join(', '):'no kind'}. A check about every component of a kind passes only where that kind is listed as complete.`:'No composition listed.';
 }
 function renderResult(res){
-  const col={accept:'var(--safe)',reject:'var(--red)',deny:'var(--red)',refetch:'var(--weak)'}[res.outcome];
-  $('vw').textContent=res.outcome[0].toUpperCase()+res.outcome.slice(1);$('vw').style.color=col;$('vwhy').textContent=res.why;
+  const [word,col]=VERDICT[res.outcome];
+  $('vw').textContent=word;$('vw').style.color=col;$('vwhy').textContent=res.why;
   const passed=new Set(res.trace.map(t=>t.step));const failAt=res.outcome==='accept'?null:(res.step==='parent'?'status':res.step);
-  let reached=true;$('stamps').innerHTML=STEPS.map(([k,l])=>{let cls='na',mk='-',txt='not reached';
-    if(passed.has(k)){cls='ok';mk='✓';txt=res.trace.find(t=>t.step===k).what}else if(k===failAt){cls=res.outcome==='refetch'?'wait':'bad';mk=res.outcome==='refetch'?'!':'×';txt=res.why;reached=false}else if(!reached||failAt){txt='not reached'}
+  $('stamps').innerHTML=STEPS.map(([k,l])=>{let cls='na',mk='-',txt='not reached';
+    if(passed.has(k)){cls='ok';mk='✓';txt=res.trace.find(t=>t.step===k).what}else if(k===failAt){cls=res.outcome==='refetch'?'wait':'bad';mk=res.outcome==='refetch'?'!':'×';txt=res.why}
     return `<li class="${cls}"><b><span class="mk">${mk}</span>${l}</b><span>${esc(txt)}</span></li>`}).join('');
+  F.set(res);
 }
+
+/* ---------- the advisory brief ---------- */
+function plain(res){
+  const why=res.why||'';
+  if(/accountability_lapsed/.test(why))return 'it was revoked because every accountable manager has left';
+  if(/governance_withdrawn/.test(why))return 'it was revoked because governance withdrew its approval';
+  if(res.outcome==='refetch')return res.step==='bindings'?'the identity in front of the gateway is not bound to this credential yet, so fetch the current one':'a newer revision of the credential is required, so fetch the current one';
+  return ({signature:'its signature or format does not verify, so nothing in it can be trusted',members:'the credential is missing required information, such as an accountable manager',validity:'the credential is outside its validity window',bindings:'the party presenting it is not the agent it describes',parent:'its parent record is malformed, so it is treated as revoked',status:'its revocation endpoint is not one the gateway trusts, so it is treated as revoked',revocation:/Unable to ask/.test(why)?'the revocation check could not be completed, and unable to ask means deny':'the revocation answer does not allow it to act'})[res.step]||why.replace(/\.$/,'');
+}
+const LEVEL=[['Low','var(--safe)',22],['Moderate','var(--watch)',55],['High','var(--red)',90]];
+function advise(){
+  const res=LAST;if(!res||!D)return;
+  const p=res.passport,ok=res.outcome==='accept',ctx=p&&p.business_context?readCtx(p):null;
+  const cr=Math.max(-1,...CRYPTO.map(c=>c.rank),...INV.map(h=>h.rank));
+  const cryptoLvl=cr>=3?2:cr>=1?1:0;
+  let gov=0;if(ctx){const R=['low','medium','high','critical'].indexOf(ctx.risk.value),A=['assistive','semi_automated','condition_based','event_triggered','fully_automated'].indexOf(ctx.auto.value),Hm=['full_user_control','user_guided','shared_control','ai_initiated_with_approval','fully_automated'].indexOf(ctx.hum.value);gov=(R>=2||A>=3||Hm>=4)?2:(R>=1||A>=1||Hm>=2)?1:0}else gov=2;
+  const clr=ok?0:res.outcome==='refetch'?1:2;
+  const g=[['Clearance',ok?'Cleared':VERDICT[res.outcome][0],clr],['Governance exposure',LEVEL[gov][0],gov],['Cryptographic exposure',LEVEL[cryptoLvl][0],cryptoLvl]];
+  $('gauges').innerHTML=g.map(x=>`<div class="gauge"><span>${x[0]}</span><b style="color:${LEVEL[x[2]][1]}">${esc(x[1])}</b><div class="meter"><i style="width:${LEVEL[x[2]][2]}%;background:${LEVEL[x[2]][1]}"></i></div></div>`).join('');
+  const name=p&&p.name?`"${p.name}"`:'This agent';
+  $('advh').textContent=ok?(cryptoLvl===2?`${name} is cleared to act, but its credential is signed with cryptography rated at risk.`:`${name} is cleared to act.`):`${name} is not cleared: ${plain(res)}.`;
+  const F_=[];
+  if(!ok)F_.push(`<b>Clearance.</b> The check stopped at ${esc(STEPS.find(s=>s[0]===(res.step==='parent'?'status':res.step))[1].toLowerCase())}: ${esc(res.why)}`);
+  else F_.push('<b>Clearance.</b> Signature, members, validity, bindings and revocation all pass. The agent may act until the next revocation check.');
+  if(ctx){const acc=(ctx.bc.accountable||[]).filter(e=>e.role==='manager').length;F_.push(`<b>Accountability.</b> ${acc} manager${acc===1?'':'s'} named. If every manager leaves, the issuer should revoke the agent (accountability lapsed).`);
+    F_.push(`<b>Governance.</b> Risk reads as ${esc(ctx.risk.value)}, autonomy as ${esc(ctx.auto.value.replace(/_/g,' '))}, human involvement as ${esc(ctx.hum.value.replace(/_/g,' ').replace(/\bai\b/,'AI'))}${ctx.risk.note||ctx.auto.note||ctx.hum.note?' (absent or unrecognised values read as most restrictive)':''}.`)}
+  F_.push(`<b>Cryptography.</b> The credential is signed with ES256 on P-256, rated at risk. The AI Passport v1 draft offers no post-quantum signature yet.${INV.length?` The agent's inventory has ${INV.filter(h=>h.rank>=3).length} of ${INV.length} algorithms at risk or broken.`:''}`);
+  $('fnd').innerHTML=F_.map(x=>`<li>${x}</li>`).join('');
+  const now=[],next=[],later=[];
+  if(!ok){if(res.outcome==='refetch')now.push('Fetch the current credential once and re-run the check; deny if it still fails.');else if(res.step==='revocation')now.push('Keep the agent stopped until revocation clears; confirm the reason with the issuer.');else now.push('Do not let the agent act on this credential. Ask the issuer for a corrected, signed credential.');}
+  now.push('Confirm every gateway calls revocation on each decision and denies when it cannot ask.');
+  if(ctx&&gov===2)now.push('Add a human approval step for high-risk or highly autonomous actions.');
+  if(INV.some(h=>h.algorithm.id==='legacy'))now.push('Remove legacy algorithms (MD5, SHA-1, 3DES, RC4) from the agent.');
+  next.push('Move CA chains on the issuer and responder off P-256 before Chrome’s March 15, 2027 cutoff.');
+  next.push('Use hybrid key exchange (X25519 plus ML-KEM) on gateway and agent connections.');
+  next.push('Ask the issuer for its plan to sign credentials with a post-quantum algorithm.');
+  later.push('Migrate signatures to ML-DSA as the standard allows; NIST deprecates ECDSA after 2030 and disallows it after 2035.');
+  later.push('Re-rate the agent’s CBOM each quarter against updated tracker ratings.');
+  const ph=[['Now','next 90 days','var(--red)',now],['Next','during 2027','var(--weak)',next],['Later','before 2030','var(--cy)',later]];
+  $('road').innerHTML=ph.map(x=>`<div class="phase" style="--c:${x[2]}"><h3>${x[0]}</h3><span class="when">${x[1]}</span><ul>${x[3].map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+  advise.text=[`Agent Clearance advisory brief (${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})})`,$('advh').textContent,'',...g.map(x=>`${x[0]}: ${x[1]}`),'','Findings:',...[...$('fnd').querySelectorAll('li')].map(l=>'- '+l.textContent),'',...ph.flatMap(x=>[`${x[0]} (${x[1]}):`,...x[3].map(i=>'- '+i),'']),'Prepared with Agent Clearance by Khadija Taki. Contact: ktaki@andrew.cmu.edu'].join('\n');
+}
+
 async function check(e){
   if(e)e.preventDefault();
   let jwks;try{jwks=JSON.parse($('jw').value)}catch(x){jwks={keys:[]}}
@@ -277,16 +434,16 @@ async function check(e){
   if($('pi').value.trim()||$('pa').value.trim())inp.presenter={authority:$('pa').value.trim(),identifier:$('pi').value.trim(),authenticated:$('pauth').checked};
   if($('f').dataset.refetched)inp.refetched=true;
   const live=document.querySelector('input[name=rm]:checked').value==='live';
-  if(live){$('vw').textContent='Checking...';$('vw').style.color='var(--grey)';let p=null;try{p=APV.strictJson(inp.passport_text)}catch(x){}inp.revocation=p?await liveRevocation(p):{error:'unreadable Passport'}}
+  if(live){$('vw').textContent='Checking...';$('vw').style.color='var(--grey)';let p=null;try{p=APV.strictJson(inp.passport_text)}catch(x){}inp.revocation=p?await liveRevocation(p):{error:'unreadable credential'}}
   else{const s=$('rs').value.trim();inp.revocation=/^timeout$/i.test(s)?{error:'timeout'}:{status:Number(s),body_text:$('rb').value}}
-  const res=await APV.verify(inp,jwks,$('iss').value.trim());
-  renderResult(res);renderCrypto(res,jwks);renderContext(res);
+  LAST=await APV.verify(inp,jwks,$('iss').value.trim());
+  renderResult(LAST);renderCrypto(LAST,jwks);renderContext(LAST);advise();
 }
 const SAMPLE=JSON.stringify({bomFormat:'CycloneDX',specVersion:'1.6',components:['ES256','TLS_AES_128_GCM_SHA256','X25519','RSA-2048','ML-KEM-768','SHA-256'].map(n=>({type:'cryptographic-asset',name:n}))},null,2);
-function rateInv(){const t=$('cb').value.trim(),r=AST.scan(t,D),h=r.hits;
+function rateInv(){const t=$('cb').value.trim(),r=AST.scan(t,D),h=r.hits;INV=h;
   $('cbsum').textContent=h.length?`${h.length} matched; ${h.filter(x=>x.rank>=3).length} at risk or broken.`:(t?'No known algorithms found.':'Paste an inventory and press Rate.');
   $('cbum').textContent=r.unmatched.length?`Not recognised: ${r.unmatched.slice(0,8).join(', ')}`:'';
-  $('cbr').innerHTML=h.map(x=>`<tr><td data-l="Entry"><code>${esc(x.entry)}</code><br><span class="note">${esc(x.algorithm.name)}</span></td><td data-l="Classical / AI">${lamp(x.algorithm.classical.status)}</td><td data-l="Quantum">${lamp(x.algorithm.quantum.status)}</td><td data-l="Do next">${esc(AST.shortAction(x.algorithm))}</td></tr>`).join('')}
+  $('cbr').innerHTML=h.map(x=>`<tr><td data-l="Entry"><code>${esc(x.entry)}</code><br><span class="note">${esc(x.algorithm.name)}</span></td><td data-l="Classical / AI">${lamp(x.algorithm.classical.status)}</td><td data-l="Quantum">${lamp(x.algorithm.quantum.status)}</td><td data-l="Do next">${esc(AST.shortAction(x.algorithm))}</td></tr>`).join('');advise()}
 async function runVectors(){
   $('run').disabled=true;$('runout').textContent='Running...';let vp=0,cp=0;const fails=[];
   for(const v of PV){const r=await APV.verify(v.input,JWKS,ISS);if(r.outcome===v.expected.outcome)vp++;else fails.push(v.id)}
@@ -301,12 +458,14 @@ $('nowb').addEventListener('click',()=>{$('now').value=nowIso()});
 document.querySelectorAll('input[name=rm]').forEach(r=>r.addEventListener('change',modeUI));
 $('cbgo').addEventListener('click',rateInv);$('cbclr').addEventListener('click',()=>{$('cb').value='';rateInv()});
 $('run').addEventListener('click',runVectors);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(advise.text||'');$('copied').textContent='Brief copied. Or write to ktaki@andrew.cmu.edu'}catch(x){$('copied').textContent='Copy is blocked here; select the brief text instead. ktaki@andrew.cmu.edu'}});
 const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
 Promise.all([getJ('data/algorithms.json'),getJ('vectors/passport-verification.json'),getJ('vectors/revocation-check.json'),getJ('vectors/jwks.json')]).then(([d,pv,rc,jk])=>{
   D=d;PV=pv.vectors;JWKS=jk;ISS=pv.issuer;CVEC=rc.caller;
   $('asof').textContent=new Date(D.asOf+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   $('ex').innerHTML=EXAMPLES.map(([id,l])=>`<option value="${id}">${id}: ${esc(l)}</option>`).join('');
-  loadExample('P01');check();$('cb').value=SAMPLE;rateInv();
+  $('cb').value=SAMPLE;const r=AST.scan(SAMPLE,D);INV=r.hits;
+  loadExample('P01');check().then(rateInv);
 }).catch(e=>{$('vw').textContent='Not loaded';$('vwhy').textContent='Could not load the bundled data files. If you opened this file directly, serve the folder instead (for example: python3 -m http.server).'});
 }
 </script>
