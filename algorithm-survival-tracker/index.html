@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithm Survival Tracker</title>
+<meta name="claude:search" content="A sourced status board for widely used cryptographic algorithms, rating each one against classical or AI-driven attack and quantum attack with an evidence grade and dated sources. It includes a Mosca timing calculator and a paste-in scanner that rates the algorithms in a cryptographic bill of materials. Styled like a railway departures board with signal lamps. Also known as a post-quantum readiness tracker or crypto risk dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical status report for security and policy readers
+   IDEA a railway departures board: every algorithm is a line, every threat a signal lamp
+   PICTURE the board itself, two lamp columns per algorithm, tap a row for evidence
+   COLOUR white ground, black ink, signal red accent, one grey; lamps green, yellow, orange, red
+   TYPE Archivo wide 800 for display + Archivo for text
+   LAYOUT finding title over key figures, then the full-width board; calculator and scanner below; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);--rule:light-dark(#d9d9d9,#2c2c2c);--panel:light-dark(#f4f4f4,#181818);--red:#e4002b;--safe:light-dark(#0a7d3e,#3ddc84);--watch:light-dark(#a87b00,#f2c14e);--weak:light-dark(#c2570c,#ff9f43);--risk:light-dark(#e4002b,#ff4d6a);--broken:light-dark(#7a0016,#ff8a99)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-top:10px solid var(--ink)}
+h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
+.dek{font-size:17px;max-width:68ch;margin:14px 0 0}
+.by{color:var(--grey);font-size:14px;margin-top:8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0;margin-top:26px;border-top:2px solid var(--ink)}
+.fg{padding:12px 16px 4px 0}
+.fg b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(22px,3vw,34px);line-height:1.1;white-space:nowrap}
+.fg span{font-size:14px;color:var(--grey)}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>256-bit elliptic curves are the weak spot. Post-quantum standards hold.</h1>
+  <p class="dek">A sourced status board for the cryptography the internet runs on, after the AI cryptanalysis disclosures of July to December 2026. Every signal carries an evidence grade and dated sources, so you can see what is proven, what is official, and what is still inference.</p>
+  <p class="by"><a href="../">Khadija Taki, portfolio</a>. Prototype. Status as of <span id="asof">December 8, 2026</span>.</p>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<style>
+.board{background:var(--panel);border-block:2px solid var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.filters button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;border-radius:22px;cursor:pointer;font-weight:600}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--grey);margin-bottom:14px}
+.hd,.row summary{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) 28px;gap:16px;align-items:center}
+.hd{font-size:14px;color:var(--grey);padding:0 0 8px;border-bottom:2px solid var(--ink)}
+.row{border-bottom:1px solid var(--rule)}
+.row summary{list-style:none;cursor:pointer;padding:14px 0;min-height:64px}
+.row summary::-webkit-details-marker{display:none}
+.nm b{font-stretch:112%;font-weight:800;font-size:19px;display:block;line-height:1.2}
+.nm span{font-size:14px;color:var(--grey)}
+.sig{display:flex;flex-direction:column;gap:2px}
+.lamp{display:inline-flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.lamp i{width:16px;height:16px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.ev{font-size:13px;color:var(--grey)}
+.chev{font-size:22px;transition:transform .2s;text-align:center}
+.row[open] .chev{transform:rotate(90deg)}
+.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px;padding:0 0 18px}
+.det h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
+.det p{margin:0;font-size:15px}
+.act{grid-column:1/-1;background:var(--bg);border-left:4px solid var(--red);padding:10px 14px;font-size:15px}
+.srcs{grid-column:1/-1;font-size:14px;color:var(--grey)}
+.srcs a{color:var(--ink)}
+@media(max-width:700px){.hd{display:none}.row summary{grid-template-columns:minmax(0,1fr) 24px;gap:8px}.row summary .nm{grid-column:1/2}.row summary .chev{grid-column:2;grid-row:1}.row summary .sig{grid-column:1/-1}.sig::before{content:attr(data-l);font-size:13px;color:var(--grey)}.det{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band board" id="board"><div class="wrap">
+  <h2>The board</h2>
+  <div class="filters" id="filters" role="group" aria-label="Filter algorithms"></div>
+  <div class="legend" id="legend"></div>
+  <div class="hd"><span>Algorithm</span><span>Classical and AI attack</span><span>Quantum attack</span><span></span></div>
+  <div id="rows"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.ctl{margin:14px 0}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;gap:12px}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pre button{min-height:44px;padding:4px 12px;border:1.5px solid var(--rule);background:var(--panel);border-radius:8px;cursor:pointer;font-size:14px;text-align:left}
+.pre button[aria-pressed=true]{border-color:var(--red)}
+.verdict{font-stretch:112%;font-weight:800;font-size:clamp(40px,6vw,64px);line-height:1;margin:6px 0 8px}
+.bars{margin:18px 0}
+.br{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.br .tk{height:26px;background:var(--panel);position:relative}
+.br .tk div{position:absolute;inset:0 auto 0 0;transition:width .3s}
+.br b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--grey)}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:7em minmax(0,1fr) 4em}}
+</style>
+<section class="band" id="mosca"><div class="wrap two">
+  <div>
+    <h2>Are you already late? Mosca's test</h2>
+    <p>If the years your data must stay secret (X) plus the years your migration takes (Y) exceed the years until the attack is real (Z), data encrypted today is already exposed to harvest now, decrypt later.</p>
+    <div class="ctl"><label for="x">X: data must stay secret <output id="xo"></output></label><input id="x" type="range" min="0" max="30" value="10"></div>
+    <div class="ctl"><label for="y">Y: migration will take <output id="yo"></output></label><input id="y" type="range" min="0" max="15" value="5"></div>
+    <div class="ctl"><label for="z">Z: years until the threat <output id="zo"></output></label><input id="z" type="range" min="0" max="20" step="0.5" value="4"></div>
+    <div class="pre" id="pre"></div>
+  </div>
+  <div>
+    <div class="verdict" id="vd"></div>
+    <p id="vt" style="margin:0"></p>
+    <div class="bars" id="bars"></div>
+    <p class="note" id="zn"></p>
+  </div>
+</div></section>
+
+<style>
+.scan{background:var(--panel);border-top:2px solid var(--ink)}
+textarea{width:100%;min-height:190px;font:14px/1.5 ui-monospace,Menlo,monospace;padding:12px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btns button{min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btns button.alt{background:transparent;color:var(--ink)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--grey);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td code{overflow-wrap:anywhere}
+.sum{font-weight:700;margin:6px 0 12px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--grey);text-align:left}}
+</style>
+<section class="band scan" id="scan"><div class="wrap two">
+  <div>
+    <h2>Rate your own inventory</h2>
+    <p>Paste a CycloneDX cryptographic bill of materials (CBOM) or a plain list of algorithm names. The scanner matches each entry to the board and ranks what to fix first. This is the hook for the quantum-readiness skill: its scan output can feed straight in here.</p>
+    <textarea id="cb" aria-label="CBOM or algorithm list" spellcheck="false"></textarea>
+    <div class="btns"><button id="go">Scan</button><button class="alt" id="smp">Load sample</button><button class="alt" id="clr">Clear</button></div>
+    <p class="note">The text box opens with a sample CBOM for illustration. Nothing you paste leaves this page. A command-line version for CI pipelines is available on request.</p>
+  </div>
+  <div>
+    <p class="sum" id="ss"></p>
+    <p class="note" id="um"></p>
+    <div class="tbl"><table class="stack"><thead><tr><th>Entry</th><th>Matches</th><th>Classical / AI</th><th>Quantum</th><th>Do next</th></tr></thead><tbody id="sr"></tbody></table></div>
+  </div>
+</div></section>
+
+<style>
+.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:10px 0 10px 16px;position:relative}
+.tl li::before{content:"";position:absolute;left:-7px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.tl li.up::before{background:var(--red);border-color:var(--red)}
+.tl time{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.diff{list-style:none;padding:0;margin:0}
+.diff li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.diff b{display:block}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<section class="band" id="history"><div class="wrap two">
+  <div>
+    <h2>How we got here</h2>
+    <ol class="tl" id="tl"></ol>
+  </div>
+  <div>
+    <h2>Where the viral infographic overreached</h2>
+    <ul class="diff">
+      <li><b>RSA was rated "not flagged"</b>The joint statement names no algorithm, so RSA is unconfirmed either way. This board marks it "watch, unconfirmed" rather than clear.</li>
+      <li><b>HAWK-256 was called broken</b>True, but HAWK-256 is a deliberately small challenge parameter, not a deployed setting. HAWK-512 and HAWK-1024 were weakened, not broken, and HAWK is not standardized.</li>
+      <li><b>AES was one row</b>The AI result hit AES-128 cut to 7 of its 10 rounds. It says nothing new about full AES-128 or AES-256, so they get separate rows.</li>
+      <li><b>No sources per rating</b>A commenter asked for them. Here every signal carries a grade and links, so a reader can check the call.</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.src{border-top:10px solid var(--ink)}
+.sl{columns:2 22em;column-gap:40px;padding-left:1.2em;margin:0}
+.sl li{break-inside:avoid;margin-bottom:8px;font-size:15px}
+.sl span{color:var(--grey)}
+</style>
+<footer class="band src" id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <ol class="sl" id="sl"></ol>
+  <p class="note" style="margin-top:18px">Built by Khadija Taki. <a href="../">More work in my portfolio</a>. This is a research prototype, not security advice. Ratings reflect public information as of the date above and will change as findings are disclosed.</p>
+</div></footer>
+
+<script src="js/scanner.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CV={safe:'--safe',watch:'--watch',weak:'--weak',risk:'--risk',broken:'--broken',na:'--grey'};
+const start=D=>{
+const S=D.statuses,E=D.evidence,SRC=D.sources,A=D.algorithms,keys=Object.keys(SRC),num=id=>keys.indexOf(id)+1;
+const d=new Date(D.asOf+'T12:00:00');$('asof').textContent=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+const lamp=st=>`<span class="lamp" style="--c:var(${CV[st]})"><i></i>${S[st].label}</span>`;
+const sig=(x,l)=>`<span class="sig" data-l="${l}">${lamp(x.status)}<span class="ev">${E[x.evidence]}</span></span>`;
+const src=s=>SRC[s].url?`<a href="${SRC[s].url}">[${num(s)}] ${SRC[s].title}</a>`:`[${num(s)}] ${SRC[s].title}`;
+const bad=A.filter(a=>AST.worstRank(a,D)>=3).length;
+$('figs').innerHTML=[[A.length,'algorithm families on the board'],[bad,'rated at risk or broken'],['Mar 15, 2027','Chrome P-256 CA cutoff'],['2030 / 2035','NIST deprecate / disallow']].map(f=>`<div class="fg"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+$('legend').innerHTML=Object.keys(S).filter(k=>k!=='na').map(lamp).join('')+'<span>Tap a row for evidence and sources.</span>';
+let cur='all';try{cur=localStorage.getItem('ast-f')||'all'}catch(e){}
+const rows=()=>{$('rows').innerHTML=A.filter(a=>cur==='all'||a.family===cur).map(a=>`<details class="row" id="r-${a.id}"><summary><span class="nm"><b>${a.name}</b><span>${a.aka}</span></span>${sig(a.classical,'Classical and AI')}${sig(a.quantum,'Quantum')}<span class="chev" aria-hidden="true">›</span></summary><div class="det"><div><h3>Classical and AI attack</h3><p>${a.classical.text}</p></div><div><h3>Quantum attack</h3><p>${a.quantum.text}</p></div><div class="act"><b>Do next: </b>${a.action}</div><div class="srcs">Sources: ${a.sources.map(src).join('; ')}</div></div></details>`).join('');
+$('filters').innerHTML=D.families.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]===cur}">${f[1]}</button>`).join('')};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;try{localStorage.setItem('ast-f',cur)}catch(x){}rows()});
+rows();
+const P=D.moscaPresets,yr=v=>`${v} ${v==1?'year':'years'}`;
+$('pre').innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-pressed="false">${p.label}</button>`).join('');
+const mosca=()=>{const x=+$('x').value,y=+$('y').value,z=+$('z').value,g=x+y-z,late=g>0;$('xo').textContent=yr(x);$('yo').textContent=yr(y);$('zo').textContent=yr(z);
+$('vd').textContent=late?`${yr(g)} late`:g===0?'Zero margin':`${yr(-g)} spare`;$('vd').style.color=late?'var(--red)':'var(--safe)';
+$('vt').textContent=late?`Data you encrypt today with a vulnerable algorithm must stay secret until ${yr(x+y)} from now, but the threat arrives in ${yr(z)}. Start with key exchange, since recorded traffic is the exposure.`:'Your secrecy window plus migration time ends before the threat arrives. Keep the timeline honest: Y is usually underestimated.';
+const m=Math.max(x+y,z,1);$('bars').innerHTML=[['X + Y: exposure',x+y,late?'var(--red)':'var(--ink)'],['Z: threat',z,'var(--grey)']].map(b=>`<div class="br"><span>${b[0]}</span><div class="tk"><div style="width:${b[1]/m*100}%;background:${b[2]}"></div></div><b>${b[1]} yr</b></div>`).join('');
+const p=P.find(q=>q.years===z);document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',!!p&&P[b.dataset.i]===p));$('zn').textContent=p?`${p.note} Source [${num(p.source)}].`:'Custom threat horizon. Use a preset to anchor Z to a published date.'};
+['x','y','z'].forEach(i=>$(i).addEventListener('input',mosca));
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('z').value=P[b.dataset.i].years;mosca()});
+mosca();
+const doScan=()=>{const t=$('cb').value.trim(),r=AST.scan(t,D),h=r.hits;
+$('ss').textContent=h.length?`${h.length} algorithm ${h.length==1?'entry':'entries'} matched; ${h.filter(x=>x.rank>=3).length} at risk or broken, listed first.`:(t?'No known algorithms found. Paste CBOM JSON or names like RSA-2048, P-256, AES-256-GCM.':'Paste an inventory and press Scan.');
+$('um').textContent=r.unmatched.length?`Not recognised: ${r.unmatched.slice(0,8).join(', ')}${r.unmatched.length>8?' and more':''}`:'';
+$('sr').innerHTML=h.map(x=>`<tr><td data-l="Entry"><code>${esc(x.entry)}</code></td><td data-l="Matches">${x.algorithm.name}${x.note?`<br><span class="note">${x.note}</span>`:''}</td><td data-l="Classical / AI">${lamp(x.algorithm.classical.status)}</td><td data-l="Quantum">${lamp(x.algorithm.quantum.status)}</td><td data-l="Do next">${AST.shortAction(x.algorithm)}</td></tr>`).join('')};
+$('go').addEventListener('click',doScan);$('smp').addEventListener('click',()=>{$('cb').value=SAMPLE;doScan()});$('clr').addEventListener('click',()=>{$('cb').value='';doScan()});
+$('cb').value=SAMPLE;doScan();
+$('tl').innerHTML=D.timeline.map(t=>`<li class="${t.upcoming?'up':''}"><time>${t.date}</time><span>${t.text} <span class="note">[${num(t.source)}]</span></span></li>`).join('');
+$('sl').innerHTML=keys.map(k=>{const s=SRC[k];return `<li>${s.url?`<a href="${s.url}">${s.title}</a>`:s.title}${s.date?` <span>${s.date}</span>`:''}</li>`}).join('');
+};
+const SAMPLE=JSON.stringify({bomFormat:'CycloneDX',specVersion:'1.6',components:['RSA-2048','ECDSA-P256','X25519MLKEM768','AES-128-GCM','AES-256-GCM','SHA-256','SHA-1','ML-DSA-65','secp384r1'].map(n=>({type:'cryptographic-asset',name:n}))},null,2);
+fetch('data/algorithms.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(e=>{$('rows').innerHTML='<p>Could not load data/algorithms.json. If you opened this file directly, serve the folder instead (for example: python3 -m http.server).</p>'});
+}
+</script>
+</body>
+</html>
