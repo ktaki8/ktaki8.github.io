@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algorithm Survival Tracker</title>
 <meta name="description" content="A sourced status board rating widely used cryptographic algorithms against classical or AI-driven attack and quantum attack, with evidence grades, uncertainty and dated sources.">
-<meta name="claude:search" content="A sourced status board for widely used cryptographic algorithms, rating each one against classical or AI-driven attack and quantum attack with an evidence grade, an uncertainty note and dated sources. Clean research-dashboard design on a deep navy background, with a status matrix, a What changed timeline linked to the rows it affects, a Mosca timing calculator and a paste-in CBOM scanner. Also known as a post-quantum readiness tracker or crypto risk dashboard.">
+<meta name="claude:search" content="A sourced status board for widely used cryptographic algorithms, rating each one against classical or AI-driven attack and quantum attack with an evidence grade, an uncertainty note and dated sources, plus an Open Policy Agent (Rego) policy export. Clean research-dashboard design on a deep navy background, with a status matrix, a What changed timeline linked to the rows it affects, a Mosca timing calculator and a paste-in CBOM scanner. Also known as a post-quantum readiness tracker or crypto risk dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -221,6 +221,7 @@ textarea:focus{border-color:var(--accent);outline:none}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .btns button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 .btns button.pri:hover{background:#fff}
+.btns button:disabled{opacity:.45;cursor:not-allowed}
 .sum{font-weight:600;margin:4px 0 10px}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -228,6 +229,15 @@ th{text-align:left;font-size:12px;color:var(--mute);font-weight:500;border-botto
 td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
 td code{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
 @media (max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;font-size:12.5px}}
+.opts{border:0;padding:0;margin:16px 0 0}
+.opts legend{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid var(--line2);border-radius:8px;font-size:13.5px;cursor:pointer}
+.seg label:has(input:checked){border-color:var(--accent);background:var(--bg3)}
+.seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.seg input{accent-color:var(--accent);margin:0}
+.code{margin:0;max-height:560px;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:12.5px/1.6 var(--mono);color:var(--ink);white-space:pre;tab-size:2}
+.code:focus-visible{outline-offset:2px}
 .diff{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .diff li{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--mute)}
 .diff b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
@@ -266,6 +276,24 @@ td code{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
     <p class="sum" id="ss"></p>
     <p class="note" id="um"></p>
     <div class="tbl"><table class="stack"><thead><tr><th>Entry</th><th>Matches</th><th>Classical / AI</th><th>Quantum</th><th>Do next</th></tr></thead><tbody id="sr"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band" id="rego" aria-labelledby="rg-h"><div class="wrap two">
+  <div>
+    <h2 id="rg-h">Export as a policy</h2>
+    <p class="intro">Turn the ratings into an Open Policy Agent (Rego v1) policy that denies weak algorithms in a pipeline or gateway. It reads a list of algorithm names or a CycloneDX CBOM and matches them exactly as the scanner does. A test file comes with it, so <span class="mono">opa test</span> confirms the policy and the scanner agree.</p>
+    <fieldset class="opts"><legend>Deny at or above</legend><div class="seg" id="rg-th"></div></fieldset>
+    <fieldset class="opts"><legend>Rate against</legend><div class="seg" id="rg-ax">
+      <label><input type="checkbox" value="classical" checked> Classical and AI attack</label>
+      <label><input type="checkbox" value="quantum" checked> Quantum attack</label>
+    </div></fieldset>
+    <p class="sum" id="rg-s" aria-live="polite"></p>
+    <div class="btns"><button class="pri" id="rg-copy">Copy policy</button><button id="rg-dl">Download policy</button><button id="rg-dlt">Download tests</button></div>
+    <p class="note">Run it with <span class="mono">opa eval -d algorithm_survival.rego -i inventory.json "data.algorithm_survival.deny"</span>. Ratings are frozen at the as-of date; export again when they change.</p>
+  </div>
+  <div>
+    <pre class="code" id="rg-pre" tabindex="0" aria-label="Generated Rego policy"></pre>
   </div>
 </div></section>
 
@@ -396,6 +424,26 @@ $('um').textContent=r.unmatched.length?`Not recognised: ${r.unmatched.slice(0,8)
 $('sr').innerHTML=h.map(x=>`<tr><td data-l="Entry"><code>${esc(x.entry)}</code></td><td data-l="Matches"><a href="#a/${x.algorithm.id}">${esc(x.algorithm.name)}</a>${x.note?`<br><span class="note">${esc(x.note)}</span>`:''}</td><td data-l="Classical / AI">${chip(x.algorithm.classical.status)}</td><td data-l="Quantum">${chip(x.algorithm.quantum.status)}</td><td data-l="Do next">${esc(AST.shortAction(x.algorithm))}</td></tr>`).join('')};
 $('go').addEventListener('click',doScan);$('smp').addEventListener('click',()=>{$('cb').value=SAMPLE;doScan()});$('clr').addEventListener('click',()=>{$('cb').value='';doScan()});
 $('cb').value=SAMPLE;doScan();
+
+/* Rego export */
+const ord=['watch','weak','risk','broken'];
+$('rg-th').innerHTML=ord.map(k=>`<label><input type="radio" name="rg-th" value="${k}"${k==='risk'?' checked':''}> ${esc(S[k].label)}</label>`).join('');
+const regoOpts=()=>({threshold:(document.querySelector('input[name=rg-th]:checked')||{}).value||'risk',axes:[...document.querySelectorAll('#rg-ax input:checked')].map(i=>i.value)});
+let RG=null;
+const rego=()=>{const o=regoOpts();
+  if(!o.axes.length){RG=null;$('rg-pre').textContent='Choose at least one attack to rate against.';$('rg-s').textContent='';['rg-copy','rg-dl','rg-dlt'].forEach(i=>$(i).disabled=true);return}
+  ['rg-copy','rg-dl','rg-dlt'].forEach(i=>$(i).disabled=false);
+  RG=AST.toRego(D,o);$('rg-pre').textContent=RG.policy;
+  const th=S[o.threshold].rank,h=AST.scan($('cb').value,D).hits,n=h.filter(x=>Math.max(...o.axes.map(ax=>S[x.algorithm[ax].status].rank))>=th).length;
+  const rated=A.filter(a=>Math.max(...o.axes.map(ax=>S[a[ax].status].rank))>=th).length;
+  $('rg-s').textContent=`Denies ${rated} of ${A.length} algorithm families.`+(h.length?` Against the inventory above, it would deny ${n} of ${h.length} matched ${h.length==1?'entry':'entries'}.`:'')};
+['rg-th','rg-ax'].forEach(i=>$(i).addEventListener('change',rego));
+['go','smp','clr'].forEach(i=>$(i).addEventListener('click',rego));
+const save=(name,text)=>{const u=URL.createObjectURL(new Blob([text],{type:'text/plain'}));const l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('rg-dl').addEventListener('click',()=>RG&&save('algorithm_survival.rego',RG.policy));
+$('rg-dlt').addEventListener('click',()=>RG&&save('algorithm_survival_test.rego',RG.tests));
+$('rg-copy').addEventListener('click',async()=>{if(!RG)return;const b=$('rg-copy');try{await navigator.clipboard.writeText(RG.policy);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('rg-pre'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Selected, press Ctrl+C'}setTimeout(()=>b.textContent='Copy policy',1800)});
+rego();
 
 /* Sources */
 $('sl').innerHTML=keys.map(k=>{const s=SRC[k];return `<li id="src-${k}">${s.url?`<a href="${esc(s.url)}">${esc(s.title)}</a>`:esc(s.title)}${s.date?`<time>${esc(s.date)}</time>`:''}</li>`}).join('');
