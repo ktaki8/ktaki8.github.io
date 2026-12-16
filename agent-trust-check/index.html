@@ -54,8 +54,8 @@ h1{font-size:clamp(32px,4.8vw,52px)}
 <header class="band top"><div class="wrap hero">
   <div>
     <p class="kick">AI agent governance, with a post-quantum risk outlook</p>
-    <h1>Clear an AI agent to act, then see how long its cryptography will hold.</h1>
-    <p class="dek">Paste an agent's signed credential. Agent Clearance checks it the way a gateway should, reads who answers for the agent, and rates the cryptography it is signed with. Every result becomes an advisory brief you can act on.</p>
+    <h1>Check an AI agent’s credentials, policy fit and cryptographic exposure.</h1>
+    <p class="dek">Start with an example or paste a signed credential. See who answers for the agent, whether it passes your policy and where to plan a post-quantum migration.</p>
     <div class="heroact"><a class="btn" href="#check">Run a clearance check</a><a class="btn alt" href="#advisory">Read the advisory brief</a></div>
     <p class="by">Designed and built by <a href="../">Khadija Taki</a>. Runs in your browser; only a live revocation call leaves it.</p>
   </div>
@@ -133,7 +133,7 @@ code{overflow-wrap:anywhere;font-size:13.5px}
     <ol class="stamps" id="stamps"></ol>
     <div id="chain"></div>
     <div class="crypto"><h3>Cryptography outlook</h3><div id="crypto"></div>
-      <p class="finding"><b>Finding.</b> The open credential standard this tool implements (draft 1.0) makes ES256, ECDSA on the P-256 curve, its one mandatory signature algorithm and names no other, post-quantum or classical; its reference verifier accepts ES256 only. The Algorithm Survival Tracker rates 256-bit elliptic curves at risk, graded as expert inference rather than confirmed: the NSA's December 2026 advisory asks organizations to flag elliptic curves other than P-384 or P-521 without naming P-256, and Chrome will distrust P-256 CA keys from March 15, 2027. A credential can verify today and still rest on cryptography with a short runway.</p>
+      <p class="finding">The credential draft requires ES256 (ECDSA on P-256), and its reference verifier accepts ES256 only. These ratings cover credential cryptography and configured signing keys. Check the endpoints’ TLS certificate chains and key exchange separately. <a href="../algorithm-survival-tracker/">Algorithm Survival Tracker methodology</a></p>
       <p class="note" id="hash"></p>
     </div>
   </div>
@@ -157,7 +157,7 @@ pre.rego{background:rgba(4,8,16,.85);border:1px solid var(--rule);border-radius:
 <section class="band pol" id="policy"><div class="wrap two">
   <div>
     <h2>Policy gate</h2>
-    <p style="margin:0">Clearance says the agent may act at all. Your policy decides whether it may act here. It reads the agent's business context, and any value that is missing or unrecognised reads as its least favourable value, so it can only deny.</p>
+    <p style="margin:0">The credential check evaluates the signature, validity, presenter binding when supplied, and revocation. The policy gate then applies your rules to the issuer’s business context. Missing or unrecognised values are evaluated conservatively.</p>
     <div class="pc">
       <div><label for="mr">Highest risk allowed</label><select id="mr"><option value="0">low</option><option value="1">medium</option><option value="2" selected>high</option><option value="3">critical</option></select></div>
       <div><label for="ma">Highest autonomy allowed</label><select id="ma"><option value="0">assistive</option><option value="1">semi automated</option><option value="2">condition based</option><option value="3" selected>event triggered</option><option value="4">fully automated</option></select></div>
@@ -184,6 +184,7 @@ pre.rego{background:rgba(4,8,16,.85);border:1px solid var(--rule);border-radius:
 .adv{border-top:1px solid var(--rule);position:relative}
 .advhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
 .headline{font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.2;margin:6px 0 0;font-family:"Chakra Petch",Inter,sans-serif}
+.advbasis{margin:10px 0 0;overflow-wrap:anywhere}
 .gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .gauge{border:1px solid var(--rule);border-radius:12px;padding:12px;background:rgba(6,12,22,.75)}
 .gauge span{display:block;font-size:13px;color:var(--grey)}
@@ -206,12 +207,12 @@ pre.rego{background:rgba(4,8,16,.85);border:1px solid var(--rule);border-radius:
 </style>
 <section class="band adv" id="advisory"><div class="wrap">
   <div class="advhead">
-    <div><h2>Advisory brief</h2><p class="headline" id="advh"></p></div>
+    <div aria-live="polite"><h2>Advisory brief</h2><p class="headline" id="advh"></p><p class="note advbasis" id="advbasis"></p></div>
     <div class="gauges" id="gauges"></div>
   </div>
   <ul class="fnd" id="fnd"></ul>
   <div class="road" id="road"></div>
-  <div class="advact"><button class="btn" type="button" id="copy">Copy brief</button><a class="btn alt" href="https://www.linkedin.com/in/khadijatakicyber" target="_blank" rel="noopener">Book a review</a><span class="note" id="copied">Or message me on LinkedIn</span></div>
+  <div class="advact"><button class="btn" type="button" id="copy" disabled>Copy brief</button><a class="btn alt" href="https://www.linkedin.com/in/khadijatakicyber" target="_blank" rel="noopener">Message me on LinkedIn</a><span class="note" id="copied" role="status"></span></div>
   <p class="note">The brief is generated from this check and the tracker's dated ratings. It is a starting point for a review, not a substitute for one.</p>
 </div></section>
 
@@ -306,7 +307,7 @@ tr.flag td{background:rgba(255,46,77,.1)}
     <div class="card" style="--c:var(--weak)"><h3>Post-quantum readiness assessment</h3><p>Where your cryptography is, how worried to be, and in what order to move.</p><ul><li>CBOM inventory and evidence-graded ratings</li><li>Mosca timing for the data each system protects</li><li>A worst-first migration list tied to NIST and CNSA 2.0 dates</li></ul></div>
     <div class="card" style="--c:var(--red)"><h3>AI governance roadmap</h3><p>Accountability that survives staff changes, audits and incidents.</p><ul><li>Owner and manager records for every agent</li><li>Risk classification and human-in-the-loop controls</li><li>A Now, Next, Later plan your leadership can sign off</li></ul></div>
   </div>
-  <div class="svcfoot"><a class="btn" href="https://www.linkedin.com/in/khadijatakicyber" target="_blank" rel="noopener">Book a review</a><span class="note">Message me on LinkedIn</span></div>
+  <div class="svcfoot"><a class="btn" href="https://www.linkedin.com/in/khadijatakicyber" target="_blank" rel="noopener">Message me on LinkedIn</a></div>
 </div></section>
 
 <style>
@@ -336,7 +337,7 @@ tr.flag td{background:rgba(255,46,77,.1)}
     <li>Credential format: an open draft standard for signed AI agent credentials and their revocation check <span class="note">draft 1.0</span></li>
     <li><a href="../algorithm-survival-tracker/">Algorithm Survival Tracker</a> <span class="note">ratings as of <span id="asof"></span>, with their own dated sources</span></li>
     <li>Test credentials and test key: that standard's conformance suite, Apache License 2.0 (<a href="vectors/LICENSE.txt">licence</a>). The verifier on this page is an independent implementation that follows the structure of that suite's reference implementation.</li>
-    <li><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a> and the ML-DSA standard define the post-quantum algorithms a later version of the standard could adopt.</li>
+    <li><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203 (ML-KEM key establishment)</a> and <a href="https://csrc.nist.gov/pubs/fips/204/final">NIST FIPS 204 (ML-DSA signatures)</a>.</li>
   </ul>
   <p class="note" style="margin-top:16px">Agent Clearance is designed and built by Khadija Taki: the verifier, policy gate, decision log, advisory brief and cryptography ratings. A research prototype, not a production gateway or security advice. Business context values in the examples are fictional test data.</p>
 </div></footer>
@@ -349,12 +350,13 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CV={safe:'--safe',watch:'--watch',weak:'--weak',risk:'--risk',broken:'--broken',na:'--grey'};
 const VERDICT={accept:['Cleared','var(--safe)'],reject:['Rejected','var(--red)'],deny:['Denied','var(--red)'],refetch:['Recheck','var(--weak)']};
-let D=null,PV=[],CVEC=[],JWKS=null,ISS='',LAST=null,INV=[],SAMP=null;
+let D=null,PV=[],CVEC=[],JWKS=null,ISS='',LAST=null,CHECKED=null,INV=[],SAMP=null;
 const EXAMPLES=[['P01','Current and not revoked'],['P14','Presenter authenticated and listed'],['P02','Tampered after signing'],['P09','Expired'],['P18','Revoked: the manager left'],['P19','Revocation check timed out'],['P20','A newer revision is required'],['P39','No manager named'],['P46','Revocation endpoint on another origin'],['P15','Presenter not in bindings'],['P41','Names only, for authenticated readers'],['P58','Unknown autonomy level']];
 const lamp=st=>`<span class="lamp" style="--c:var(${CV[st]||'--grey'})"><i></i>${esc(D?D.statuses[st].label:st)}</span>`;
 const nowIso=()=>new Date().toISOString().replace(/\.\d+Z$/,'Z');
 const STEPS=[['signature','Signature'],['members','Members'],['validity','Validity'],['bindings','Bindings'],['status','Revocation endpoint'],['revocation','Revocation answer']];
 const RINGS=[...STEPS,['policy','Policy gate']];
+const evidenceLabel=key=>D.evidence[key].split(':')[0].replace(' or action','');
 
 /* ---------- the fountain ---------- */
 const F={stage:0,state:'run',col:'54,226,255'};
@@ -431,14 +433,20 @@ function keyAlg(k){
 let CRYPTO=[],SIGALG=null,INV_USER=false;
 function rateRow(label,detail,name){
   const h=AST.scan(name,D).hits[0];if(!h){CRYPTO.push({label,rank:-1});return `<div class="cr"><span><b>${esc(label)}</b><br><span class="ev">${esc(detail)}: not in the tracker</span></span><span class="lamp">unrated</span><span></span></div>`}
-  const a=h.algorithm;CRYPTO.push({label,rank:h.rank,a});return `<div class="cr"><span><b>${esc(label)}</b><br><span class="ev">${esc(detail)}, rated as ${esc(a.name)}. ${esc(AST.shortAction(a))}</span></span><span>${lamp(a.classical.status)}<br><span class="ev">Classical / AI</span></span><span class="q">${lamp(a.quantum.status)}<br><span class="ev">Quantum</span></span></div>`;
+  const a=h.algorithm;
+  CRYPTO.push({label,rank:h.rank,a});
+  return `<div class="cr">
+    <span><b>${esc(label)}</b><br><span class="ev">${esc(detail)}, rated as ${esc(a.name)}. ${esc(AST.shortAction(a))}</span></span>
+    <span>${lamp(a.classical.status)}<br><span class="ev">Classical / AI · ${esc(evidenceLabel(a.classical.evidence))}</span></span>
+    <span class="q">${lamp(a.quantum.status)}<br><span class="ev">Quantum · ${esc(evidenceLabel(a.quantum.evidence))}</span></span>
+  </div>`;
 }
 function renderCrypto(res,jwks){
   CRYPTO=[];const rows=[];const hdr=res.header;
   const alg=hdr&&typeof hdr.alg==='string'?hdr.alg:null;SIGALG=alg;
   if(alg)rows.push(rateRow('Credential signature',`${alg} (JWS header)`,{ES256:'ECDSA-P256',ES384:'ECDSA-P384',ES512:'ECDSA-P521',EdDSA:'Ed25519'}[alg]||alg));
   else{CRYPTO.push({label:'Credential signature',rank:-1});rows.push('<div class="cr"><span><b>Credential signature</b><br><span class="ev">The credential could not be read, so its signing algorithm is unknown and is not rated.</span></span><span class="lamp">unknown</span><span></span></div>')}
-  ((jwks&&jwks.keys)||[]).forEach(k=>{const n=keyAlg(k);if(n)rows.push(rateRow(`Issuer key "${k.kid||'no kid'}"`,`${k.kty||''} ${k.crv||''} ${k.alg||''}`.trim(),n))});
+  ((jwks&&jwks.keys)||[]).forEach(k=>{const n=keyAlg(k);if(n)rows.push(rateRow(`Issuer credential-signing key "${k.kid||'no kid'}"`,`${k.kty||''} ${k.crv||''} ${k.alg||''}`.trim(),n))});
   if(res.contentHash)rows.push(rateRow('Content hash','SHA-256 over the RFC 8785 canonical form','SHA-256'));
   $('crypto').innerHTML=rows.join('');
   $('hash').textContent=res.contentHash?`Content hash (SHA-256, base64url): ${res.contentHash}`:'';
@@ -486,46 +494,124 @@ function plain(res){
   return ({signature:'its signature or format does not verify, so nothing in it can be trusted',members:'the credential is missing required information, such as an accountable manager',validity:'the credential is outside its validity window',bindings:'the party presenting it is not the agent it describes',parent:'its parent record is malformed, so it is treated as revoked',status:'its revocation endpoint is not one the gateway trusts, so it is treated as revoked',revocation:/Unable to ask/.test(why)?'the revocation check could not be completed, and unable to ask means deny':'the revocation answer does not allow it to act'})[res.step]||why.replace(/\.$/,'');
 }
 const LEVEL=[['Low','var(--safe)',22],['Moderate','var(--watch)',55],['High','var(--red)',90]];
+const CHROME_P256='https://blog.google/security/keeping-https-connections-safe-in-chrome/';
+const NIST_SIGNATURES='https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=22';
+function elapsed(from,to){
+  if(!from||!to)return null;
+  try{
+    const seconds=APV.ts(to)-APV.ts(from);
+    if(seconds<0)return null;
+    const hours=Math.floor(seconds/3600),days=Math.floor(hours/24),remainder=hours%24;
+    return [days&&`${days} day${days===1?'':'s'}`,remainder&&`${remainder} hour${remainder===1?'':'s'}`].filter(Boolean).join(' ')||'less than one hour';
+  }catch(error){return null}
+}
 function advise(){
-  const res=LAST;if(!res||!D)return;
+  const res=LAST;if(!res||!D||!CHECKED)return;
+  const {input,live,source}=CHECKED;
   const p=res.passport,ok=res.outcome==='accept',ctx=p&&p.business_context?readCtx(p):null;
   const inv=INV_USER&&p?INV:[];
   const cr=Math.max(-1,...CRYPTO.map(c=>c.rank),...inv.map(h=>h.rank));
   const cryptoLvl=cr>=3?2:cr>=1?1:0;
   let gov=0;if(ctx){const R=['low','medium','high','critical'].indexOf(ctx.risk.value),A=['assistive','semi_automated','condition_based','event_triggered','fully_automated'].indexOf(ctx.auto.value),Hm=['full_user_control','user_guided','shared_control','ai_initiated_with_approval','fully_automated'].indexOf(ctx.hum.value);gov=(R>=2||A>=3||Hm>=4)?2:(R>=1||A>=1||Hm>=2)?1:0}else gov=2;
   const allowed=ok&&POL&&POL.allow,clr=allowed?0:res.outcome==='refetch'?1:2;
-  const g=[['Decision',allowed?'Allowed':ok?'Blocked by policy':VERDICT[res.outcome][0],clr],['Governance exposure',LEVEL[gov][0],gov],['Cryptographic exposure',LEVEL[cryptoLvl][0],cryptoLvl]];
-  $('gauges').innerHTML=g.map(x=>`<div class="gauge"><span>${x[0]}</span><b style="color:${LEVEL[x[2]][1]}">${esc(x[1])}</b><div class="meter"><i style="width:${LEVEL[x[2]][2]}%;background:${LEVEL[x[2]][1]}"></i></div></div>`).join('');
+  const g=[['Decision',allowed?'Allowed':ok?'Blocked by policy':VERDICT[res.outcome][0],clr],['Governance exposure',ctx?LEVEL[gov][0]:'Unknown',ctx?gov:null],['Cryptographic exposure',cr>=0?LEVEL[cryptoLvl][0]:'Unknown',cr>=0?cryptoLvl:null]];
+  $('gauges').innerHTML=g.map(([label,value,level])=>{
+    const [,color,width]=LEVEL[level]||['Unknown','var(--grey)',0];
+    return `<div class="gauge"><span>${label}</span><b style="color:${color}">${esc(value)}</b><div class="meter" aria-hidden="true"><i style="width:${width}%;background:${color}"></i></div></div>`;
+  }).join('');
   const name=p&&p.name?`"${p.name}"`:'This agent';
-  $('advh').textContent=ok?(allowed?(cryptoLvl===2?`${name} is cleared and allowed by your policy, but its credential is signed with cryptography rated at risk.`:`${name} is cleared and allowed by your policy.`):`${name} is cleared, but blocked by your policy. ${POL.first}`):`${name} is not cleared: ${plain(res)}.`;
+  $('advh').textContent=ok
+    ? `${name} passed the credential check. Your policy ${allowed?'allows':'blocks'} it.`
+    : `${name} is not cleared because ${plain(res)}.`;
+  const bindingReached=res.trace.some(entry=>entry.step==='bindings');
+  const presenter=!input.presenter?'Presenter identity unchecked':bindingReached?'Presenter matches a credential binding':res.step==='bindings'?'Presenter binding did not pass':'Presenter binding check not reached';
+  const revocationSource=live?'Live revocation mode':'Supplied revocation response';
+  const basis=[source,revocationSource,presenter,`Check time ${input.now||'unspecified'}`].filter(Boolean).join(' · ');
+  $('advbasis').textContent=basis;
   const F_=[];
-  if(!ok)F_.push(`<b>Clearance.</b> The check stopped at ${esc(STEPS.find(s=>s[0]===(res.step==='parent'?'status':res.step))[1].toLowerCase())}: ${esc(res.why)}`);
-  else F_.push('<b>Clearance.</b> Signature, members, validity, bindings and revocation all pass. The agent may act until the next revocation check.');
-  if(ctx){const acc=(ctx.bc.accountable||[]).filter(e=>e.role==='manager').length;F_.push(`<b>Accountability.</b> ${acc} manager${acc===1?'':'s'} named. If every manager leaves, the issuer should revoke the agent (accountability lapsed).`);
-    F_.push(`<b>Governance.</b> Risk reads as ${esc(ctx.risk.value)}, autonomy as ${esc(ctx.auto.value.replace(/_/g,' '))}, human involvement as ${esc(ctx.hum.value.replace(/_/g,' ').replace(/\bai\b/,'AI'))}${ctx.risk.note||ctx.auto.note||ctx.hum.note?' (absent or unrecognised values read as most restrictive)':''}.`)}
-  if(ok&&POL)F_.push(`<b>Policy.</b> ${POL.allow?'Every rule passes under the current settings.':'Blocked. '+esc(POL.first)}`);
-  if(UP)F_.push(`<b>Delegation.</b> An upstream agent directs this one and is ${esc(VERDICT[UP.outcome][0].toLowerCase())}. The chain is judged by its weakest link, so the upstream agent's risk counts too.`);
-  let days=null;if(p&&p.valid_from&&p.valid_to){try{const w=(APV.ts(p.valid_to)-APV.ts(p.valid_from))/86400,age=(APV.ts($('now').value.trim())-APV.ts(p.valid_from))/86400;days=Math.round(w);F_.push(`<b>Record freshness.</b> The credential is valid for ${Math.round(w)} days, so its business context may be up to ${Math.max(0,Math.round(age))} days old at this check. A gateway cannot verify the issuer's records, only the signature over them.`)}catch(x){}}
-  const sig=CRYPTO.find(c=>c.label==='Credential signature'),ev=k=>esc(D.evidence[k].split(':')[0].replace(' or action','').toLowerCase()),st=k=>esc(D.statuses[k].label.toLowerCase());
-  F_.push(`<b>Cryptography.</b> `+(SIGALG&&sig&&sig.a?`The credential declares ${esc(SIGALG)} (${esc(sig.a.name)}), which the tracker rates ${st(sig.a.classical.status)} on classical and AI attack (${ev(sig.a.classical.evidence)}) and ${st(sig.a.quantum.status)} on quantum attack (${ev(sig.a.quantum.evidence)}).`:SIGALG?`The credential declares ${esc(SIGALG)}, which the tracker does not rate.`:'The credential could not be read, so its signing algorithm is unknown.')+` The credential standard's current draft names no post-quantum signature.${inv.length?` The inventory you rated has ${inv.filter(h=>h.rank>=3).length} of ${inv.length} algorithms at risk or broken.`:''}`);
+  if(!ok){
+    const step=STEPS.find(([key])=>key===(res.step==='parent'?'status':res.step));
+    F_.push(`<b>Credential check.</b> ${step?`Stopped at ${step[1].toLowerCase()}. `:''}${esc(res.why)}`);
+  }else{
+    F_.push(`<b>Credential check.</b> The signature, required fields, validity and ${live?'live':'supplied'} revocation response passed. ${presenter}.`);
+  }
+  if(ctx){
+    const acc=Array.isArray(ctx.bc.accountable)?ctx.bc.accountable.filter(e=>e?.role==='manager').length:0;
+    F_.push(`<b>Accountability.</b> The issuer names ${acc} manager${acc===1?'':'s'}. If every manager leaves, the issuer should revoke the credential.`);
+    F_.push(`<b>Governance.</b> Risk reads as ${esc(ctx.risk.value)}, autonomy as ${esc(ctx.auto.value.replace(/_/g,' '))}, human involvement as ${esc(ctx.hum.value.replace(/_/g,' ').replace(/\bai\b/,'AI'))}${ctx.risk.note||ctx.auto.note||ctx.hum.note?' (unknown or unassessed values receive the most restrictive rating)':''}.`);
+  }
+  if(ok&&POL)F_.push(`<b>Policy.</b> ${allowed?'The current policy allows the agent under the conditions shown above.':'Blocked. '+esc(POL.first)}`);
+  if(UP)F_.push(`<b>Delegation.</b> The upstream credential is ${esc(VERDICT[UP.outcome][0].toLowerCase())}. ${UP.outcome==='accept'?'Its business context informs the policy decision.':pset().chain?'The policy requires a cleared upstream credential.':'The current policy permits an uncleared upstream credential.'}`);
+  if(ok){
+    const issueAge=elapsed(p.issued_at,input.now);
+    F_.push(`<b>Credential freshness.</b> ${issueAge?`Issued ${issueAge} before this check. `:''}Valid through ${esc(p.valid_to)}. The age of the issuer’s underlying business records is unknown.`);
+    let evaluated;
+    try{evaluated=(input.revocation.body??APV.strictJson(input.revocation.body_text))?.evaluated_at}catch(error){}
+    if(evaluated){
+      const answerAge=elapsed(evaluated,input.now);
+      F_.push(`<b>Revocation freshness.</b> ${live?'The live':'The supplied'} response reports an evaluation time of ${esc(evaluated)}${answerAge?`, ${answerAge} before this check`:''}.`);
+    }
+  }
+  const sig=CRYPTO.find(c=>c.label==='Credential signature'),st=key=>esc(D.statuses[key].label.toLowerCase());
+  if(SIGALG&&sig?.a){
+    const {classical,quantum}=sig.a;
+    F_.push(`<b>Credential signature.</b> The header declares ${esc(SIGALG)}. The tracker rates it ${st(classical.status)} for classical/AI attack (${esc(evidenceLabel(classical.evidence).toLowerCase())}) and ${st(quantum.status)} for quantum attack (${esc(evidenceLabel(quantum.evidence).toLowerCase())}).`);
+  }else{
+    F_.push(`<b>Credential signature.</b> ${SIGALG?`The tracker has no rating for ${esc(SIGALG)}.`:'The signing algorithm is unknown.'}`);
+  }
+  if(inv.length)F_.push(`<b>Supplied inventory.</b> ${inv.filter(h=>h.rank>=3).length} of ${inv.length} matched entries are at risk or broken.`);
   $('fnd').innerHTML=F_.map(x=>`<li>${x}</li>`).join('');
   const now=[],next=[],later=[];
-  if(!ok){if(res.outcome==='refetch')now.push('Fetch the current credential once and re-run the check; deny if it still fails.');else if(res.step==='revocation')now.push('Keep the agent stopped until revocation clears; confirm the reason with the issuer.');else now.push('Do not let the agent act on this credential. Ask the issuer for a corrected, signed credential.');}
-  now.push('Confirm every gateway calls revocation on each decision and denies when it cannot ask.');
-  if(ok&&POL&&!POL.allow)now.push('Resolve the policy failure with the agent owner, or document an approved exception.');
-  if(UP&&UP.outcome!=='accept')now.push('Stop the delegation until the upstream agent is cleared.');
-  if(days!==null&&days>30)now.push('Ask the issuer how often business context is refreshed, and keep validity windows to 30 days or less.');
-  if(ctx&&gov===2)now.push('Add a human approval step for high-risk or highly autonomous actions.');
-  if(inv.some(h=>h.algorithm.id==='legacy'))now.push('Remove legacy algorithms (MD5, SHA-1, 3DES, RC4) from the agent.');
-  next.push('Move CA chains on the issuer and responder off P-256 before Chrome’s March 15, 2027 cutoff.');
-  next.push('Use hybrid key exchange (X25519 plus ML-KEM) on gateway and agent connections.');
-  next.push('Record revision, state version and evaluation time with every decision, so a revocation can be reviewed, as the decision log on this page does.');
-  next.push('Ask the issuer for its plan to sign credentials with a post-quantum algorithm.');
-  later.push('Migrate signatures to ML-DSA as the standard allows; NIST deprecates ECDSA after 2030 and disallows it after 2035.');
-  later.push('Re-rate the agent’s CBOM each quarter against updated tracker ratings.');
-  const ph=[['Now','next 90 days','var(--red)',now],['Next','during 2027','var(--weak)',next],['Later','before 2030','var(--cy)',later]];
-  $('road').innerHTML=ph.map(x=>`<div class="phase" style="--c:${x[2]}"><h3>${x[0]}</h3><span class="when">${x[1]}</span><ul>${x[3].map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
-  advise.text=[`Agent Clearance advisory brief (${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})})`,$('advh').textContent,'',...g.map(x=>`${x[0]}: ${x[1]}`),'','Findings:',...[...$('fnd').querySelectorAll('li')].map(l=>'- '+l.textContent),'',...ph.flatMap(x=>[`${x[0]} (${x[1]}):`,...x[3].map(i=>'- '+i),'']),'Prepared with Agent Clearance by Khadija Taki. Contact: linkedin.com/in/khadijatakicyber'].join('\n');
+  if(!ok){
+    if(res.outcome==='refetch')now.push(['Fetch the current credential once and re-run the check. Keep the agent blocked if the check still fails.']);
+    else if(res.step==='revocation')now.push(['Keep the agent blocked and confirm the revocation result with the issuer.']);
+    else now.push(['Keep the agent blocked and ask the issuer to resolve the credential check failure.']);
+  }else{
+    if(!allowed)now.push(['Resolve the policy failure with the agent owner before authorising this use.']);
+    if(!live)now.push(['Run a live revocation check before relying on this credential in production. Deny when the revocation status cannot be verified.']);
+    if(!input.presenter)now.push(['Have the gateway authenticate the presenter and confirm its credential binding.']);
+    if(ctx&&gov===2)now.push([ctx.pu.human_involvement_level==='ai_initiated_with_approval'
+      ?'Verify that the workflow enforces the issuer’s stated human approval before the agent’s output takes effect.'
+      :'Require explicit human approval for high-risk or highly autonomous actions and verify where the workflow enforces it.']);
+    if(ctx)next.push(['Confirm how often the issuer refreshes the business record and align credential validity with that schedule.']);
+    next.push(['Record credential revision, revocation state version and evaluation time with each gateway decision.']);
+    if(SIGALG==='ES256')next.push(['Ask the credential issuer when its format will support a post-quantum signature and how existing credentials will transition.']);
+  }
+  if(ok&&live&&allowed&&now.length===0)now.push(['Confirm the production gateway checks revocation on each decision and denies when status cannot be verified.']);
+  if(ok||inv.length){
+    next.push(['Inspect the issuer and responder’s TLS chains. If a P-256 CA key chains to a root in the Chrome Root Store, arrange a replacement before March 15, 2027.',CHROME_P256,'Chrome Root Store change']);
+    next.push(['Inventory the gateway’s TLS key exchange and assess hybrid X25519 + ML-KEM where supported.',CHROME_P256,'Chrome guidance']);
+    later.push([inv.length?'Re-rate the supplied inventory when its contents or the tracker’s evidence change.':'Inventory the agent’s runtime cryptography to identify additional migration work.']);
+  }
+  if(ok&&SIGALG==='ES256')later.unshift(['Plan to migrate credential signatures to ML-DSA when the format supports it. Under NIST standards and guidelines, ECDSA is deprecated after 2030 and disallowed after 2035.',NIST_SIGNATURES,'NIST IR 8547, Table 2']);
+  if(inv.some(h=>h.algorithm.id==='legacy'))now.push(['Identify and prioritise replacing the legacy algorithms flagged in the supplied inventory.']);
+  const phases=[['Now','Before using the credential','var(--red)',now],['Next','Plan your rollout','var(--weak)',next],['Later','Maintain the migration plan','var(--cy)',later]].filter(([, , ,items])=>items.length);
+  $('road').innerHTML=phases.map(([title,when,color,items])=>{
+    const list=items.map(([item,url,label])=>`<li>${esc(item)}${url?` <a href="${url}">${label}</a>`:''}</li>`).join('');
+    return `<div class="phase" style="--c:${color}"><h3>${title}</h3><span class="when">${when}</span><ul>${list}</ul></div>`;
+  }).join('');
+  const findings=Array.from($('fnd').querySelectorAll('li'),line=>`- ${line.textContent}`);
+  const roadmap=phases.flatMap(([title,when,,items])=>[
+    `${title} (${when})`,
+    ...items.map(([item,url,label])=>`- ${item}${url?` ${label} (${url})`:''}`),
+    ''
+  ]);
+  advise.text=[
+    'Agent Clearance advisory brief',
+    $('advh').textContent,
+    basis,
+    `Algorithm ratings as of ${D.asOf}`,
+    '',
+    ...g.map(([label,value])=>`${label}: ${value}`),
+    '',
+    'Findings',
+    ...findings,
+    '',
+    ...roadmap,
+    'Prepared with Agent Clearance by Khadija Taki. Contact on LinkedIn at linkedin.com/in/khadijatakicyber'
+  ].join('\n');
+  $('copied').textContent='';
+  $('copy').disabled=false;
 }
 
 
@@ -669,10 +755,16 @@ async function check(e){
   if($('pi').value.trim()||$('pa').value.trim())inp.presenter={authority:$('pa').value.trim(),identifier:$('pi').value.trim(),authenticated:$('pauth').checked};
   if($('f').dataset.refetched)inp.refetched=true;
   const live=document.querySelector('input[name=rm]:checked').value==='live';
+  const selected=$('ex').value;
+  const sample=SAMP?.agents.find(a=>a.id===selected);
+  const vector=PV.find(v=>v.id===selected);
+  const source=sample&&inp.passport_text===JSON.stringify(sample.credential,null,2)?'Fictional sample'
+    :vector&&inp.passport_text===(vector.input.passport_text??JSON.stringify(vector.input.passport,null,2))?'Conformance example':'';
   if(live){$('vw').textContent='Checking...';$('vw').style.color='var(--grey)';let p=null;try{p=APV.strictJson(inp.passport_text)}catch(x){}inp.revocation=p?await liveRevocation(p):{error:'unreadable credential'}}
   else{const s=$('rs').value.trim();inp.revocation=/^timeout$/i.test(s)?{error:'timeout'}:{status:Number(s),body_text:$('rb').value}}
   LAST=await APV.verify(inp,jwks,$('iss').value.trim());
   UP=await checkUpstream(jwks,inp.now);
+  CHECKED={input:inp,live,source};
   renderResult(LAST);renderChain();renderPolicy();renderCrypto(LAST,jwks);renderContext(LAST);advise();record(inp);
   if(LAST.passport&&LAST.passport.subject&&!$('rvs').value)$('rvs').value=LAST.passport.subject;
 }
@@ -704,7 +796,7 @@ $('lgcp').addEventListener('click',async()=>{try{await navigator.clipboard.write
 $('lgdl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(LOG,null,2)],{type:'application/json'}));a.download='agent-clearance-log.json';document.body.appendChild(a);a.click();a.remove()}catch(x){$('lgn').textContent='Download is blocked here; use Copy instead.'}});
 $('lgclr').addEventListener('click',()=>{LOG=[];FLAGS=new Set();RV=false;saveLog();renderLog();$('rvout').textContent='';showChain()});
 $('vchain').addEventListener('click',showChain);$('tamper').addEventListener('click',tamperTest);
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(advise.text||'');$('copied').textContent='Brief copied. Or message me on LinkedIn.'}catch(x){$('copied').textContent='Copy is blocked here; select the brief text instead.'}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(advise.text);$('copied').textContent='Brief copied.'}catch(x){$('copied').textContent='Copy is blocked here. Select the brief text to copy it.'}});
 const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
 Promise.all([getJ('data/algorithms.json'),getJ('vectors/passport-verification.json'),getJ('vectors/revocation-check.json'),getJ('vectors/jwks.json'),getJ('samples/agents.json')]).then(([d,pv,rc,jk,sa])=>{
   D=d;PV=pv.vectors;JWKS=jk;ISS=pv.issuer;SAMP=sa;
