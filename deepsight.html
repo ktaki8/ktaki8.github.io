@@ -8,18 +8,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@200..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261216b">
+<link rel="stylesheet" href="site.css?v=20261216c">
 <style>
-    :root{--surface:var(--mist);--card:#fff;--border:var(--line);--border2:#aeb7dc;--text:var(--ink);--faint:var(--slate);--r:4px;
-      --red:#b3202c;--red-dim:#fbe9ea;--green:#0b7446;--green-dim:#e3f4ec;--amber:#8a5700;--amber-dim:#fbf0da}
+    :root{--surface:var(--mist);--card:#fff;--border:var(--line);--border2:#a5a6a9;--text:var(--ink);--faint:var(--iron);--r:4px;
+      --red:#c41230;--red-dim:#fbe9ea;--green:#0b7446;--green-dim:#e3f4ec;--amber:#8a5700;--amber-dim:#fbf0da}
     .results{background:none}
     .tool{padding-top:40px;padding-bottom:104px}
     /* ── Upload Zone ────────────────────────────── */
     .upload-zone{margin:32px auto;max-width:820px}
     .dropzone{border:2px dashed var(--border2);border-radius:var(--r);padding:48px 32px;text-align:center;cursor:pointer;transition:border-color .25s,background .25s;background:var(--surface);position:relative}
-    .dropzone:hover,.dropzone.dragover{border-color:var(--blue);background:var(--mist)}
+    .dropzone:hover,.dropzone.dragover{border-color:var(--carnegie);background:var(--mist)}
     .dropzone-icon{margin:0 auto 16px;width:56px;height:56px;border-radius:4px;background:var(--mist);display:grid;place-items:center}
-    .dropzone-icon svg{color:var(--blue)}
+    .dropzone-icon svg{color:var(--carnegie)}
     .dropzone h3{font-size:16px;font-weight:600;margin-bottom:6px}
     .dropzone p{font-size:15px;color:var(--muted)}
     .dropzone input{position:absolute;inset:0;opacity:0;cursor:pointer}
@@ -29,7 +29,7 @@
 
     /* ── Analyze Button ─────────────────────────── */
     .analyze-row{text-align:center;margin:24px 0}
-    .btn-analyze{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:white;font-family:inherit;font-weight:600;font-size:15px;padding:13px 32px;border-radius:4px;border:none;cursor:pointer;transition:opacity .18s,transform .18s}
+    .btn-analyze{display:inline-flex;align-items:center;gap:10px;background:var(--carnegie);color:white;font-family:inherit;font-weight:600;font-size:15px;padding:13px 32px;border-radius:4px;border:none;cursor:pointer;transition:opacity .18s,transform .18s}
     .btn-analyze:hover{opacity:.88;transform:translateY(-1px)}
     .btn-analyze:disabled{opacity:.35;cursor:not-allowed;transform:none}
     .btn-analyze svg{animation:none}
@@ -40,7 +40,7 @@
     .progress-section{max-width:820px;margin:0 auto 32px;display:none}
     .progress-section.visible{display:block}
     .progress-bar-track{width:100%;height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:12px}
-    .progress-bar-fill{height:100%;width:0%;background:var(--blue);border-radius:3px;transition:width .3s ease}
+    .progress-bar-fill{height:100%;width:0%;background:var(--carnegie);border-radius:3px;transition:width .3s ease}
     .progress-status{font-size:15px;color:var(--muted);text-align:center}
 
     /* ── Frame Preview ──────────────────────────── */
