@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@200..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261216c">
+<link rel="stylesheet" href="site.css?v=20261216e">
 <style>
-    :root{--surface:var(--mist);--card:#fff;--border:var(--line);--border2:#a5a6a9;--text:var(--ink);--faint:var(--iron);--r:4px;
-      --red:#c41230;--red-dim:#fbe9ea;--green:#0b7446;--green-dim:#e3f4ec;--amber:#8a5700;--amber-dim:#fbf0da}
+    :root{--surface:var(--mist);--card:#0f0f0f;--border:var(--line);--border2:#6d6e71;--text:var(--ink);--faint:var(--iron);--r:4px;
+      --red:#ef3a47;--red-dim:rgba(239,58,71,.16);--green:#1fae62;--green-dim:rgba(0,150,71,.2);--amber:#fdb515;--amber-dim:rgba(253,181,21,.16)}
     .results{background:none}
     .tool{padding-top:40px;padding-bottom:104px}
     /* ── Upload Zone ────────────────────────────── */
@@ -121,6 +121,13 @@
       <a href="./#talks">Talks</a>
       <a href="./#about">About</a>
       <a href="./#contact">Contact</a>
+      <details class="menu"><summary>Menu</summary><div>
+        <a href="./#research">Research</a>
+        <a href="./#projects">Projects</a>
+        <a href="./#talks">Talks</a>
+        <a href="./#about">About</a>
+        <a href="./#contact">Contact</a>
+      </div></details>
       <a class="cv" href="Khadija_Taki_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
   </div>
@@ -923,5 +930,6 @@ document.addEventListener('click',function(e){
   if(n)goatcounter.count({path:n,title:a.textContent.trim().slice(0,80)||n,event:true});
 },true);
 </script>
+<script src="site.js?v=20261216e" defer></script>
 </body>
 </html>
