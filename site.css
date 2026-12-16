@@ -1,5 +1,5 @@
 :root{
-  /* Black, white and one red, with teal for the headline numbers only. Carnegie Red for buttons; a lighter step of it where red is text or a thin line on black */
+  /* Black, white and one red, with teal for numbers only. Carnegie Red for buttons; a lighter step of it where red is text or a thin line on black */
   --black:#000;--carnegie:#c41230;--carnegie-dark:#980e25;--steel:#e0e0e0;--iron:#a5a6a9;
   --rose:#f0505c;--tint:#eba9af;--teal:#1fb5b7;
   --mist:#0f0f10;--ink:#fff;--body:#d6d6d8;--line:rgba(224,224,224,.18);--night-line:rgba(224,224,224,.26);
@@ -163,7 +163,7 @@ footer{background:var(--black);color:var(--steel);font-size:15px}
 .items.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
 .items.steps>li{display:grid;grid-template-columns:56px minmax(0,1fr)}
 .items .n{font-size:30px;font-weight:200;line-height:1;color:var(--carnegie);letter-spacing:-.03em}
-.items .n,.rec-n{color:var(--rose)!important}
+.items .n,.rec-n{color:var(--teal)!important}
 .items ul{margin-top:12px;display:grid;gap:8px}
 .items ul li{font-size:16px;padding-left:20px;position:relative}
 .items ul li::before{content:'';position:absolute;left:0;top:.72em;width:10px;height:1px;background:var(--carnegie)}
@@ -297,7 +297,7 @@ sup{font-size:.68em;color:var(--rose);font-weight:500;line-height:0}
 /* numbers in motion (site.js) */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .num{font-variant-numeric:tabular-nums;position:relative}
-.num .v{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.num .v{display:inline-block;color:inherit;font-size:inherit;line-height:inherit;margin:0;max-width:none;opacity:0;transform:translateY(.4em);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .num.on .v{opacity:1;transform:none}
 .results li{position:relative;padding-top:24px}
 .results li::before{content:'';position:absolute;left:0;top:0;width:100%;height:2px;background:var(--rose);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
