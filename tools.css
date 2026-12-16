@@ -9,7 +9,7 @@ h1,h2,h3,h4,.vw,.big,.pd,.headline,.gauge b,.verdict,.phase h3,.card h3{font-fam
 :focus-visible{outline:2px solid #fff!important;outline-offset:2px}
 
 .kt-head{position:sticky;top:0;z-index:30;background:#000}
-.kt-head::after{content:'';display:block;height:6px;background:url(assets/weave.svg) 0 0/60px}
+.kt-head{border-bottom:1px solid var(--kt-line)}
 .kt-in{max-width:1260px;margin:0 auto;padding:0 clamp(20px,4vw,40px);min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .kt-head a{color:#e0e0e0!important;text-decoration:none;font-size:15px}
 .kt-head a:hover{color:#fff!important;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}

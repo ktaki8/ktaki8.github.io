@@ -12,7 +12,6 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #000000; font-family: 'Geologica', system-ui, sans-serif; }
   #root { min-height: 100vh; }
-  body::before { content: ""; display: block; height: 6px; background: url(assets/weave.svg) 0 0 / 60px; }
 </style>
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -141,10 +140,10 @@ function score(t, cfg) {
 }
 
 function risk(s) {
-  if(s>=0.7) return {label:"CRITICAL",color:"#ef4444",bg:"rgba(239,68,68,0.12)"};
-  if(s>=0.5) return {label:"HIGH",color:"#f97316",bg:"rgba(249,115,22,0.12)"};
-  if(s>=0.3) return {label:"MODERATE",color:"#eab308",bg:"rgba(234,179,8,0.12)"};
-  return {label:"LOW",color:"#22c55e",bg:"rgba(34,197,94,0.12)"};
+  if(s>=0.7) return {label:"CRITICAL",color:"#f0505c",bg:"rgba(240,80,92,0.12)"};
+  if(s>=0.5) return {label:"HIGH",color:"#ee7f88",bg:"rgba(238,127,136,0.12)"};
+  if(s>=0.3) return {label:"MODERATE",color:"#eba9af",bg:"rgba(235,169,175,0.12)"};
+  return {label:"LOW",color:"#f5f5f5",bg:"rgba(255,255,255,0.12)"};
 }
 
 function Btn({sel,id,label,icon,onClick}){
@@ -171,8 +170,8 @@ function App() {
       {/* Header */}
       <div style={{padding:"24px 28px",borderBottom:"1px solid rgba(255,255,255,0.06)",background:"linear-gradient(180deg,rgba(196,18,48,0.30) 0%,transparent 100%)"}}>
         <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:4}}>
-          <div style={{width:8,height:8,borderRadius:"50%",background:"#22c55e",boxShadow:"0 0 8px #22c55e"}}/>
-          <div style={{fontSize:10,color:"#22c55e",letterSpacing:"0.15em",fontWeight:600}}>ACTIVE ANALYSIS</div>
+          <div style={{width:8,height:8,borderRadius:"50%",background:"#f5f5f5",boxShadow:"0 0 8px #f5f5f5"}}/>
+          <div style={{fontSize:10,color:"#f5f5f5",letterSpacing:"0.15em",fontWeight:600}}>ACTIVE ANALYSIS</div>
           <a href="socrm.html" style={{marginLeft:"auto",fontSize:11,color:"#a5a6a9",textDecoration:"none"}}>Back to SOCRM</a>
         </div>
         <h1 style={{fontSize:22,fontWeight:800,color:"#ffffff",margin:"8px 0 4px",fontFamily:"'Geologica',system-ui,sans-serif"}}>Space Optical Communications Cyber Risk Mapper</h1>
@@ -209,7 +208,7 @@ function App() {
               </div>
               <div>
                 <div style={{fontSize:18,fontWeight:800,color:r.color,marginBottom:4}}>{r.label} RISK POSTURE</div>
-                <div style={{fontSize:12,color:"#c8c9cb",lineHeight:1.6}}>{crit>0&&<span style={{color:"#ef4444",fontWeight:700}}>{crit} critical</span>}{crit>0&&high>0&&" and "}{high>0&&<span style={{color:"#f97316",fontWeight:700}}>{high} high</span>}{(crit>0||high>0)&&" risk vectors identified. "}Peak threat score: {(mx*100).toFixed(0)}%.</div>
+                <div style={{fontSize:12,color:"#c8c9cb",lineHeight:1.6}}>{crit>0&&<span style={{color:"#f0505c",fontWeight:700}}>{crit} critical</span>}{crit>0&&high>0&&" and "}{high>0&&<span style={{color:"#ee7f88",fontWeight:700}}>{high} high</span>}{(crit>0||high>0)&&" risk vectors identified. "}Peak threat score: {(mx*100).toFixed(0)}%.</div>
               </div>
             </div>
             {/* Bar Chart */}
@@ -229,8 +228,8 @@ function App() {
             <table style={{width:"100%",borderCollapse:"collapse",fontSize:12}}>
               <thead><tr style={{borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
                 <th style={{textAlign:"left",padding:"8px 12px",color:"#a5a6a9",fontWeight:600}}>Threat Vector</th>
-                <th style={{textAlign:"center",padding:"8px 12px",color:"#ef4444",fontWeight:600}}>RF Risk</th>
-                <th style={{textAlign:"center",padding:"8px 12px",color:"#22c55e",fontWeight:600}}>Optical Risk</th>
+                <th style={{textAlign:"center",padding:"8px 12px",color:"#f0505c",fontWeight:600}}>RF Risk</th>
+                <th style={{textAlign:"center",padding:"8px 12px",color:"#f5f5f5",fontWeight:600}}>Optical Risk</th>
                 <th style={{textAlign:"center",padding:"8px 12px",color:"#e0e0e0",fontWeight:600}}>Delta</th>
               </tr></thead>
               <tbody>{THREATS.map(t=>{
@@ -241,7 +240,7 @@ function App() {
                   <td style={{padding:"8px 12px",color:"#e0e0e0"}}>{t.name}</td>
                   <td style={{textAlign:"center",padding:"8px 12px",color:rr.color,fontWeight:700}}>{(rs*100).toFixed(0)}%</td>
                   <td style={{textAlign:"center",padding:"8px 12px",color:or.color,fontWeight:700}}>{(os*100).toFixed(0)}%</td>
-                  <td style={{textAlign:"center",padding:"8px 12px",fontWeight:700,color:d>0?"#22c55e":d<0?"#ef4444":"#a5a6a9"}}>{d>0?"▼":d<0?"▲":"—"} {Math.abs(d*100).toFixed(0)}%</td>
+                  <td style={{textAlign:"center",padding:"8px 12px",fontWeight:700,color:d>0?"#f5f5f5":d<0?"#f0505c":"#a5a6a9"}}>{d>0?"▼":d<0?"▲":"—"} {Math.abs(d*100).toFixed(0)}%</td>
                 </tr>;
               })}</tbody>
             </table>
@@ -255,18 +254,18 @@ function App() {
                 <div style={{padding:"4px 12px",borderRadius:6,background:rv.bg,color:rv.color,fontWeight:800,fontSize:13,border:`1px solid ${rv.color}33`,flexShrink:0}}>{(s2*100).toFixed(0)}% {rv.label}</div>
               </div>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:14}}>
-                <div style={{background:"rgba(239,68,68,0.06)",borderRadius:8,padding:12,border:"1px solid rgba(239,68,68,0.15)"}}>
-                  <div style={{fontSize:10,fontWeight:700,color:"#ef4444",letterSpacing:"0.1em",marginBottom:6}}>RF PROFILE ({(t.rfBase*100).toFixed(0)}%)</div>
+                <div style={{background:"rgba(240,80,92,0.06)",borderRadius:8,padding:12,border:"1px solid rgba(240,80,92,0.15)"}}>
+                  <div style={{fontSize:10,fontWeight:700,color:"#f0505c",letterSpacing:"0.1em",marginBottom:6}}>RF PROFILE ({(t.rfBase*100).toFixed(0)}%)</div>
                   <div style={{fontSize:11,color:"#e0e0e0",lineHeight:1.5}}>{t.rfDetail}</div>
                 </div>
-                <div style={{background:"rgba(34,197,94,0.06)",borderRadius:8,padding:12,border:"1px solid rgba(34,197,94,0.15)"}}>
-                  <div style={{fontSize:10,fontWeight:700,color:"#22c55e",letterSpacing:"0.1em",marginBottom:6}}>OPTICAL PROFILE ({(t.optBase*100).toFixed(0)}%)</div>
+                <div style={{background:"rgba(255,255,255,0.06)",borderRadius:8,padding:12,border:"1px solid rgba(255,255,255,0.15)"}}>
+                  <div style={{fontSize:10,fontWeight:700,color:"#f5f5f5",letterSpacing:"0.1em",marginBottom:6}}>OPTICAL PROFILE ({(t.optBase*100).toFixed(0)}%)</div>
                   <div style={{fontSize:11,color:"#e0e0e0",lineHeight:1.5}}>{t.optDetail}</div>
                 </div>
               </div>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:12}}>
                 <div><div style={{fontSize:10,fontWeight:700,color:"#a5a6a9",marginBottom:6}}>NIST SP 800-53</div><div style={{display:"flex",flexWrap:"wrap",gap:4}}>{t.nist.map(c=><span key={c} style={{fontSize:10,padding:"2px 6px",borderRadius:3,background:"rgba(196,18,48,0.55)",color:"#ffffff",fontWeight:600}}>{c}</span>)}</div></div>
-                <div><div style={{fontSize:10,fontWeight:700,color:"#a5a6a9",marginBottom:6}}>MITRE ATLAS</div><div style={{fontSize:10,color:"#f59e0b",fontWeight:500}}>{t.atlas}</div></div>
+                <div><div style={{fontSize:10,fontWeight:700,color:"#a5a6a9",marginBottom:6}}>MITRE ATLAS</div><div style={{fontSize:10,color:"#eba9af",fontWeight:500}}>{t.atlas}</div></div>
                 <div><div style={{fontSize:10,fontWeight:700,color:"#a5a6a9",marginBottom:6}}>MITIGATIONS</div>{t.mitigations.map((m,i)=><div key={i} style={{fontSize:10,color:"#c8c9cb",marginBottom:2}}>• {m}</div>)}</div>
               </div>
             </div>;

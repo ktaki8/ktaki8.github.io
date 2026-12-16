@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@200..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261216e">
+<link rel="stylesheet" href="site.css?v=20261216h">
 
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -63,7 +63,7 @@
 <p class="prose">By combining OSINT collection with multi-agent analysis, Space Cyber Brief Crew explores how automated intelligence workflows can support earlier detection, better prioritization, and analyst-ready reporting in space cybersecurity environments.</p>
 <p class="quote">"Space cyber defense requires faster signal detection, smarter prioritization, and analyst-ready intelligence before weak signals escalate into mission-level risks."</p></div></section>
 
-<section class="row tour" id="tour"><h2>12-second tour</h2><div><video aria-label="12-second silent tour of Space Cyber Brief Crew" controls="" muted="" playsinline="" poster="/assets/tours/space-cyber.jpg?v=5" preload="none"><source src="/assets/tours/space-cyber.mp4?v=5" type="video/mp4"/><a href="/assets/tours/space-cyber.mp4?v=5">Download the tour video</a></video></div></section>
+<section class="row tour" id="tour"><h2>12-second tour</h2><div><video aria-label="12-second silent tour of Space Cyber Brief Crew" controls="" muted="" playsinline="" poster="/assets/tours/space-cyber.jpg?v=6" preload="none"><source src="/assets/tours/space-cyber.mp4?v=6" type="video/mp4"/><a href="/assets/tours/space-cyber.mp4?v=6">Download the tour video</a></video></div></section>
 
 <section class="row" id="architecture"><h2>System architecture</h2><div><ol class="flow"><li><h3>Source sanitizer</h3><p>Takes advisories from a folder the operator chooses, and quarantines hidden or injected instructions before any model reads them.</p></li><li><h3>Collector agent</h3><p>Reads each document and extracts the file, title, date, affected systems and a summary. It is the only agent with a tool: a read-only file reader.</p></li><li><h3>Analyst agent</h3><p>Assigns sector, threat type, severity, confidence and MITRE ATT&amp;CK or ATLAS mappings. It has no tools.</p></li><li><h3>Writer agent</h3><p>Writes the brief: what happened, why it matters and what to watch. It has no tools.</p></li><li><h3>Automated audit</h3><p>Flags invented IDs, missing sources and missing markings in the finished brief.</p></li><li><h3>Human review</h3><p>A person reads the brief and the audit results before anyone relies on it.</p></li></ol></div></section>
 
@@ -266,6 +266,6 @@ document.addEventListener('click',function(e){
   if(n)goatcounter.count({path:n,title:a.textContent.trim().slice(0,80)||n,event:true});
 },true);
 </script>
-<script src="site.js?v=20261216e" defer></script>
+<script src="site.js?v=20261216h" defer></script>
 </body>
 </html>
