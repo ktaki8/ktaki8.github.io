@@ -5,875 +5,125 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Space Cyber Crew - Khadija Taki</title>
+<title>Space Cyber Brief Crew | Khadija Taki</title>
+<meta name="description" content="An AI-driven multi-agent threat intelligence prototype designed to simulate how cyber and space-related signals can be transformed into structured analyst-ready output.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Space Cyber Crew - Khadija Taki">
+<meta property="og:title" content="Space Cyber Brief Crew | Khadija Taki">
 <meta property="og:url" content="https://ktaki8.github.io/space-cyber.html">
 <meta property="og:image" content="https://ktaki8.github.io/assets/tours/space-cyber-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-
-<style>
-
-:root{
-  --bg:#080b10;
-  --surface:#111820;
-  --surface-2:#0d141d;
-  --border:#1e2a38;
-
-  --accent:#ff2e88;
-  --accent2:#ffb347;
-  --cool:#00c9a7;
-
-  --text:#e8edf3;
-  --muted:#7f90a3;
-  --soft:#b7c3d1;
-
-  --mono:'IBM Plex Mono', monospace;
-  --display:'Syne', sans-serif;
-  --serif:'Instrument Serif', serif;
-}
-
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:var(--display);
-  min-height:100vh;
-  overflow-x:hidden;
-}
-
-body::before{
-  content:'';
-  position:fixed;
-  inset:0;
-  background-image:
-    linear-gradient(rgba(255,46,136,0.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,46,136,0.025) 1px,transparent 1px);
-  background-size:60px 60px;
-  pointer-events:none;
-  z-index:0;
-}
-
-body::after{
-  content:'';
-  position:fixed;
-  top:-10%;
-  right:-10%;
-  width:420px;
-  height:420px;
-  background:radial-gradient(circle, rgba(255,46,136,0.08), transparent 65%);
-  pointer-events:none;
-  z-index:0;
-  filter:blur(10px);
-}
-
-nav{
-  position:fixed;
-  top:0;
-  left:0;
-  right:0;
-  z-index:100;
-  padding:20px 48px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:rgba(8,11,16,0.85);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-}
-
-.nav-logo{
-  font-family:var(--mono);
-  font-size:13px;
-  color:var(--accent);
-  text-decoration:none;
-  letter-spacing:.05em;
-}
-
-.nav-back{
-  font-family:var(--mono);
-  font-size:12px;
-  color:var(--muted);
-  text-decoration:none;
-  letter-spacing:.08em;
-}
-
-.nav-back:hover{
-  color:var(--text);
-}
-
-main{
-  position:relative;
-  z-index:1;
-  max-width:1040px;
-  margin:auto;
-  padding:140px 48px 100px;
-}
-
-.tag-row{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:32px;
-}
-
-.tag{
-  font-family:var(--mono);
-  font-size:11px;
-  letter-spacing:.1em;
-  padding:5px 12px;
-  border-radius:2px;
-  text-transform:uppercase;
-}
-
-.tag-orange{
-  background:rgba(255,46,136,0.1);
-  color:var(--accent);
-  border:1px solid rgba(255,46,136,0.3);
-}
-
-.tag-yellow{
-  background:rgba(255,179,71,0.1);
-  color:var(--accent2);
-  border:1px solid rgba(255,179,71,0.3);
-}
-
-.tag-green{
-  background:rgba(0,201,167,0.1);
-  color:var(--cool);
-  border:1px solid rgba(0,201,167,0.3);
-}
-
-.hero{
-  position:relative;
-  padding-bottom:18px;
-}
-
-.hero::after{
-  content:'';
-  position:absolute;
-  right:0;
-  top:20px;
-  width:180px;
-  height:180px;
-  border:1px solid rgba(255,46,136,0.15);
-  border-radius:50%;
-  box-shadow:
-    0 0 0 18px rgba(255,46,136,0.03),
-    0 0 0 36px rgba(255,46,136,0.02);
-  opacity:.9;
-}
-
-.hero::before{
-  content:'';
-  position:absolute;
-  right:68px;
-  top:108px;
-  width:110px;
-  height:1px;
-  background:linear-gradient(90deg, rgba(255,46,136,0.85), transparent);
-  transform:rotate(-25deg);
-  box-shadow:0 0 14px rgba(255,46,136,0.4);
-}
-
-h1{
-  font-size:clamp(52px,8vw,88px);
-  font-weight:800;
-  line-height:.95;
-  letter-spacing:-.03em;
-  margin-bottom:24px;
-  max-width:760px;
-}
-
-h1 span{
-  color:var(--accent);
-  font-family:var(--serif);
-  font-style:italic;
-  font-weight:400;
-}
-
-.subtitle{
-  font-family:var(--mono);
-  font-size:14px;
-  color:var(--muted);
-  line-height:1.9;
-  max-width:690px;
-  margin-bottom:30px;
-}
-
-.hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:56px;
-}
-
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:11px 18px;
-  border-radius:8px;
-  text-decoration:none;
-  font-family:var(--mono);
-  font-size:12px;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  transition:.2s ease;
-  cursor:pointer;
-}
-
-.btn-primary{
-  background:linear-gradient(90deg, rgba(255,46,136,1), rgba(255,179,71,1));
-  color:#fff;
-  border:1px solid transparent;
-}
-
-.btn-secondary{
-  border:1px solid rgba(255,46,136,0.35);
-  color:var(--accent);
-  background:rgba(255,46,136,0.05);
-}
-
-.btn:hover{
-  transform:translateY(-2px);
-  box-shadow:0 8px 24px rgba(0,0,0,0.25);
-}
-
-.stat-row{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:2px;
-  margin-bottom:56px;
-}
-
-.stat-cell{
-  background:linear-gradient(180deg, rgba(17,24,32,1), rgba(13,20,29,1));
-  border:1px solid var(--border);
-  padding:34px 28px;
-  text-align:center;
-}
-
-.stat-cell:first-child{
-  border-radius:10px 0 0 10px;
-}
-
-.stat-cell:last-child{
-  border-radius:0 10px 10px 0;
-}
-
-.stat-num{
-  font-size:52px;
-  font-weight:800;
-  color:var(--accent);
-  margin-bottom:10px;
-  letter-spacing:-.03em;
-}
-
-.stat-label{
-  font-family:var(--mono);
-  font-size:12px;
-  color:var(--muted);
-  text-transform:uppercase;
-  letter-spacing:.08em;
-}
-
-.divider{
-  width:100%;
-  height:1px;
-  background:var(--border);
-  margin:56px 0;
-}
-
-.section{
-  margin-top:10px;
-}
-
-.section-label{
-  font-family:var(--mono);
-  font-size:11px;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  color:var(--accent);
-  margin-bottom:20px;
-}
-
-.prose{
-  font-size:17px;
-  line-height:1.9;
-  color:var(--soft);
-  margin-bottom:20px;
-  max-width:920px;
-}
-
-.architecture-wrap{
-  margin-top:10px;
-}
-
-.pipeline{
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-  align-items:center;
-}
-
-.pipeline-box{
-  width:100%;
-  max-width:760px;
-  background:linear-gradient(180deg, rgba(17,24,32,0.98), rgba(13,20,29,0.98));
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:18px 22px;
-}
-
-.pipeline-box strong{
-  display:block;
-  font-size:16px;
-  color:var(--text);
-  margin-bottom:6px;
-}
-
-.pipeline-box span{
-  display:block;
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.8;
-  font-family:var(--mono);
-}
-
-.pipeline-arrow{
-  color:var(--accent2);
-  font-size:20px;
-  line-height:1;
-}
-
-.capabilities-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
-}
-
-.cap-card{
-  background:linear-gradient(180deg, rgba(17,24,32,0.98), rgba(13,20,29,0.98));
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:24px;
-}
-
-.cap-card h3{
-  font-size:18px;
-  margin-bottom:10px;
-  color:var(--text);
-}
-
-.cap-card p{
-  color:var(--soft);
-  line-height:1.8;
-  font-size:15px;
-}
-
-.tech-stack{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-.tech-pill{
-  padding:10px 14px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  background:rgba(255,255,255,0.02);
-  color:var(--text);
-  font-family:var(--mono);
-  font-size:12px;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-}
-
-.highlight{
-  background:rgba(255,46,136,0.07);
-  border-left:3px solid var(--accent);
-  padding:24px 28px;
-  border-radius:6px;
-  font-family:var(--serif);
-  font-style:italic;
-  color:var(--text);
-  margin:30px 0 0;
-  font-size:30px;
-  line-height:1.35;
-}
-
-.output-card{
-  background:linear-gradient(180deg, rgba(17,24,32,0.98), rgba(10,15,22,0.98));
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:26px;
-  box-shadow:0 10px 30px rgba(0,0,0,0.16);
-}
-
-.output-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:18px;
-}
-
-.output-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:7px 12px;
-  border-radius:999px;
-  background:rgba(255,46,136,0.12);
-  border:1px solid rgba(255,46,136,0.25);
-  color:var(--accent);
-  font-family:var(--mono);
-  font-size:11px;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-}
-
-.output-time{
-  font-family:var(--mono);
-  font-size:12px;
-  color:var(--muted);
-}
-
-.output-card h3{
-  font-size:24px;
-  margin-bottom:14px;
-  color:var(--text);
-}
-
-.output-card p{
-  color:var(--soft);
-  line-height:1.85;
-  margin-bottom:16px;
-  font-size:15px;
-}
-
-.output-card ul{
-  padding-left:20px;
-}
-
-.output-card li{
-  color:var(--soft);
-  line-height:1.9;
-  margin-bottom:4px;
-  font-size:15px;
-}
-
-.feed-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
-}
-
-.feed-card{
-  background:linear-gradient(180deg, rgba(17,24,32,0.98), rgba(13,20,29,0.98));
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:22px;
-}
-
-.feed-source{
-  display:inline-block;
-  margin-bottom:12px;
-  padding:6px 10px;
-  border-radius:999px;
-  background:rgba(255,46,136,0.1);
-  border:1px solid rgba(255,46,136,0.25);
-  color:var(--accent);
-  font-family:var(--mono);
-  font-size:11px;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-}
-
-.feed-card h3{
-  font-size:18px;
-  line-height:1.45;
-  color:var(--text);
-  margin-bottom:10px;
-}
-
-.feed-card p{
-  color:var(--soft);
-  line-height:1.75;
-  font-size:15px;
-}
-
-.demo-panel{
-  background:linear-gradient(180deg, rgba(17,24,32,0.98), rgba(10,15,22,0.98));
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:26px;
-}
-
-.demo-output{
-  margin-top:22px;
-  padding:22px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  background:rgba(255,255,255,0.02);
-}
-
-.demo-output h3{
-  font-size:22px;
-  margin-bottom:12px;
-  color:var(--text);
-}
-
-.demo-output p{
-  color:#b7c3d1;
-  line-height:1.85;
-  margin-bottom:14px;
-  font-size:15px;
-}
-
-.demo-output ul{
-  padding-left:20px;
-}
-
-.demo-output li{
-  color:#b7c3d1;
-  line-height:1.8;
-  font-size:15px;
-}
-
-.hidden{
-  display:none;
-}
-
-.footer-nav{
-  display:flex;
-  justify-content:space-between;
-  border-top:1px solid var(--border);
-  padding-top:40px;
-  margin-top:80px;
-}
-
-.footer-nav a{
-  font-family:var(--mono);
-  font-size:13px;
-  color:var(--muted);
-  text-decoration:none;
-}
-
-.footer-nav a:hover{
-  color:var(--accent);
-}
-
-@media (max-width: 900px){
-
-  nav{
-    padding:18px 22px;
-  }
-
-  main{
-    padding:120px 22px 80px;
-  }
-
-  .feed-grid{
-    grid-template-columns:1fr;
-  }
-
-  .hero::after,
-  .hero::before{
-    display:none;
-  }
-
-  .stat-row{
-    grid-template-columns:1fr;
-  }
-
-  .stat-cell:first-child,
-  .stat-cell:last-child{
-    border-radius:0;
-  }
-
-  .capabilities-grid{
-    grid-template-columns:1fr;
-  }
-
-  .highlight{
-    font-size:24px;
-  }
-
-  .footer-nav{
-    flex-direction:column;
-    gap:18px;
-  }
-}
-
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@200..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="hdr">
+    <a class="brand" href="./">Khadija Taki</a>
+    <nav aria-label="Main">
+      <a href="./#research">Research</a>
+      <a href="./#projects">Projects</a>
+      <a href="./#talks">Talks</a>
+      <a href="./#about">About</a>
+      <a href="./#contact">Contact</a>
+      <a class="cv" href="Khadija_Taki_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</header>
 
-<nav>
-  <a href="index.html" class="nav-logo">ktaki8</a>
-  <a href="index.html" class="nav-back">← Back to Portfolio</a>
-</nav>
+<main id="main">
+<section class="night case">
+  <div class="wrap">
+    <p class="back"><a href="./#projects">Selected projects</a></p>
+    <h1>Space Cyber Brief Crew</h1>
+    <p class="subtitle">An AI-driven multi-agent threat intelligence prototype designed to simulate how cyber and space-related signals can be transformed into structured analyst-ready output.</p>
+    <p class="topics">AI Agents, Threat Intelligence, OSINT, Space Security</p>
+    <div class="cta"><a class="btn btn-fill" href="https://github.com/ktaki8/space-cyber-brief-crew" target="_blank" rel="noopener">View on GitHub</a><a class="btn btn-line" href="#architecture">See the architecture</a><a class="btn btn-line" href="#sample-output">See a sample brief</a></div>
+    <dl class="facts big"><div><dt>Intelligence Feeds</dt><dd>8</dd></div><div><dt>Autonomous AI Agents</dt><dd>3</dd></div><div><dt>Continuous Monitoring</dt><dd>Live</dd></div></dl>
+  </div>
+</section>
+<div class="wrap">
+<section class="row"><h2>Overview</h2><div><p class="prose">Space Cyber Brief Crew is an AI-driven threat intelligence pipeline designed to detect emerging cyber risks targeting satellite infrastructure and related communications systems.</p>
+<p class="prose">The project collects open-source intelligence signals associated with ground stations, satellite networks, and critical cyber activity. Multiple AI agents then process, filter, and analyze these signals to identify patterns that may indicate elevated risk.</p>
+<p class="prose">By combining OSINT collection with multi-agent analysis, Space Cyber Brief Crew explores how automated intelligence workflows can support earlier detection, better prioritization, and analyst-ready reporting in space cybersecurity environments.</p>
+<p class="quote">"Space cyber defense requires faster signal detection, smarter prioritization, and analyst-ready intelligence before weak signals escalate into mission-level risks."</p></div></section>
 
-<main>
+<section class="row tour" id="tour"><h2>12-second tour</h2><div><video aria-label="12-second silent tour of Space Cyber Brief Crew" controls="" muted="" playsinline="" poster="/assets/tours/space-cyber.jpg" preload="none"><source src="/assets/tours/space-cyber.mp4" type="video/mp4"/><a href="/assets/tours/space-cyber.mp4">Download the tour video</a></video></div></section>
 
-  <section class="hero">
+<section class="row" id="architecture"><h2>System architecture</h2><div><ol class="flow"><li><h3>OSINT Sources</h3><p>RSS feeds, cyber advisories, satellite security reporting, space-related threat signals</p></li><li><h3>Collection Agent</h3><p>Ingests and organizes incoming intelligence signals from external open-source feeds</p></li><li><h3>Signal Filtering Agent</h3><p>Removes noise, prioritizes relevant activity, and highlights signals tied to cyber risk</p></li><li><h3>Threat Analysis Agent</h3><p>Analyzes patterns related to satellite infrastructure, ground systems, and communications exposure</p></li><li><h3>Intel Brief Generator</h3><p>Produces structured, analyst-ready intelligence summaries for review and decision support</p></li></ol></div></section>
 
-    <div class="tag-row">
-      <span class="tag tag-orange">AI Agents</span>
-      <span class="tag tag-yellow">Threat Intelligence</span>
-      <span class="tag tag-green">OSINT</span>
-      <span class="tag tag-orange">Space Security</span>
-    </div>
+<section class="row"><h2>Capabilities</h2><div><div class="items cols"><div><h3>Automated Collection</h3><p>Continuously gathers cyber and space-related intelligence signals from multiple open-source feeds.</p></div>
+<div><h3>Signal Prioritization</h3><p>Filters noisy inputs and surfaces activity more likely to matter for satellite and communications security.</p></div>
+<div><h3>Threat Detection</h3><p>Identifies suspicious cyber patterns relevant to space-ground infrastructure and mission-support systems.</p></div>
+<div><h3>Structured Briefing</h3><p>Generates concise intelligence outputs that support analyst awareness and early warning workflows.</p></div></div></div></section>
 
-    <h1>Space Cyber <span>Crew</span></h1>
+<section class="row"><h2>Technology stack</h2><div><ul class="stack"><li>Python</li><li>CrewAI</li><li>OpenAI API</li><li>RSS Feeds</li><li>Markdown Reporting</li><li>GitHub</li></ul></div></section>
 
-    <p class="subtitle">
-      An AI-driven multi-agent threat intelligence prototype designed to simulate how cyber and space-related signals can be transformed into structured analyst-ready output.
-    </p>
-
-    <div class="hero-actions">
-      <a href="https://github.com/ktaki8/space-cyber-brief-crew" class="btn btn-primary" target="_blank">View GitHub</a>
-      <a href="#architecture" class="btn btn-secondary">View Architecture</a>
-      <a href="#sample-output" class="btn btn-secondary">Sample Brief</a>
-    </div>
-
-    <div class="stat-row">
-      <div class="stat-cell">
-        <div class="stat-num">8</div>
-        <div class="stat-label">Intelligence Feeds</div>
-      </div>
-
-      <div class="stat-cell">
-        <div class="stat-num">3</div>
-        <div class="stat-label">Autonomous AI Agents</div>
-      </div>
-
-      <div class="stat-cell">
-        <div class="stat-num">LIVE</div>
-        <div class="stat-label">Continuous Monitoring</div>
-      </div>
-    </div>
-
-  </section>
-
-
-<section id="tour" aria-labelledby="tour-h" style="margin:40px 0"><h2 id="tour-h" style="font-size:22px;line-height:1.2;margin:0 0 6px">Watch a 12-second tour</h2>
-<p style="opacity:.75;margin:0 0 16px;line-height:1.5">A quick look at Space Cyber Brief Crew, no sound.</p>
-<video controls muted playsinline preload="none" poster="/assets/tours/space-cyber.jpg" aria-label="12-second silent tour of Space Cyber Brief Crew" style="width:100%;height:auto;aspect-ratio:1920/1004;border-radius:12px;border:1px solid rgba(255,255,255,.14);display:block;background:#000"><source src="/assets/tours/space-cyber.mp4" type="video/mp4"><a href="/assets/tours/space-cyber.mp4">Download the tour video</a></video></section>
-  <div class="divider"></div>
-
-  <section class="section" id="architecture">
-    <div class="section-label">// System Architecture</div>
-
-    <div class="architecture-wrap">
-      <div class="pipeline">
-        <div class="pipeline-box">
-          <strong>OSINT Sources</strong>
-          <span>RSS feeds, cyber advisories, satellite security reporting, space-related threat signals</span>
-        </div>
-
-        <div class="pipeline-arrow">↓</div>
-
-        <div class="pipeline-box">
-          <strong>Collection Agent</strong>
-          <span>Ingests and organizes incoming intelligence signals from external open-source feeds</span>
-        </div>
-
-        <div class="pipeline-arrow">↓</div>
-
-        <div class="pipeline-box">
-          <strong>Signal Filtering Agent</strong>
-          <span>Removes noise, prioritizes relevant activity, and highlights signals tied to cyber risk</span>
-        </div>
-
-        <div class="pipeline-arrow">↓</div>
-
-        <div class="pipeline-box">
-          <strong>Threat Analysis Agent</strong>
-          <span>Analyzes patterns related to satellite infrastructure, ground systems, and communications exposure</span>
-        </div>
-
-        <div class="pipeline-arrow">↓</div>
-
-        <div class="pipeline-box">
-          <strong>Intel Brief Generator</strong>
-          <span>Produces structured, analyst-ready intelligence summaries for review and decision support</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section class="section">
-    <div class="section-label">// Capabilities</div>
-
-    <div class="capabilities-grid">
-      <div class="cap-card">
-        <h3>Automated Collection</h3>
-        <p>Continuously gathers cyber and space-related intelligence signals from multiple open-source feeds.</p>
-      </div>
-
-      <div class="cap-card">
-        <h3>Signal Prioritization</h3>
-        <p>Filters noisy inputs and surfaces activity more likely to matter for satellite and communications security.</p>
-      </div>
-
-      <div class="cap-card">
-        <h3>Threat Detection</h3>
-        <p>Identifies suspicious cyber patterns relevant to space-ground infrastructure and mission-support systems.</p>
-      </div>
-
-      <div class="cap-card">
-        <h3>Structured Briefing</h3>
-        <p>Generates concise intelligence outputs that support analyst awareness and early warning workflows.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section class="section">
-    <div class="section-label">// Overview</div>
-
-    <p class="prose">
-      Space Cyber Crew is an AI-driven threat intelligence pipeline designed to detect emerging cyber risks targeting satellite infrastructure and related communications systems.
-    </p>
-
-    <p class="prose">
-      The project collects open-source intelligence signals associated with ground stations, satellite networks, and critical cyber activity. Multiple AI agents then process, filter, and analyze these signals to identify patterns that may indicate elevated risk.
-    </p>
-
-    <p class="prose">
-      By combining OSINT collection with multi-agent analysis, Space Cyber Crew explores how automated intelligence workflows can support earlier detection, better prioritization, and analyst-ready reporting in space cybersecurity environments.
-    </p>
-
-    <div class="highlight">
-      "Space cyber defense requires faster signal detection, smarter prioritization, and analyst-ready intelligence before weak signals escalate into mission-level risks."
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section class="section">
-    <div class="section-label">// Technology Stack</div>
-
-    <div class="tech-stack">
-      <span class="tech-pill">Python</span>
-      <span class="tech-pill">CrewAI</span>
-      <span class="tech-pill">OpenAI API</span>
-      <span class="tech-pill">RSS Feeds</span>
-      <span class="tech-pill">Markdown Reporting</span>
-      <span class="tech-pill">GitHub</span>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section class="section" id="sample-output">
-    <div class="section-label">// Sample Intelligence Output</div>
-
-    <div class="output-card">
-      <div class="output-top">
-        <div class="output-badge">Threat Signal Detected</div>
-        <div class="output-time">Updated: 03:14 UTC</div>
-      </div>
-
-      <h3>Reconnaissance Activity Affecting Space Communications Infrastructure</h3>
-
-      <p>
+<section class="row" id="sample-output"><h2>Sample intelligence output</h2><div><div class="output-card">
+<div class="output-top">
+<div class="output-badge">Threat Signal Detected</div>
+<div class="output-time">Updated: 03:14 UTC</div>
+</div>
+<h3>Reconnaissance Activity Affecting Space Communications Infrastructure</h3>
+<p>
         Multiple OSINT feeds indicate elevated scanning and reconnaissance behavior targeting infrastructure associated with satellite ground communications. Signal correlation suggests potential pre-attack mapping activity rather than routine background noise.
       </p>
+<ul>
+<li>Priority: Medium-High</li>
+<li>Affected Domain: Ground Station / Communications Layer</li>
+<li>Action: Review exposed services and monitor follow-on activity</li>
+</ul>
+</div></div></section>
 
-      <ul>
-        <li>Priority: Medium-High</li>
-        <li>Affected Domain: Ground Station / Communications Layer</li>
-        <li>Action: Review exposed services and monitor follow-on activity</li>
-      </ul>
-    </div>
-  </section>
+<section class="row" id="intel-feed"><h2>Incoming intelligence signals</h2><div><p class="prose">These sample signals represent the kinds of cyber and space-related reporting Space Cyber Brief Crew is designed to monitor, filter, and transform into analyst-style threat intelligence output.</p>
+<div class="feed-grid">
+<div class="feed-card">
+<div class="feed-source">CISA Advisory</div>
+<h3>New vulnerability disclosure affecting internet-exposed network infrastructure</h3>
+<p>Potential relevance for ground systems and connected communications environments.</p>
+</div>
+<div class="feed-card">
+<div class="feed-source">OSINT Monitoring</div>
+<h3>Unusual scanning activity observed against satellite support infrastructure</h3>
+<p>Pattern may indicate reconnaissance targeting externally exposed services.</p>
+</div>
+<div class="feed-card">
+<div class="feed-source">Third-Party Risk Signal</div>
+<h3>Cyber incident reported at vendor supporting communications operations</h3>
+<p>Could introduce inherited exposure across downstream mission-support systems.</p>
+</div>
+<div class="feed-card">
+<div class="feed-source">Space Sector Reporting</div>
+<h3>Discussion of cyber resilience gaps in satellite-ground communication chains</h3>
+<p>Highlights the need for earlier warning and better intelligence correlation.</p>
+</div>
+</div></div></section>
 
-  <div class="divider"></div>
-
-  <section class="section" id="intel-feed">
-    <div class="section-label">// Incoming Intelligence Signals</div>
-
-    <p class="prose">
-      These sample signals represent the kinds of cyber and space-related reporting Space Cyber Crew is designed to monitor, filter, and transform into analyst-style threat intelligence output.
-    </p>
-
-    <div class="feed-grid">
-      <div class="feed-card">
-        <div class="feed-source">CISA Advisory</div>
-        <h3>New vulnerability disclosure affecting internet-exposed network infrastructure</h3>
-        <p>Potential relevance for ground systems and connected communications environments.</p>
-      </div>
-
-      <div class="feed-card">
-        <div class="feed-source">OSINT Monitoring</div>
-        <h3>Unusual scanning activity observed against satellite support infrastructure</h3>
-        <p>Pattern may indicate reconnaissance targeting externally exposed services.</p>
-      </div>
-
-      <div class="feed-card">
-        <div class="feed-source">Third-Party Risk Signal</div>
-        <h3>Cyber incident reported at vendor supporting communications operations</h3>
-        <p>Could introduce inherited exposure across downstream mission-support systems.</p>
-      </div>
-
-      <div class="feed-card">
-        <div class="feed-source">Space Sector Reporting</div>
-        <h3>Discussion of cyber resilience gaps in satellite-ground communication chains</h3>
-        <p>Highlights the need for earlier warning and better intelligence correlation.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section class="section" id="prototype-demo">
-    <div class="section-label">// Try the Prototype</div>
-
-    <p class="prose">
-      This interactive demo simulates how Space Cyber Crew transforms incoming cyber risk signals into a concise analyst-style threat brief.
-    </p>
-
-    <div class="demo-panel">
-      <button type="button" class="btn btn-primary" onclick="generateBrief()">Generate Demo Brief</button>
-      <button type="button" class="btn btn-secondary" onclick="clearBrief()">Clear</button>
-
-      <div id="demo-output" class="demo-output hidden"></div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <div class="footer-nav">
-    <a href="breachguard.html">← BreachGuard</a>
-    <a href="silentfall.html">Next: SILENTFALL →</a>
-  </div>
-
+<section class="row" id="prototype-demo"><h2>Try the prototype</h2><div><p class="prose">This interactive demo simulates how Space Cyber Brief Crew transforms incoming cyber risk signals into a concise analyst-style threat brief.</p>
+<div class="demo-panel">
+<button class="btn btn-primary" onclick="generateBrief()" type="button">Generate Demo Brief</button>
+<button class="btn btn-secondary" onclick="clearBrief()" type="button">Clear</button>
+<div class="demo-output hidden" id="demo-output"></div>
+</div></div></section>
+<div class="next"><a class="link quiet" href="./#projects">Selected projects</a><a class="link" href="blastmap.html">Next: BlastMap</a></div>
+</div>
 </main>
 
+<footer>
+  <div class="foot">
+    <span>© 2026 Khadija Taki</span>
+    <span><a href="https://orcid.org/0009-0004-4352-9198" target="_blank" rel="noopener">ORCID 0009-0004-4352-9198</a></span>
+    <span>Heinz College, Carnegie Mellon University</span>
+  </div>
+</footer>
 <script>
 
 const API_BASE = "https://space-cyber-brief-crew.onrender.com";
@@ -964,11 +214,8 @@ function renderBrief(signal, isLive) {
 
   output.classList.remove("hidden");
   output.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
-      <span style="font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:${isLive ? 'rgba(0,201,167,0.12)' : 'rgba(255,179,71,0.12)'};border:1px solid ${isLive ? 'rgba(0,201,167,0.3)' : 'rgba(255,179,71,0.3)'};color:${isLive ? 'var(--cool)' : 'var(--accent2)'};">${isLive ? '● LIVE SIGNAL' : '⚠ DEMO DATA'}</span>
-      <span style="font-family:var(--mono);font-size:11px;color:var(--muted);">${now}</span>
-    </div>
-    <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em;">Source: ${source}</div>
+    <div class="output-top"><span class="output-badge">${isLive ? 'Live signal' : 'Demo data'}</span><span>${now}</span></div>
+    <div class="feed-source">Source: ${source}</div>
     <h3>${signal.title}</h3>
     <p>${signal.summary}</p>
     <ul>
@@ -976,7 +223,7 @@ function renderBrief(signal, isLive) {
       <li><strong>Affected Domain:</strong> ${domain}</li>
       <li><strong>Recommended Action:</strong> ${action}</li>
     </ul>
-    ${link ? `<a href="${link}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:14px;color:var(--accent2);text-decoration:none;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;">View Original Advisory →</a>` : ''}
+    ${link ? `<a href="${link}" target="_blank" rel="noopener noreferrer">View original advisory</a>` : ''}
   `;
 }
 
@@ -1005,10 +252,8 @@ async function generateBrief() {
   // Otherwise, fetch live data right now on click
   output.classList.remove("hidden");
   output.innerHTML = `
-    <div style="text-align:center;padding:30px 0;">
-      <div style="font-family:var(--mono);font-size:13px;color:var(--accent);margin-bottom:10px;letter-spacing:.06em;">● FETCHING LIVE SIGNALS...</div>
-      <div style="font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.8;">Connecting to intelligence API.<br>First request may take 30–60s if the server is cold-starting.</div>
-    </div>
+    <div class="output-badge">Fetching live signals</div>
+    <p>Connecting to the intelligence API. The first request can take 30 to 60 seconds while the server wakes up.</p>
   `;
   btn.style.pointerEvents = "none";
   btn.style.opacity = "0.5";

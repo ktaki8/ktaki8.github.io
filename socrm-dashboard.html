@@ -7,10 +7,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #0a0e17; font-family: 'JetBrains Mono', monospace; }
+  body { background: #0a1045; font-family: 'Geologica', system-ui, sans-serif; }
   #root { min-height: 100vh; }
 </style>
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -148,7 +148,7 @@ function risk(s) {
 
 function Btn({sel,id,label,icon,onClick}){
   const active=sel===id;
-  return <button onClick={()=>onClick(id)} style={{padding:"6px 12px",borderRadius:6,border:active?"1px solid #38bdf8":"1px solid rgba(255,255,255,0.1)",background:active?"rgba(56,189,248,0.12)":"rgba(255,255,255,0.03)",color:active?"#7dd3fc":"#94a3b8",fontSize:11,fontWeight:active?700:400,cursor:"pointer",fontFamily:"inherit"}}>{icon?icon+" ":""}{label}</button>;
+  return <button onClick={()=>onClick(id)} style={{padding:"6px 12px",borderRadius:6,border:active?"1px solid #8ea0ff":"1px solid rgba(255,255,255,0.1)",background:active?"rgba(142,160,255,0.12)":"rgba(255,255,255,0.03)",color:active?"#c9d3ff":"#b7c2f0",fontSize:11,fontWeight:active?700:400,cursor:"pointer",fontFamily:"inherit"}}>{icon?icon+" ":""}{label}</button>;
 }
 
 function App() {
@@ -163,27 +163,27 @@ function App() {
   const r=risk(avg);
   const circ=2*Math.PI*54;
 
-  const Section=({title,children})=><div style={{marginBottom:16}}><div style={{fontSize:10,fontWeight:700,color:"#64748b",letterSpacing:"0.12em",marginBottom:8}}>{title}</div><div style={{display:"flex",flexWrap:"wrap",gap:6}}>{children}</div></div>;
+  const Section=({title,children})=><div style={{marginBottom:16}}><div style={{fontSize:10,fontWeight:700,color:"#a3afe6",letterSpacing:"0.12em",marginBottom:8}}>{title}</div><div style={{display:"flex",flexWrap:"wrap",gap:6}}>{children}</div></div>;
 
   return (
-    <div style={{minHeight:"100vh",background:"#0a0e17",color:"#e2e8f0",fontFamily:"'JetBrains Mono',monospace"}}>
+    <div style={{minHeight:"100vh",background:"#0a1045",color:"#eef1ff",fontFamily:"'Geologica',system-ui,sans-serif"}}>
       {/* Header */}
-      <div style={{padding:"24px 28px",borderBottom:"1px solid rgba(255,255,255,0.06)",background:"linear-gradient(180deg,rgba(56,189,248,0.04) 0%,transparent 100%)"}}>
+      <div style={{padding:"24px 28px",borderBottom:"1px solid rgba(255,255,255,0.06)",background:"linear-gradient(180deg,rgba(142,160,255,0.04) 0%,transparent 100%)"}}>
         <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:4}}>
           <div style={{width:8,height:8,borderRadius:"50%",background:"#22c55e",boxShadow:"0 0 8px #22c55e"}}/>
           <div style={{fontSize:10,color:"#22c55e",letterSpacing:"0.15em",fontWeight:600}}>ACTIVE ANALYSIS</div>
-          <a href="socrm.html" style={{marginLeft:"auto",fontSize:11,color:"#64748b",textDecoration:"none"}}>← Back to Project</a>
+          <a href="socrm.html" style={{marginLeft:"auto",fontSize:11,color:"#a3afe6",textDecoration:"none"}}>Back to SOCRM</a>
         </div>
-        <h1 style={{fontSize:22,fontWeight:800,color:"#f1f5f9",margin:"8px 0 4px",fontFamily:"'Space Grotesk',sans-serif"}}>Space Optical Communications Cyber Risk Mapper</h1>
-        <div style={{fontSize:11,color:"#64748b"}}>Cybersecurity risk assessment and mission assurance framework for optical and hybrid space communication architectures</div>
-        <div style={{fontSize:10,color:"#475569",marginTop:4}}>Khadija Taki | CMU Heinz College MSISPM | ktaki@andrew.cmu.edu | Built with NIST SP 800-53 + MITRE ATLAS mappings</div>
+        <h1 style={{fontSize:22,fontWeight:800,color:"#ffffff",margin:"8px 0 4px",fontFamily:"'Geologica',system-ui,sans-serif"}}>Space Optical Communications Cyber Risk Mapper</h1>
+        <div style={{fontSize:11,color:"#a3afe6"}}>Cybersecurity risk assessment and mission assurance framework for optical and hybrid space communication architectures</div>
+        <div style={{fontSize:10,color:"#a3afe6",marginTop:4}}>Khadija Taki | CMU Heinz College MSISPM | ktaki@andrew.cmu.edu | Built with NIST SP 800-53 + MITRE ATLAS mappings</div>
       </div>
 
       <div style={{display:"grid",gridTemplateColumns:"300px 1fr",minHeight:"calc(100vh - 120px)"}}>
         {/* Config Panel */}
         <div style={{padding:20,borderRight:"1px solid rgba(255,255,255,0.06)",overflowY:"auto",maxHeight:"calc(100vh - 120px)"}}>
           <div style={{background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:12,padding:20}}>
-            <div style={{fontSize:14,fontWeight:700,color:"#e2e8f0",marginBottom:16}}>⚙ Mission Configuration</div>
+            <div style={{fontSize:14,fontWeight:700,color:"#eef1ff",marginBottom:16}}>⚙ Mission Configuration</div>
             <Section title="MISSION TYPE">{MISSION_TYPES.map(o=><Btn key={o.id} sel={cfg.missionType} id={o.id} label={o.label} icon={o.icon} onClick={v=>setCfg({...cfg,missionType:v})}/>)}</Section>
             <Section title="COMMUNICATION ARCHITECTURE">{COMM_TYPES.map(o=><Btn key={o.id} sel={cfg.commType} id={o.id} label={o.label} onClick={v=>setCfg({...cfg,commType:v})}/>)}</Section>
             <Section title="OPERATIONAL ENVIRONMENT">{ENVIRONMENTS.map(o=><Btn key={o.id} sel={cfg.environment} id={o.id} label={o.label} onClick={v=>setCfg({...cfg,environment:v})}/>)}</Section>
@@ -196,7 +196,7 @@ function App() {
         {/* Main Panel */}
         <div style={{padding:20,overflowY:"auto",maxHeight:"calc(100vh - 120px)"}}>
           <div style={{display:"flex",gap:4,marginBottom:20}}>
-            {TABS.map(t=><button key={t.id} onClick={()=>setTab(t.id)} style={{padding:"8px 16px",borderRadius:6,border:"none",background:tab===t.id?"rgba(56,189,248,0.15)":"transparent",color:tab===t.id?"#7dd3fc":"#64748b",fontSize:12,fontWeight:tab===t.id?700:400,cursor:"pointer",fontFamily:"inherit"}}>{t.label}</button>)}
+            {TABS.map(t=><button key={t.id} onClick={()=>setTab(t.id)} style={{padding:"8px 16px",borderRadius:6,border:"none",background:tab===t.id?"rgba(142,160,255,0.15)":"transparent",color:tab===t.id?"#c9d3ff":"#a3afe6",fontSize:12,fontWeight:tab===t.id?700:400,cursor:"pointer",fontFamily:"inherit"}}>{t.label}</button>)}
           </div>
 
           {tab==="overview"&&<div style={{display:"flex",flexDirection:"column",gap:20}}>
@@ -204,18 +204,18 @@ function App() {
             <div style={{display:"flex",alignItems:"center",gap:24,padding:20,background:"rgba(255,255,255,0.03)",borderRadius:12,border:"1px solid rgba(255,255,255,0.08)"}}>
               <div style={{position:"relative",width:120,height:120,flexShrink:0}}>
                 <svg viewBox="0 0 120 120" style={{transform:"rotate(-90deg)"}}><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="8"/><circle cx="60" cy="60" r="54" fill="none" stroke={r.color} strokeWidth="8" strokeDasharray={circ} strokeDashoffset={circ-(avg*circ)} strokeLinecap="round" style={{transition:"stroke-dashoffset 0.8s cubic-bezier(0.16,1,0.3,1)"}}/></svg>
-                <div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",textAlign:"center"}}><div style={{fontSize:28,fontWeight:800,color:r.color}}>{(avg*100).toFixed(0)}</div><div style={{fontSize:9,color:"#64748b",letterSpacing:"0.1em"}}>COMPOSITE</div></div>
+                <div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",textAlign:"center"}}><div style={{fontSize:28,fontWeight:800,color:r.color}}>{(avg*100).toFixed(0)}</div><div style={{fontSize:9,color:"#a3afe6",letterSpacing:"0.1em"}}>COMPOSITE</div></div>
               </div>
               <div>
                 <div style={{fontSize:18,fontWeight:800,color:r.color,marginBottom:4}}>{r.label} RISK POSTURE</div>
-                <div style={{fontSize:12,color:"#94a3b8",lineHeight:1.6}}>{crit>0&&<span style={{color:"#ef4444",fontWeight:700}}>{crit} critical</span>}{crit>0&&high>0&&" and "}{high>0&&<span style={{color:"#f97316",fontWeight:700}}>{high} high</span>}{(crit>0||high>0)&&" risk vectors identified. "}Peak threat score: {(mx*100).toFixed(0)}%.</div>
+                <div style={{fontSize:12,color:"#b7c2f0",lineHeight:1.6}}>{crit>0&&<span style={{color:"#ef4444",fontWeight:700}}>{crit} critical</span>}{crit>0&&high>0&&" and "}{high>0&&<span style={{color:"#f97316",fontWeight:700}}>{high} high</span>}{(crit>0||high>0)&&" risk vectors identified. "}Peak threat score: {(mx*100).toFixed(0)}%.</div>
               </div>
             </div>
             {/* Bar Chart */}
             <div style={{background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:12,padding:20}}>
               <div style={{fontSize:14,fontWeight:700,marginBottom:16}}>Threat Severity Distribution</div>
               {THREATS.map(t=>({...t,s:score(t,cfg)})).sort((a,b)=>b.s-a.s).map(t=>{const rv=risk(t.s);return <div key={t.id} style={{display:"flex",alignItems:"center",gap:10,marginBottom:6}}>
-                <div style={{width:150,fontSize:11,color:"#94a3b8",textAlign:"right",flexShrink:0}}>{t.name}</div>
+                <div style={{width:150,fontSize:11,color:"#b7c2f0",textAlign:"right",flexShrink:0}}>{t.name}</div>
                 <div style={{flex:1,height:20,background:"rgba(255,255,255,0.04)",borderRadius:4,overflow:"hidden"}}><div style={{width:`${t.s*100}%`,height:"100%",background:`linear-gradient(90deg,${rv.color}44,${rv.color})`,borderRadius:4,transition:"width 0.6s"}}/></div>
                 <div style={{width:50,fontSize:11,fontWeight:700,color:rv.color,textAlign:"right"}}>{(t.s*100).toFixed(0)}%</div>
                 <div style={{fontSize:9,fontWeight:700,padding:"2px 6px",borderRadius:3,background:rv.bg,color:rv.color,width:70,textAlign:"center"}}>{rv.label}</div>
@@ -227,20 +227,20 @@ function App() {
             <div style={{fontSize:14,fontWeight:700,marginBottom:16}}>RF vs Optical Risk Comparison</div>
             <table style={{width:"100%",borderCollapse:"collapse",fontSize:12}}>
               <thead><tr style={{borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
-                <th style={{textAlign:"left",padding:"8px 12px",color:"#64748b",fontWeight:600}}>Threat Vector</th>
+                <th style={{textAlign:"left",padding:"8px 12px",color:"#a3afe6",fontWeight:600}}>Threat Vector</th>
                 <th style={{textAlign:"center",padding:"8px 12px",color:"#ef4444",fontWeight:600}}>RF Risk</th>
                 <th style={{textAlign:"center",padding:"8px 12px",color:"#22c55e",fontWeight:600}}>Optical Risk</th>
-                <th style={{textAlign:"center",padding:"8px 12px",color:"#38bdf8",fontWeight:600}}>Delta</th>
+                <th style={{textAlign:"center",padding:"8px 12px",color:"#8ea0ff",fontWeight:600}}>Delta</th>
               </tr></thead>
               <tbody>{THREATS.map(t=>{
                 const rfC={...cfg,commType:"rf_only"},optC={...cfg,commType:"optical_only"};
                 const rs=score(t,rfC),os=score(t,optC),d=rs-os;
                 const rr=risk(rs),or=risk(os);
                 return <tr key={t.id} style={{borderBottom:"1px solid rgba(255,255,255,0.04)"}}>
-                  <td style={{padding:"8px 12px",color:"#cbd5e1"}}>{t.name}</td>
+                  <td style={{padding:"8px 12px",color:"#dfe5ff"}}>{t.name}</td>
                   <td style={{textAlign:"center",padding:"8px 12px",color:rr.color,fontWeight:700}}>{(rs*100).toFixed(0)}%</td>
                   <td style={{textAlign:"center",padding:"8px 12px",color:or.color,fontWeight:700}}>{(os*100).toFixed(0)}%</td>
-                  <td style={{textAlign:"center",padding:"8px 12px",fontWeight:700,color:d>0?"#22c55e":d<0?"#ef4444":"#64748b"}}>{d>0?"▼":d<0?"▲":"—"} {Math.abs(d*100).toFixed(0)}%</td>
+                  <td style={{textAlign:"center",padding:"8px 12px",fontWeight:700,color:d>0?"#22c55e":d<0?"#ef4444":"#a3afe6"}}>{d>0?"▼":d<0?"▲":"—"} {Math.abs(d*100).toFixed(0)}%</td>
                 </tr>;
               })}</tbody>
             </table>
@@ -250,23 +250,23 @@ function App() {
             const s2=score(t,cfg),rv=risk(s2);
             return <div key={t.id} style={{background:"rgba(255,255,255,0.03)",border:"1px solid rgba(255,255,255,0.08)",borderRadius:10,padding:20,marginBottom:12}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:12}}>
-                <div><div style={{fontSize:16,fontWeight:700}}>{t.name}</div><div style={{fontSize:12,color:"#64748b",marginTop:4}}>{t.desc}</div></div>
+                <div><div style={{fontSize:16,fontWeight:700}}>{t.name}</div><div style={{fontSize:12,color:"#a3afe6",marginTop:4}}>{t.desc}</div></div>
                 <div style={{padding:"4px 12px",borderRadius:6,background:rv.bg,color:rv.color,fontWeight:800,fontSize:13,border:`1px solid ${rv.color}33`,flexShrink:0}}>{(s2*100).toFixed(0)}% {rv.label}</div>
               </div>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:14}}>
                 <div style={{background:"rgba(239,68,68,0.06)",borderRadius:8,padding:12,border:"1px solid rgba(239,68,68,0.15)"}}>
                   <div style={{fontSize:10,fontWeight:700,color:"#ef4444",letterSpacing:"0.1em",marginBottom:6}}>RF PROFILE ({(t.rfBase*100).toFixed(0)}%)</div>
-                  <div style={{fontSize:11,color:"#cbd5e1",lineHeight:1.5}}>{t.rfDetail}</div>
+                  <div style={{fontSize:11,color:"#dfe5ff",lineHeight:1.5}}>{t.rfDetail}</div>
                 </div>
                 <div style={{background:"rgba(34,197,94,0.06)",borderRadius:8,padding:12,border:"1px solid rgba(34,197,94,0.15)"}}>
                   <div style={{fontSize:10,fontWeight:700,color:"#22c55e",letterSpacing:"0.1em",marginBottom:6}}>OPTICAL PROFILE ({(t.optBase*100).toFixed(0)}%)</div>
-                  <div style={{fontSize:11,color:"#cbd5e1",lineHeight:1.5}}>{t.optDetail}</div>
+                  <div style={{fontSize:11,color:"#dfe5ff",lineHeight:1.5}}>{t.optDetail}</div>
                 </div>
               </div>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:12}}>
-                <div><div style={{fontSize:10,fontWeight:700,color:"#64748b",marginBottom:6}}>NIST SP 800-53</div><div style={{display:"flex",flexWrap:"wrap",gap:4}}>{t.nist.map(c=><span key={c} style={{fontSize:10,padding:"2px 6px",borderRadius:3,background:"rgba(56,189,248,0.12)",color:"#7dd3fc",fontWeight:600}}>{c}</span>)}</div></div>
-                <div><div style={{fontSize:10,fontWeight:700,color:"#64748b",marginBottom:6}}>MITRE ATLAS</div><div style={{fontSize:10,color:"#f59e0b",fontWeight:500}}>{t.atlas}</div></div>
-                <div><div style={{fontSize:10,fontWeight:700,color:"#64748b",marginBottom:6}}>MITIGATIONS</div>{t.mitigations.map((m,i)=><div key={i} style={{fontSize:10,color:"#94a3b8",marginBottom:2}}>• {m}</div>)}</div>
+                <div><div style={{fontSize:10,fontWeight:700,color:"#a3afe6",marginBottom:6}}>NIST SP 800-53</div><div style={{display:"flex",flexWrap:"wrap",gap:4}}>{t.nist.map(c=><span key={c} style={{fontSize:10,padding:"2px 6px",borderRadius:3,background:"rgba(142,160,255,0.12)",color:"#c9d3ff",fontWeight:600}}>{c}</span>)}</div></div>
+                <div><div style={{fontSize:10,fontWeight:700,color:"#a3afe6",marginBottom:6}}>MITRE ATLAS</div><div style={{fontSize:10,color:"#f59e0b",fontWeight:500}}>{t.atlas}</div></div>
+                <div><div style={{fontSize:10,fontWeight:700,color:"#a3afe6",marginBottom:6}}>MITIGATIONS</div>{t.mitigations.map((m,i)=><div key={i} style={{fontSize:10,color:"#b7c2f0",marginBottom:2}}>• {m}</div>)}</div>
               </div>
             </div>;
           })}</div>}
@@ -284,11 +284,11 @@ function App() {
               return <div key={seg.name} style={{marginBottom:8}}>
                 <div style={{display:"flex",alignItems:"center",gap:12,padding:14,background:sr.bg,borderRadius:8,border:`1px solid ${sr.color}22`}}>
                   <div style={{width:44,height:44,borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",background:`${sr.color}22`,fontSize:20,flexShrink:0}}>•</div>
-                  <div style={{flex:1}}><div style={{fontSize:13,fontWeight:700}}>{seg.name}</div><div style={{fontSize:11,color:"#94a3b8",marginTop:2}}>{st.map(s=>s.name).join(" · ")}</div></div>
+                  <div style={{flex:1}}><div style={{fontSize:13,fontWeight:700}}>{seg.name}</div><div style={{fontSize:11,color:"#b7c2f0",marginTop:2}}>{st.map(s=>s.name).join(" · ")}</div></div>
                   <div style={{padding:"4px 10px",borderRadius:6,background:sr.bg,color:sr.color,fontWeight:800,fontSize:12,border:`1px solid ${sr.color}33`}}>{(av*100).toFixed(0)}% {sr.label}</div>
                 </div>
                 <div style={{padding:"8px 16px"}}>{st.map(s=>{const rv=risk(s.s);return <div key={s.id} style={{display:"flex",alignItems:"center",gap:8,padding:"4px 0"}}>
-                  <div style={{width:120,fontSize:10,color:"#64748b"}}>{s.name}</div>
+                  <div style={{width:120,fontSize:10,color:"#a3afe6"}}>{s.name}</div>
                   <div style={{flex:1,height:6,background:"rgba(255,255,255,0.04)",borderRadius:3}}><div style={{width:`${s.s*100}%`,height:"100%",background:rv.color,borderRadius:3,transition:"width 0.4s"}}/></div>
                   <div style={{fontSize:10,fontWeight:700,color:rv.color,width:35,textAlign:"right"}}>{(s.s*100).toFixed(0)}%</div>
                 </div>;})}</div>

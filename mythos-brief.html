@@ -12,325 +12,43 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #090b0e;
-  --surface: #10131a;
-  --surface2: #161b24;
-  --border: #1c2230;
-  --border2: #283040;
-  --text: #dde3ee;
-  --muted: #65738a;
-  --muted2: #404c60;
-  --accent: #4ee8a8;
-  --accent-dim: rgba(78,232,168,0.12);
-  --accent-border: rgba(78,232,168,0.25);
-  --warn: #f0a050;
-  --warn-dim: rgba(240,160,80,0.08);
-  --warn-border: rgba(240,160,80,0.22);
-  --danger: #e05555;
-  --blue: #4a90e8;
-  --blue-dim: rgba(74,144,232,0.1);
-  --blue-border: rgba(74,144,232,0.25);
-}
-* { margin:0; padding:0; box-sizing:border-box; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Mono', monospace;
-  font-size: 15px;
-  line-height: 1.8;
-}
-.container { max-width: 800px; margin: 0 auto; padding: 64px 32px 120px; }
-
-/* ── HEADER ── */
-.eyebrow {
-  display: flex; align-items: center; gap: 12px;
-  margin-bottom: 36px; font-size: 11px;
-  letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted);
-}
-.eyebrow::before { content:''; width:28px; height:1px; background: var(--accent); display:block; }
-.badge {
-  background: var(--accent-dim); border: 1px solid var(--accent-border);
-  color: var(--accent); padding: 3px 10px; border-radius: 4px; font-size: 10px;
-}
-h1 {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(30px, 5.5vw, 48px);
-  font-weight: 800; line-height: 1.1;
-  letter-spacing: -0.025em; margin-bottom: 8px; color: var(--text);
-}
-h1 em { color: var(--accent); font-style: normal; }
-.deck {
-  font-size: 15px; color: var(--muted); max-width: 580px;
-  line-height: 1.75; margin: 18px 0 36px;
-}
-.meta-row {
-  display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center;
-  padding-bottom: 40px; border-bottom: 1px solid var(--border); margin-bottom: 52px;
-  font-size: 12px; color: var(--muted);
-}
-.meta-row strong { color: var(--text); font-weight: 500; }
-.sep { color: var(--border2); }
-
-/* ── STATS ── */
-.stats {
-  display: grid; grid-template-columns: repeat(3,1fr);
-  gap: 1px; background: var(--border);
-  border: 1px solid var(--border); border-radius: 10px;
-  overflow: hidden; margin-bottom: 60px;
-}
-.stat { background: var(--surface); padding: 22px 18px; }
-.stat-n {
-  font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800;
-  color: var(--accent); display: block; margin-bottom: 5px; line-height: 1;
-}
-.stat-l { font-size: 11px; color: var(--muted); line-height: 1.5; }
-
-/* ── SECTIONS ── */
-.section { margin-bottom: 56px; }
-h2 {
-  font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 700;
-  letter-spacing: -0.01em; color: var(--text); margin-bottom: 20px;
-  display: flex; align-items: center; gap: 12px;
-}
-h2 .n {
-  font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 400;
-  color: var(--accent); background: var(--accent-dim);
-  border: 1px solid var(--accent-border); padding: 2px 8px; border-radius: 3px;
-  letter-spacing: 0.08em;
-}
-p { color: #a8b4c8; font-size: 14.5px; line-height: 1.85; margin-bottom: 16px; }
-p:last-child { margin-bottom: 0; }
-
-/* ── CALLOUT BLOCKS ── */
-.callout {
-  border-radius: 0 8px 8px 0; padding: 18px 22px; margin: 28px 0;
-}
-.callout.accent {
-  background: var(--accent-dim); border-left: 3px solid var(--accent);
-}
-.callout.warn {
-  background: var(--warn-dim); border-left: 3px solid var(--warn);
-}
-.callout.blue {
-  background: var(--blue-dim); border-left: 3px solid var(--blue);
-}
-.callout-label {
-  font-size: 10px; text-transform: uppercase; letter-spacing: 0.13em;
-  margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
-}
-.callout.accent .callout-label { color: var(--accent); }
-.callout.warn .callout-label { color: var(--warn); }
-.callout.blue .callout-label { color: var(--blue); }
-.callout-label::after { content:''; flex:1; height:1px; opacity:0.2; background: currentColor; }
-.callout p { margin: 0; font-size: 13.5px; }
-.callout.accent p { color: #8ee8c4; }
-.callout.warn p { color: #c8a878; }
-.callout.blue p { color: #88aad8; }
-
-/* ── CVE COMPARISON ── */
-.cve-compare {
-  display: grid; grid-template-columns: 1fr auto 1fr;
-  gap: 12px; align-items: center; margin: 24px 0;
-}
-.cve-card {
-  background: var(--surface); border: 1px solid var(--border2);
-  border-radius: 8px; padding: 16px 18px;
-}
-.cve-card.new { border-color: var(--accent-border); }
-.cve-card.old { border-color: var(--warn-border); }
-.cve-id { font-size: 12px; font-weight: 500; margin-bottom: 6px; }
-.cve-card.new .cve-id { color: var(--accent); }
-.cve-card.old .cve-id { color: var(--warn); }
-.cve-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
-.cve-arrow { color: var(--muted2); font-size: 18px; text-align: center; }
-
-/* ── DIAGRAM ── */
-.diagram-wrap {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 10px; padding: 28px 24px; margin: 28px 0;
-}
-.diagram-title {
-  font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
-  color: var(--muted); margin-bottom: 24px; display: flex; align-items: center; gap: 8px;
-}
-.diagram-title::before { content:'//'; color: var(--accent); }
-
-.capability-chart { width: 100%; }
-.cap-row {
-  display: grid; grid-template-columns: 130px 1fr 52px;
-  gap: 12px; align-items: center; margin-bottom: 14px;
-}
-.cap-label { font-size: 12px; color: var(--muted); text-align: right; }
-.cap-bar-track {
-  height: 8px; background: var(--surface2); border-radius: 4px;
-  position: relative; overflow: hidden;
-}
-.cap-bar-fill {
-  height: 100%; border-radius: 4px;
-  transition: width 1s cubic-bezier(.4,0,.2,1);
-}
-.cap-bar-fill.accent { background: var(--accent); }
-.cap-bar-fill.warn { background: var(--warn); }
-.cap-bar-fill.blue { background: var(--blue); }
-.cap-bar-fill.danger { background: var(--danger); }
-.cap-val { font-size: 11px; color: var(--muted); text-align: left; }
-
-.chart-legend {
-  display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px;
-  padding-top: 16px; border-top: 1px solid var(--border);
-}
-.legend-item { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
-.legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-
-/* ── TIMELINE ── */
-.timeline { padding-left: 20px; position: relative; margin: 28px 0; }
-.timeline::before {
-  content:''; position: absolute; left: 5px; top: 8px; bottom: 8px;
-  width: 1px; background: var(--border2);
-}
-.tl { position: relative; padding-left: 22px; margin-bottom: 22px; }
-.tl::before {
-  content:''; position: absolute; left:-15px; top: 7px;
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--border2); border: 1px solid var(--muted2);
-}
-.tl.hi::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
-.tl.warn::before { background: var(--warn); border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-dim); }
-.tl-date { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
-.tl-text { font-size: 13.5px; color: #8a96aa; line-height: 1.65; }
-.tl-text strong { color: var(--text); font-weight: 500; }
-
-/* ── PULL QUOTE ── */
-.pull {
-  border-left: 3px solid var(--blue); padding: 6px 0 6px 22px; margin: 32px 0;
-}
-.pull blockquote {
-  font-size: 17px; color: var(--text); font-style: italic; line-height: 1.6;
-  font-family: 'Syne', sans-serif; font-weight: 400;
-}
-.pull cite {
-  display: block; font-size: 11px; color: var(--muted); margin-top: 10px;
-  font-style: normal; letter-spacing: 0.07em; text-transform: uppercase;
-}
-
-/* ── RECS ── */
-.rec-list { list-style: none; margin: 20px 0; }
-.rec-list li {
-  display: grid; grid-template-columns: 28px 1fr;
-  gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border);
-  font-size: 14px; color: #8a96aa; line-height: 1.75;
-}
-.rec-list li:last-child { border-bottom: none; }
-.rec-n {
-  font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700;
-  color: var(--accent); padding-top: 1px;
-}
-.rec-list strong { color: var(--text); font-weight: 500; }
-
-/* ── FOOTNOTES ── */
-.footnotes {
-  margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--border);
-}
-.footnotes-title {
-  font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
-  color: var(--muted2); margin-bottom: 16px;
-}
-.fn-list { list-style: none; }
-.fn-list li {
-  display: block;
-  font-size: 12px; color: var(--muted); line-height: 1.8;
-  padding: 14px 0; border-bottom: 1px solid var(--border);
-  word-break: break-word;
-}
-.fn-list li:last-child { border-bottom: none; }
-.fn-list li span { color: var(--accent); margin-right: 8px; }
-.fn-list a { color: var(--blue); text-decoration: none; word-break: break-all; display: inline; }
-.fn-list a:hover { text-decoration: underline; }
-sup { font-size: 10px; color: var(--accent); margin-left: 1px; vertical-align: super; cursor: default; }
-
-/* ── FOOTER ── */
-.brief-footer {
-  margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border);
-  display: flex; flex-wrap: wrap; justify-content: space-between;
-  align-items: flex-start; gap: 20px;
-}
-.author-name { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-.author-role { font-size: 12px; color: var(--muted); line-height: 1.6; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.tag {
-  font-size: 11px; padding: 4px 10px; background: var(--surface);
-  border: 1px solid var(--border2); border-radius: 4px;
-  color: var(--muted); letter-spacing: 0.04em;
-}
-
-code {
-  font-family: 'DM Mono', monospace; font-size: 12.5px;
-  background: var(--surface2); border: 1px solid var(--border);
-  padding: 1px 6px; border-radius: 3px; color: var(--accent);
-}
-
-@media (max-width: 600px) {
-  .stats { grid-template-columns: 1fr; }
-  .cve-compare { grid-template-columns: 1fr; }
-  .cve-arrow { display: none; }
-  .container { padding: 40px 20px 80px; }
-  h1 { font-size: 26px; }
-  .cap-row { grid-template-columns: 90px 1fr 44px; }
-  .cap-label { font-size: 11px; }
-}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@200..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<div class="container">
-
-<div class="eyebrow">
-  <span class="badge">Research Brief</span>
-  AI Security Policy · May 2026
-</div>
-
-<h1>Recognition Is Not <span style="color:var(--accent)">Reasoning:</span><br>The <em>Mythos AI</em> Problem<br>No One Is Governing</h1>
-
-<p class="deck">
-  CVE-2026-4747 was framed as a historic milestone - the first kernel exploit autonomously discovered by AI. But the story behind the story reveals something more important: we have no shared framework for evaluating what AI systems are actually doing when they "find" vulnerabilities. Until we do, the governance gap will widen faster than any patch cycle can close it.
-</p>
-
-<div class="meta-row">
-  <strong>Khadija Taki</strong>
-  <span class="sep">·</span>
-  <span>MSISPM Candidate, Carnegie Mellon University</span>
-  <span class="sep">·</span>
-  <span>AI Security &amp; Policy Research</span>
-  <span class="sep">·</span>
-  <span>May 2026</span>
-</div>
-
-
-<section id="tour" aria-labelledby="tour-h" style="margin:40px 0"><h2 id="tour-h" style="font-size:22px;line-height:1.2;margin:0 0 6px">Watch a 12-second tour</h2>
-<p style="opacity:.75;margin:0 0 16px;line-height:1.5">A quick look at Recognition Is Not Reasoning, no sound.</p>
-<video controls muted playsinline preload="none" poster="/assets/tours/mythos-brief.jpg" aria-label="12-second silent tour of Recognition Is Not Reasoning" style="width:100%;height:auto;aspect-ratio:1920/1004;border-radius:12px;border:1px solid rgba(255,255,255,.14);display:block;background:#000"><source src="/assets/tours/mythos-brief.mp4" type="video/mp4"><a href="/assets/tours/mythos-brief.mp4">Download the tour video</a></video></section>
-<div class="stats">
-  <div class="stat">
-    <span class="stat-n">17 yrs</span>
-    <span class="stat-l">The bug's age when Mythos "discovered" it in FreeBSD</span>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="hdr">
+    <a class="brand" href="./">Khadija Taki</a>
+    <nav aria-label="Main">
+      <a href="./#research">Research</a>
+      <a href="./#projects">Projects</a>
+      <a href="./#talks">Talks</a>
+      <a href="./#about">About</a>
+      <a href="./#contact">Contact</a>
+      <a class="cv" href="Khadija_Taki_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
   </div>
-  <div class="stat">
-    <span class="stat-n">8 / 8</span>
-    <span class="stat-l">Open-weight models that detected the same bug zero-shot<sup>6</sup></span>
-  </div>
-  <div class="stat">
-    <span class="stat-n">4 hrs</span>
-    <span class="stat-l">Time for a second team to independently re-exploit it using Opus 4.6<sup>4</sup></span>
-  </div>
-</div>
+</header>
 
+<main id="main">
+<section class="night case">
+  <div class="wrap" style="padding-bottom:64px">
+    <p class="back"><a href="./#research">Research and publications</a></p>
+    <h1 class="long">Recognition Is Not Reasoning: The Mythos AI Problem No One Is Governing</h1>
+    <p class="subtitle">CVE-2026-4747 was framed as a historic milestone - the first kernel exploit autonomously discovered by AI. But the story behind the story reveals something more important: we have no shared framework for evaluating what AI systems are actually doing when they "find" vulnerabilities. Until we do, the governance gap will widen faster than any patch cycle can close it.</p>
+    <p class="topics">Policy brief by Khadija Taki, MSISPM Candidate, Carnegie Mellon University. May 2026.</p>
+  </div>
+</section>
+<div class="wrap"><div class="brief" style="margin:64px auto 0">
+<div class="facts-light"><div><b>17 yrs</b><span>The bug's age when Mythos "discovered" it in FreeBSD</span></div><div><b>8 / 8</b><span>Open-weight models that detected the same bug zero-shot<sup>6</sup></span></div><div><b>4 hrs</b><span>Time for a second team to independently re-exploit it using Opus 4.6<sup>4</sup></span></div></div>
+<section class="section tour" id="tour"><h2>12-second tour</h2><video aria-label="12-second silent tour of Recognition Is Not Reasoning" controls="" muted="" playsinline="" poster="/assets/tours/mythos-brief.jpg" preload="none"><source src="/assets/tours/mythos-brief.mp4" type="video/mp4"/><a href="/assets/tours/mythos-brief.mp4">Download the tour video</a></video></section>
 
 <!-- SECTION 1 -->
 <div class="section">
-  <h2><span class="n">01</span> The Case</h2>
+  <h2>The Case</h2>
 
   <p>
     In April 2026, Anthropic announced Claude Mythos Preview - a model that autonomously discovered and exploited thousands of zero-day vulnerabilities. The flagship case was <code>CVE-2026-4747</code>: a remote kernel code execution vulnerability in FreeBSD's RPCSEC_GSS authentication handler, reachable by an unauthenticated attacker from anywhere on the internet.<sup>1</sup>
@@ -365,7 +83,7 @@ code {
 
 <!-- SECTION 2 -->
 <div class="section">
-  <h2><span class="n">02</span> Timeline</h2>
+  <h2>Timeline</h2>
 
   <div class="timeline">
     <div class="tl">
@@ -394,7 +112,7 @@ code {
 
 <!-- SECTION 3 -->
 <div class="section">
-  <h2><span class="n">03</span> What the Controversy Actually Reveals</h2>
+  <h2>What the Controversy Actually Reveals</h2>
 
   <p>
     The debate about whether Mythos "really" discovered something new misses the more important governance question. Both sides are partly correct - and that is exactly the problem.
@@ -410,7 +128,7 @@ code {
 
   <div class="pull">
     <blockquote>"The question isn't whether AI can find bugs. It's whether we can govern what it does after it finds them."</blockquote>
-    <cite>- Khadija Taki, May 2026</cite>
+    <cite>Khadija Taki, May 2026</cite>
   </div>
 
   <div class="diagram-wrap">
@@ -448,9 +166,9 @@ code {
       </div>
     </div>
     <div class="chart-legend">
-      <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Accessible to small open-weight models</div>
-      <div class="legend-item"><div class="legend-dot" style="background:var(--warn)"></div>Requires frontier-class capability</div>
-      <div class="legend-item"><div class="legend-dot" style="background:var(--danger)"></div>Currently Mythos-tier only</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#9aa8ff"></div>Accessible to small open-weight models</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Requires frontier-class capability</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--midnight)"></div>Currently Mythos-tier only</div>
     </div>
   </div>
 
@@ -462,7 +180,7 @@ code {
 
 <!-- SECTION 4 -->
 <div class="section">
-  <h2><span class="n">04</span> The Deeper Problem: Propagation</h2>
+  <h2>The Deeper Problem: Propagation</h2>
 
   <p>
     The Mythos controversy focuses on offensive capability. But the more insidious risk runs in the other direction: AI coding assistants trained on decades of open-source code are actively propagating insecure patterns into new software today.
@@ -485,23 +203,23 @@ code {
 
 <!-- SECTION 5 -->
 <div class="section">
-  <h2><span class="n">05</span> Policy Recommendations</h2>
+  <h2>Policy Recommendations</h2>
 
   <ul class="rec-list">
     <li>
-      <span class="rec-n">01</span>
+      <span class="rec-n">1</span>
       <span><strong>Establish AI-specific disclosure attribution standards.</strong> CVE attribution frameworks were not designed for AI-assisted or AI-autonomous research. MITRE, CISA, and international equivalents should develop tiered attribution language that distinguishes pattern recognition, AI-assisted triage, and autonomous exploit generation - preventing marketing-driven disclosure framing from distorting the public record.</span>
     </li>
     <li>
-      <span class="rec-n">02</span>
+      <span class="rec-n">2</span>
       <span><strong>Mandate security review for AI-generated code in critical contexts.</strong> If AI coding assistants reproduce legacy vulnerability classes at scale, this is a software supply chain risk. Regulatory frameworks - analogous to SBOM requirements - should require disclosure of AI-generation provenance for code deployed in critical infrastructure and government systems.</span>
     </li>
     <li>
-      <span class="rec-n">03</span>
+      <span class="rec-n">3</span>
       <span><strong>Internationalize governance of dual-use AI security models.</strong> Models like Mythos Preview exist in a regulatory gray zone: too dangerous for public release, but distributed to vetted private partners with no binding international oversight. A coordinated framework - covering access controls, disclosure obligations, and liability allocation - is needed before this class of model proliferates further.</span>
     </li>
     <li>
-      <span class="rec-n">04</span>
+      <span class="rec-n">4</span>
       <span><strong>Invest in democratizing defensive AI access.</strong> Project Glasswing's limited-partner model concentrates defensive capability among the largest organizations. Policy should fund open-access defensive AI tooling - analogous to the Linux Foundation model - to prevent a two-tier security landscape where well-resourced organizations are protected and everyone else is not.</span>
     </li>
   </ul>
@@ -510,7 +228,7 @@ code {
 
 <!-- SECTION 6 -->
 <div class="section">
-  <h2><span class="n">06</span> Conclusion</h2>
+  <h2>Conclusion</h2>
   <p>
     CVE-2026-4747 will be remembered less for what Mythos found than for what the controversy revealed: AI security capabilities have outpaced both the vocabulary we use to describe them and the institutions meant to govern them. Whether Mythos "really" discovered a 17-year-old bug is, in isolation, a secondary question. The primary questions are harder and more urgent: who defines AI discovery, who controls access to autonomous exploitation capability, and who is accountable when AI-generated code introduces vulnerabilities that survive for the next two decades.
   </p>
@@ -541,17 +259,20 @@ code {
     <div class="author-name">Khadija Syada Taki</div>
     <div class="author-role">MSISPM Candidate · Carnegie Mellon University<br>AI Security Policy &amp; Cybersecurity Research</div>
   </div>
-  <div class="tags">
-    <span class="tag">AI Governance</span>
-    <span class="tag">Vulnerability Disclosure</span>
-    <span class="tag">Offense-Defense Gap</span>
-    <span class="tag">Supply Chain Security</span>
-    <span class="tag">CVE-2026-4747</span>
-    <span class="tag">Claude Mythos</span>
-  </div>
+  <div class="tags">AI Governance, Vulnerability Disclosure, Offense-Defense Gap, Supply Chain Security, CVE-2026-4747, Claude Mythos</div>
 </div>
 
-</div>
+
+</div></div>
+</main>
+
+<footer>
+  <div class="foot">
+    <span>© 2026 Khadija Taki</span>
+    <span><a href="https://orcid.org/0009-0004-4352-9198" target="_blank" rel="noopener">ORCID 0009-0004-4352-9198</a></span>
+    <span>Heinz College, Carnegie Mellon University</span>
+  </div>
+</footer>
 <script>
 /* GoatCounter link events: downloads, outbound links, email clicks (counts only, no personal data) */
 document.addEventListener('click',function(e){
