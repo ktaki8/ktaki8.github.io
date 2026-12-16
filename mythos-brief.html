@@ -11,10 +11,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@200..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261216j">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css?v=20261216r">
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -23,25 +22,29 @@
   <div class="hdr">
     <a class="brand" href="./">Khadija Taki</a>
     <nav aria-label="Main">
+      <a href="./#expertise">Expertise</a>
+      <a href="./#projects">Work</a>
       <a href="./#research">Research</a>
-      <a href="./#projects">Projects</a>
       <a href="./#talks">Talks</a>
       <a href="./#about">About</a>
-      <a href="./#contact">Contact</a>
+      <a href="Khadija_Taki_CV.pdf" target="_blank" rel="noopener">CV</a>
+      <a class="go" href="./#contact">Contact</a>
       <details class="menu"><summary>Menu</summary><div>
+        <a href="./#expertise">Expertise</a>
+        <a href="./#projects">Work</a>
         <a href="./#research">Research</a>
-        <a href="./#projects">Projects</a>
         <a href="./#talks">Talks</a>
         <a href="./#about">About</a>
+        <a href="Khadija_Taki_CV.pdf" target="_blank" rel="noopener">CV</a>
         <a href="./#contact">Contact</a>
       </div></details>
-      <a class="cv" href="Khadija_Taki_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="night case">
+  <img class="art" src="assets/art/echo.webp" alt="" width="1400" height="1050">
   <div class="wrap" style="padding-bottom:64px">
     <p class="back"><a href="./#research">Research and publications</a></p>
     <h1 class="long">Recognition Is Not Reasoning: The Mythos AI Problem No One Is Governing</h1>
@@ -51,7 +54,7 @@
 </section>
 <div class="wrap"><div class="brief" style="margin:64px auto 0">
 <div class="facts-light"><div><b>17 yrs</b><span>The bug's age when Mythos "discovered" it in FreeBSD</span></div><div><b>8 / 8</b><span>Open-weight models that detected the same bug zero-shot<sup>6</sup></span></div><div><b>4 hrs</b><span>Time for a second team to independently re-exploit it using Opus 4.6<sup>4</sup></span></div></div>
-<section class="section tour" id="tour"><h2>12-second tour</h2><video aria-label="12-second silent tour of Recognition Is Not Reasoning" controls="" muted="" playsinline="" poster="/assets/tours/mythos-brief.jpg?v=8" preload="none"><source src="/assets/tours/mythos-brief.mp4?v=8" type="video/mp4"/><a href="/assets/tours/mythos-brief.mp4?v=8">Download the tour video</a></video></section>
+<section class="section tour" id="tour"><h2>12-second tour</h2><video aria-label="12-second silent tour of Recognition Is Not Reasoning" controls="" muted="" playsinline="" poster="/assets/tours/mythos-brief.jpg?v=9" preload="none"><source src="/assets/tours/mythos-brief.mp4?v=9" type="video/mp4"/><a href="/assets/tours/mythos-brief.mp4?v=9">Download the tour video</a></video></section>
 
 <!-- SECTION 1 -->
 <div class="section">
@@ -173,9 +176,9 @@
       </div>
     </div>
     <div class="chart-legend">
-      <div class="legend-item"><div class="legend-dot" style="background:var(--steel)"></div>Accessible to small open-weight models</div>
-      <div class="legend-item"><div class="legend-dot" style="background:var(--tint)"></div>Requires frontier-class capability</div>
-      <div class="legend-item"><div class="legend-dot" style="background:var(--rose)"></div>Currently Mythos-tier only</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c1)"></div>Accessible to small open-weight models</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c2)"></div>Requires frontier-class capability</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c3)"></div>Currently Mythos-tier only</div>
     </div>
   </div>
 
@@ -291,6 +294,6 @@ document.addEventListener('click',function(e){
   if(n)goatcounter.count({path:n,title:a.textContent.trim().slice(0,80)||n,event:true});
 },true);
 </script>
-<script src="site.js?v=20261216j" defer></script>
+<script src="site.js?v=20261216r" defer></script>
 </body>
 </html>

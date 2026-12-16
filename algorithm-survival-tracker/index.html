@@ -13,18 +13,15 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="A sourced status board rating widely used cryptographic algorithms against classical or AI-driven attack and quantum attack, with evidence grades, uncertainty and dated sources.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@200..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Algorithm Survival Tracker by Khadija Taki.
-   Research dashboard: black ground, off-white text, Geologica for the interface,
+   Research dashboard: black ground, off-white text, Instrument Sans for the interface,
    IBM Plex Mono for dates and algorithm identifiers. Subtle dividers, flat status chips. */
 :root{color-scheme:dark;
-  --bg:#000;--bg2:#0f0f0f;--bg3:#1d1d1e;--ink:#f5f5f5;--mute:#a5a6a9;--line:rgba(224,224,224,.16);--line2:rgba(224,224,224,.3);
-  --accent:#e0e0e0;
-  --safe:#f5f5f5;--watch:#eba9af;--weak:#ee7f88;--risk:#f0505c;--broken:#c41230;--na:#a5a6a9;
-  --sans:Geologica,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+  --bg:#050b0d;--bg2:#0d181b;--bg3:#17282d;--ink:#fbf7ee;--mute:#a9b5b2;--line:rgba(224,224,224,.16);--line2:rgba(224,224,224,.3);
+  --accent:#d6dcd8;
+  --safe:#58c6c2;--watch:#f1d08c;--weak:#f2a65a;--risk:#ef6a50;--broken:#c9402a;--na:#a9b5b2;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -50,7 +47,7 @@ p{margin:0}
 .badge b{color:var(--ink);font-weight:500}
 </style>
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<link rel="stylesheet" href="../tools.css?v=20261216j">
+<link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../tools.css?v=20261216r">
 </head>
 <body>
 <div class="kt-head"><div class="kt-in"><a class="kt-brand" href="../">Khadija Taki</a><nav aria-label="Site"><a href="../#projects">Projects</a><a class="kt-cv" href="../Khadija_Taki_CV.pdf" target="_blank" rel="noopener">CV</a></nav></div></div>
@@ -343,7 +340,7 @@ td code{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
 
 <section id="tour" aria-labelledby="tour-h" style="padding:56px 0"><div class="wrap" style="max-width:1000px"><h2 id="tour-h" style="font-size:22px;line-height:1.2;margin:0 0 6px">Watch a 12-second tour</h2>
 <p style="opacity:.75;margin:0 0 16px;line-height:1.5">A quick look at the Algorithm Survival Tracker, no sound.</p>
-<video controls muted playsinline preload="none" poster="/assets/tours/algo-surv.jpg?v=8" aria-label="12-second silent tour of the Algorithm Survival Tracker" style="width:100%;height:auto;aspect-ratio:1920/1004;border-radius:12px;border:1px solid rgba(255,255,255,.14);display:block;background:#000"><source src="/assets/tours/algo-surv.mp4?v=8" type="video/mp4"><a href="/assets/tours/algo-surv.mp4?v=8">Download the tour video</a></video></div></section>
+<video controls muted playsinline preload="none" poster="/assets/tours/algo-surv.jpg?v=9" aria-label="12-second silent tour of the Algorithm Survival Tracker" style="width:100%;height:auto;aspect-ratio:1920/1004;border-radius:12px;border:1px solid rgba(255,255,255,.14);display:block;background:#000"><source src="/assets/tours/algo-surv.mp4?v=9" type="video/mp4"><a href="/assets/tours/algo-surv.mp4?v=9">Download the tour video</a></video></div></section>
 <footer class="band" id="sources" aria-labelledby="so-h"><div class="wrap">
   <h2 id="so-h">Sources</h2>
   <ol class="sl" id="sl"></ol>
@@ -499,7 +496,7 @@ FT=(()=>{
   const cv=$('fcv'),cx=cv.getContext('2d'),box=$('ftn'),root=document.documentElement;
   const css=n=>getComputedStyle(root).getPropertyValue(n).trim();
   const rgb=h=>{h=(h||'#a3afc2').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return `${n>>16&255},${n>>8&255},${n&255}`};
-  const COL={};['safe','watch','weak','risk','na','accent','mute','ink'].forEach(k=>COL[k]=rgb(css('--'+k)));COL.broken='255,93,120';COL.wood='165,166,169';
+  const COL={};['safe','watch','weak','risk','na','accent','mute','ink'].forEach(k=>COL[k]=rgb(css('--'+k)));COL.broken='255,93,120';COL.wood='150,172,170';
   const FAM=D.families.filter(f=>f[0]!=='all');
   const MS={worst:'its worst rating',classical:'classical and AI attack',quantum:'quantum attack'};
   let W=0,H=0,mode='worst',hover=-1,focusFam='all',vis=true,running=false,t0=0,L=null,pulses=[],lastPulse=0;
@@ -536,7 +533,7 @@ FT=(()=>{
   const HEALTH={safe:{s:15,droop:0},watch:{s:14,droop:.18},weak:{s:12.5,droop:.45},risk:{s:11,droop:.85},broken:{s:10,droop:1.3},na:{s:0,droop:0}};
   const drawLeaf=(x,y,ang,size,c,a,dark)=>{cx.save();cx.translate(x,y);cx.rotate(ang);cx.globalAlpha=a;
     cx.fillStyle=`rgba(${c},${dark?.55:.88})`;cx.beginPath();cx.moveTo(0,0);cx.quadraticCurveTo(size*.5,-size*.46,size*1.25,0);cx.quadraticCurveTo(size*.5,size*.46,0,0);cx.fill();
-    cx.strokeStyle='rgba(0,0,0,.55)';cx.lineWidth=.9;cx.beginPath();cx.moveTo(1,0);cx.lineTo(size*1.05,0);cx.stroke();cx.restore();cx.globalAlpha=1};
+    cx.strokeStyle='rgba(5,11,13,.55)';cx.lineWidth=.9;cx.beginPath();cx.moveTo(1,0);cx.lineTo(size*1.05,0);cx.stroke();cx.restore();cx.globalAlpha=1};
   const draw=now=>{
     const t=moving()?(now-t0)/1000:99,tt=now/1000;
     cx.clearRect(0,0,W,H);if(!L)return;
@@ -549,8 +546,8 @@ FT=(()=>{
       stroke(f.pts,seg(t,.55+d,1.25+d),L.v?3.6:3,COL.wood,.55*a);
       f.leaves.forEach((l,j)=>{const st=stOf(l.a),dd=d+j*.08;stroke(l.pts,seg(t,1.05+dd,1.7+dd),1.5,COL[st]||COL.broken,.5*a)})});
     /* labels for trunk and families */
-    const lab=seg(t,.9,1.6);cx.font=`500 ${narrowT()?10.5:11.5}px Geologica,system-ui,sans-serif`;
-    L.fams.forEach(f=>{cx.globalAlpha=lab*dim(f);cx.fillStyle=`rgba(${COL.mute},.95)`;if(L.v){cx.textAlign='center';const w=cx.measureText(f.name).width;cx.fillStyle='rgba(15,15,15,.92)';cx.beginPath();cx.roundRect(f.x-w/2-7,f.y+7,w+14,19,9);cx.fill();cx.fillStyle=`rgba(${COL.mute},.95)`;cx.fillText(f.name,f.x,f.y+20)}else{cx.textAlign='left';cx.save();cx.translate(f.x-6,f.y-8);cx.fillText(f.name.replace('Classical public key','Public key').replace('Symmetric and hash','Symmetric'),-cx.measureText('Public key').width*0.6,0);cx.restore()}});
+    const lab=seg(t,.9,1.6);cx.font=`500 ${narrowT()?10.5:11.5}px "Instrument Sans",system-ui,sans-serif`;
+    L.fams.forEach(f=>{cx.globalAlpha=lab*dim(f);cx.fillStyle=`rgba(${COL.mute},.95)`;if(L.v){cx.textAlign='center';const w=cx.measureText(f.name).width;cx.fillStyle='rgba(13,24,27,.92)';cx.beginPath();cx.roundRect(f.x-w/2-7,f.y+7,w+14,19,9);cx.fill();cx.fillStyle=`rgba(${COL.mute},.95)`;cx.fillText(f.name,f.x,f.y+20)}else{cx.textAlign='left';cx.save();cx.translate(f.x-6,f.y-8);cx.fillText(f.name.replace('Classical public key','Public key').replace('Symmetric and hash','Symmetric'),-cx.measureText('Public key').width*0.6,0);cx.restore()}});
     cx.globalAlpha=1;
     /* leaves */
     cx.font=`500 ${narrowT()?10.5:11}px "IBM Plex Mono",ui-monospace,monospace`;
@@ -702,22 +699,22 @@ document.addEventListener('click',function(e){
 <style id="ktaki-tracker">
 .kt-in{max-width:1280px;padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}
 .hdr{border-bottom:0}.hrow{padding-block:44px 20px}
-.hdr h1{font-weight:200!important;font-size:clamp(38px,5.4vw,70px)!important;letter-spacing:-.035em;line-height:1.02}
-.lede{font-size:18px;color:#e0e0e0;margin-top:16px}
-.bhead h2,.changes h2{font-size:24px;font-weight:300;letter-spacing:-.02em}
-.latest h2{font-size:23px;font-weight:300;letter-spacing:-.02em;line-height:1.25}
+.hdr h1{font-family:Newsreader,Georgia,serif!important;font-weight:400!important;font-size:clamp(38px,5.4vw,70px)!important;letter-spacing:-.035em;line-height:1.02}
+.lede{font-size:18px;color:#d6dcd8;margin-top:16px}
+.bhead h2,.changes h2{font-family:Newsreader,Georgia,serif!important;font-size:27px;font-weight:400;letter-spacing:-.02em}
+.latest h2{font-family:Newsreader,Georgia,serif!important;font-size:26px;font-weight:400;letter-spacing:-.02em;line-height:1.25}
 .band{padding-block:72px}
-.band h2,#tour h2{font-size:clamp(28px,3.1vw,40px)!important;font-weight:300!important;letter-spacing:-.025em;line-height:1.12;margin-bottom:14px!important}
-.verdict{font-weight:200!important;font-size:clamp(34px,4.4vw,52px)}
+.band h2,#tour h2{font-size:clamp(32px,3.5vw,46px)!important;font-family:Newsreader,Georgia,serif!important;font-weight:400!important;letter-spacing:-.025em;line-height:1.12;margin-bottom:14px!important}
+.verdict{font-family:Newsreader,Georgia,serif!important;font-weight:400!important;font-size:clamp(34px,4.4vw,52px)}
 .nm{font-weight:500}
 .chip{border-radius:3px;font-weight:500}.badge,.tag{border-radius:3px}
-.filters button[aria-pressed=true],.seg label:has(input:checked),.pre button[aria-pressed=true],.fseg label:has(input:checked){background:var(--kt-red)!important;border-color:var(--kt-red)!important;color:#fff!important}
+.filters button[aria-pressed=true],.seg label:has(input:checked),.pre button[aria-pressed=true],.fseg label:has(input:checked){background:var(--kt-red)!important;border-color:var(--kt-red)!important;color:#0c0a06!important}
 .seg input{accent-color:#fff}
-.btns button.pri{background:var(--kt-red)!important;border-color:var(--kt-red)!important;color:#fff!important}
+.btns button.pri{background:var(--kt-red)!important;border-color:var(--kt-red)!important;color:#0c0a06!important}
 .btns button.pri:hover{background:var(--kt-red-dark)!important}
 .rb[aria-expanded=true]::before{background:var(--kt-red)}
 .ev .do,.ev section.hit{border-left:0;box-shadow:none;padding-left:0;margin-left:0}
-.ftn{background:#0a0a0a}
+.ftn{background:#081113}
 input[type=range]{accent-color:var(--kt-red)}
 .hz li.now i{background:#fff;border-color:#fff}
 .sweep{display:none}

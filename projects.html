@@ -13,10 +13,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@200..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261216j">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css?v=20261216r">
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -25,25 +24,29 @@
   <div class="hdr">
     <a class="brand" href="./">Khadija Taki</a>
     <nav aria-label="Main">
+      <a href="./#expertise">Expertise</a>
+      <a href="./#projects">Work</a>
       <a href="./#research">Research</a>
-      <a href="./#projects">Projects</a>
       <a href="./#talks">Talks</a>
       <a href="./#about">About</a>
-      <a href="./#contact">Contact</a>
+      <a href="Khadija_Taki_CV.pdf" target="_blank" rel="noopener">CV</a>
+      <a class="go" href="./#contact">Contact</a>
       <details class="menu"><summary>Menu</summary><div>
+        <a href="./#expertise">Expertise</a>
+        <a href="./#projects">Work</a>
         <a href="./#research">Research</a>
-        <a href="./#projects">Projects</a>
         <a href="./#talks">Talks</a>
         <a href="./#about">About</a>
+        <a href="Khadija_Taki_CV.pdf" target="_blank" rel="noopener">CV</a>
         <a href="./#contact">Contact</a>
       </div></details>
-      <a class="cv" href="Khadija_Taki_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="night case">
+  <img class="art" src="assets/art/lattice.webp" alt="" width="1400" height="1050">
   <div class="wrap" style="padding-bottom:64px">
     <p class="back"><a href="./#projects">Selected projects</a></p>
     <h1>More projects</h1>
@@ -79,6 +82,6 @@ document.addEventListener('click',function(e){
   if(n)goatcounter.count({path:n,title:a.textContent.trim().slice(0,80)||n,event:true});
 },true);
 </script>
-<script src="site.js?v=20261216j" defer></script>
+<script src="site.js?v=20261216r" defer></script>
 </body>
 </html>
