@@ -195,7 +195,7 @@ main>.wrap:last-child{padding-bottom:112px}
 .about p{font:400 clamp(22px,2.2vw,28px)/1.4 var(--serif);letter-spacing:-.01em;max-width:32em}
 .about p+p{margin-top:20px;color:var(--body)}
 .about strong{font-weight:500}
-.me{width:132px;height:132px;border-radius:50%;object-fit:cover;margin-top:24px}
+.me{width:200px;height:200px;border-radius:50%;object-fit:cover;margin-top:24px}
 
 /* contact + footer */
 .contact-band{background:var(--night);border-top:1px solid var(--night-line);color:var(--cream);margin-top:clamp(88px,9vw,128px);position:relative;overflow:hidden}
