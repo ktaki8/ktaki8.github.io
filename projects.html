@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="site.css?v=20261216u">
+<link rel="stylesheet" href="site.css?v=20261217b">
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -46,7 +46,7 @@
 
 <main id="main">
 <section class="night case">
-  <img class="art" src="assets/art/lattice.webp" alt="" width="1400" height="1050">
+  <div class="art skybox"><img src="assets/art/lattice.webp" alt="" width="1400" height="1050"><canvas class="move" data-art="lattice" data-x=".56" data-y=".5" data-ym=".44" aria-hidden="true"></canvas></div>
   <div class="wrap" style="padding-bottom:64px">
     <p class="back"><a href="./#projects">Selected projects</a></p>
     <h1>More projects</h1>
@@ -82,6 +82,7 @@ document.addEventListener('click',function(e){
   if(n)goatcounter.count({path:n,title:a.textContent.trim().slice(0,80)||n,event:true});
 },true);
 </script>
-<script src="site.js?v=20261216u" defer></script>
+<script src="art.js?v=1" defer></script>
+<script src="site.js?v=20261217b" defer></script>
 </body>
 </html>

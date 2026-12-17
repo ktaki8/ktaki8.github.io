@@ -47,4 +47,6 @@
     if(e.isIntersecting)play(it);else reset(it);
   });},{threshold:.2});
   items.forEach(function(it){it.v.style.transitionDelay=it.delay+'ms';io.observe(it.el);});
+  var mo=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting);});},{threshold:.25});
+  [].forEach.call(document.querySelectorAll('.mosca'),function(m){mo.observe(m);});
 })();

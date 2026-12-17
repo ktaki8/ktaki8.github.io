@@ -7,7 +7,7 @@
 <meta name="description" content="Threat intelligence and detection engineering framework for advanced attack surface mapping, with a focus on zero-click exploitation analysis structured under MITRE ATT&amp;CK.">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="site.css?v=20261216u">
+<link rel="stylesheet" href="site.css?v=20261217b">
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
 
 <main id="main">
 <section class="night case">
-  <img class="art" src="assets/art/waves.webp" alt="" width="1400" height="1050">
+  <div class="art skybox"><img src="assets/art/waves.webp" alt="" width="1400" height="1050"><canvas class="move" data-art="waves" data-x=".56" data-y=".5" data-ym=".44" aria-hidden="true"></canvas></div>
   <div class="wrap">
     <p class="back"><a href="projects.html">More projects</a></p>
     <h1>SILENTFALL</h1>
@@ -83,6 +83,7 @@ document.addEventListener('click',function(e){
   if(n)goatcounter.count({path:n,title:a.textContent.trim().slice(0,80)||n,event:true});
 },true);
 </script>
-<script src="site.js?v=20261216u" defer></script>
+<script src="art.js?v=1" defer></script>
+<script src="site.js?v=20261217b" defer></script>
 </body>
 </html>
