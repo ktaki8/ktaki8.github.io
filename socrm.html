@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="site.css?v=20261217g">
+<link rel="stylesheet" href="site.css?v=20261217i">
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -56,14 +56,14 @@
   </div>
 </section>
 <div class="wrap">
-<section class="row"><h2>Overview</h2><div><p class="prose">As NASA's Artemis II mission deploys the Orion Optical Communications System (O2O) to demonstrate laser-based data links from the Moon, the cybersecurity community faces a critical question: <strong>what new threat surfaces emerge when we shift from radio frequency to optical communications in space?</strong></p>
+<section class="row"><h2>Overview</h2><div><p class="prose">In April 2026, NASA's Artemis II mission used the Orion Optical Communications System (O2O) to send data to Earth over laser links on its flight around the Moon. That raises a question for the cybersecurity community: <strong>what new threat surfaces emerge when we shift from radio frequency to optical communications in space?</strong></p>
 <p class="prose">SOCRM addresses this by providing a configurable risk assessment engine that maps <strong>10 threat categories</strong> across mission parameters, communication architectures, and operational environments, producing quantified risk scores with <strong>NIST SP 800-53 control mappings</strong> and <strong>MITRE ATLAS alignment</strong>.</p></div></section>
 
 <section class="row tour" id="tour"><h2>12-second tour</h2><div><video aria-label="12-second silent tour of SOCRM" controls="" muted="" playsinline="" poster="/assets/tours/socrm.jpg?v=13" preload="none"><source src="/assets/tours/socrm.mp4?v=13" type="video/mp4"/><a href="/assets/tours/socrm.mp4?v=13">Download the tour video</a></video></div></section>
 
-<section class="row"><h2>Key findings</h2><div><div class="figs"><div><b>−70%</b><span>Interception risk reduction with optical vs RF architectures</span></div><div><b>−55%</b><span>Jamming exposure reduction with optical communications</span></div><div><b>+45%</b><span>New attack surface from precision pointing (PAT) system disruption</span></div><div><b>10</b><span>Threat categories modeled with NIST SP 800-53 control mappings</span></div></div></div></section>
+<section class="row"><h2>Model estimates</h2><div><p class="prose">These scores come from my risk model. They are estimates, not measurements, and changes are in percentage points.</p><div class="figs"><div><b>−70 pts</b><span>Estimated change in interception risk, optical compared with RF</span></div><div><b>−55 pts</b><span>Estimated change in jamming risk, optical compared with RF</span></div><div><b>+45 pts</b><span>Estimated change in terminal misalignment risk, optical compared with RF</span></div><div><b>10</b><span>Threat categories modeled with NIST SP 800-53 control mappings</span></div></div></div></section>
 
-<section class="row"><h2>Threat matrix</h2><div><div class="tablewrap"><table>
+<section class="row"><h2>Threat matrix</h2><div><p class="prose">Model estimates of risk for each threat. Delta is the change in percentage points.</p><div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Threat Vector</th>
@@ -95,7 +95,7 @@
 <section class="row"><h2>Standards and frameworks</h2><div><ul class="stack"><li>NIST SP 800-53 Rev. 5</li><li>MITRE ATLAS</li><li>NIST CSF 2.0</li><li>Space Policy Directive 5</li><li>CCSDS</li></ul>
 <p class="prose">Every threat vector maps to specific NIST SP 800-53 security controls and MITRE ATLAS adversarial ML tactics. The framework identifies governance gaps in SPD-5 and CCSDS standards for optical link security, producing actionable mitigation recommendations for each threat category.</p></div></section>
 
-<section class="row"><h2>Context</h2><div><p class="prose">NASA's Artemis II mission carries the O2O laser communications payload, developed by MIT Lincoln Laboratory and NASA Goddard, capable of transmitting data at 260 Mbps via infrared laser links to ground terminals at White Sands, NM and Table Mountain, CA. This builds on the LLCD (2013), LCRD (2021), TBIRD (2022), and ILLUMA-T (2023) demonstrations.</p>
+<section class="row"><h2>Context</h2><div><p class="prose">NASA's Artemis II mission carried the O2O laser communications payload, developed by MIT Lincoln Laboratory and NASA Goddard, capable of transmitting data at 260 Mbps via infrared laser links to ground terminals at White Sands, NM and Table Mountain, CA. This builds on the LLCD (2013), LCRD (2021), TBIRD (2022), and ILLUMA-T (2023) demonstrations.</p>
 <p class="prose">Optical communications offer significant security advantages over RF: near-zero interception surface due to sub-arcsecond beam divergence, low probability of detection, and inherent resistance to broadband jamming. However, they also introduce new threat vectors including precision pointing disruption, atmospheric denial-of-service, concentrated ground terminal targeting, and novel supply chain risks in specialized optical components.</p></div></section>
 <div class="next"><a class="link quiet" href="projects.html">More projects</a><a class="link" href="deepsight.html">Next: DeepSight</a></div>
 </div>

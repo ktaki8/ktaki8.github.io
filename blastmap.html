@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="site.css?v=20261217g">
+<link rel="stylesheet" href="site.css?v=20261217i">
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -52,7 +52,7 @@
     <p class="subtitle">An identity-centric threat mapping framework for cloud AI infrastructure, mapping MITRE ATLAS attack tactics to machine identity over-privilege in AWS environments.</p>
     <p class="topics">Cloud Security, AI Infrastructure, Threat Modeling, MITRE ATLAS, AWS</p>
     
-    <dl class="facts"><div><dt>Status</dt><dd>Active Research</dd></div><div><dt>Venue</dt><dd>CMU Scholar Showcase '26</dd></div><div><dt>Environment</dt><dd>AWS Cloud / IAM</dd></div><div><dt>Framework</dt><dd>MITRE ATLAS</dd></div></dl>
+    <dl class="facts"><div><dt>Status</dt><dd>Preprint, 2026</dd></div><div><dt>Venue</dt><dd>CMU Scholar Showcase '26</dd></div><div><dt>Environment</dt><dd>AWS Cloud / IAM</dd></div><div><dt>Framework</dt><dd>MITRE ATLAS</dd></div></dl>
   </div>
 </section>
 <div class="wrap">
@@ -60,14 +60,20 @@
 <p class="prose">The framework systematically maps MITRE ATLAS adversarial ML tactics to specific IAM misconfiguration patterns, enabling security teams to <strong>prioritize identity remediation based on realistic attack paths</strong> rather than theoretical vulnerability scores.</p>
 <p class="quote">"Most cloud AI security frameworks focus on model protection. BlastMap focuses on what attackers actually target first: the identity layer that gives them access to everything else."</p></div></section>
 
+<section class="row" id="evaluation"><h2>Results</h2><div><p class="prose">I scored one cloud AI identity twice: first with far more access than it needed, then with only the access it needed.</p>
+<div class="figs"><div><b>83.1%</b><span>less measured exposure after the extra access was removed</span></div><div><b class="stat">59 to 10</b><span>change in the score, out of 64, across eight exposure dimensions</span></div></div>
+<p class="prose"><strong>How steady it is.</strong> In a 10,000-draw sensitivity analysis, the reduction stayed between 80% and 86%.</p>
+<p class="prose"><strong>Limits.</strong> The score measures what a policy allows. It does not show that fewer attacks would succeed.</p>
+<div class="cta"><a class="btn btn-fill" href="https://doi.org/10.5281/zenodo.22840236" target="_blank" rel="noopener">Read the paper</a></div></div></section>
+
 <section class="row tour" id="tour"><h2>12-second tour</h2><div><video aria-label="12-second silent tour of BlastMap" controls="" muted="" playsinline="" poster="/assets/tours/blastmap.jpg?v=13" preload="none"><source src="/assets/tours/blastmap.mp4?v=13" type="video/mp4"/><a href="/assets/tours/blastmap.mp4?v=13">Download the tour video</a></video></div></section>
 
-<section class="row"><h2>Research phases</h2><div><ol class="items steps"><li><span class="n">1</span><div><h3>Attack Surface Enumeration</h3><p>Catalogued MITRE ATLAS tactics relevant to cloud-hosted AI pipelines, training data poisoning, model inversion, supply chain attacks, and mapped each to corresponding AWS IAM primitives (roles, policies, SCPs).</p></div></li><li><span class="n">2</span><div><h3>Over-Privilege Pattern Analysis</h3><p>Analyzed common IAM over-privilege patterns in ML environments: wildcard S3 permissions on SageMaker roles, cross-account trust misconfigurations, and excessive Lambda execution permissions.</p></div></li><li><span class="n">3</span><div><h3>Blast Radius Scoring</h3><p>Developed a scoring methodology combining CVSS-like severity with lateral movement potential, quantifying how far an attacker can move from a single compromised machine identity.</p></div></li><li><span class="n">4</span><div><h3>Regulatory Compliance Mapping</h3><p>Cross-referenced remediation recommendations with NIST 800-53 control families, SOC 2 Trust Services Criteria, and EU AI Act requirements for high-risk AI systems.</p></div></li></ol></div></section>
+<section class="row"><h2>Research phases</h2><div><ol class="items steps"><li><span class="n">1</span><div><h3>Attack Surface Enumeration</h3><p>Catalogued MITRE ATLAS tactics relevant to cloud-hosted AI pipelines, training data poisoning, model inversion, supply chain attacks, and mapped each to corresponding AWS IAM primitives (roles, policies, SCPs).</p></div></li><li><span class="n">2</span><div><h3>Over-Privilege Pattern Analysis</h3><p>Analyzed common IAM over-privilege patterns in ML environments: wildcard S3 permissions on SageMaker roles, cross-account trust misconfigurations, and excessive Lambda execution permissions.</p></div></li><li><span class="n">3</span><div><h3>Blast Radius Scoring</h3><p>Built a score from 0 to 64 across eight exposure dimensions, estimating how far an attacker could get from a single compromised machine identity.</p></div></li><li><span class="n">4</span><div><h3>Regulatory Compliance Mapping</h3><p>Cross-referenced remediation recommendations with NIST 800-53 control families, SOC 2 Trust Services Criteria, and EU AI Act requirements for high-risk AI systems.</p></div></li></ol></div></section>
 
 <section class="row"><h2>Compliance coverage</h2><div><div class="items cols"><div><h3>NIST 800-53</h3><p>AC, IA, SC families</p></div>
 <div><h3>SOC 2</h3><p>CC6, CC7 criteria</p></div>
 <div><h3>EU AI Act</h3><p>High-risk systems</p></div>
-<div><h3>MITRE ATLAS</h3><p>Full tactic coverage</p></div></div></div></section>
+<div><h3>MITRE ATLAS</h3><p>Mapped to high-scoring permissions</p></div></div></div></section>
 
 <section class="row"><h2>Tools</h2><div><ul class="stack"><li>AWS IAM</li><li>MITRE ATLAS</li><li>AWS SageMaker</li><li>Python</li><li>AWS Policy Sim</li><li>NIST 800-53</li></ul></div></section>
 <div class="next"><a class="link quiet" href="./#expertise">The one idea</a><a class="link" href="./#proof">Next question: will the proof still hold?</a></div>

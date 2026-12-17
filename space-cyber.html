@@ -17,7 +17,7 @@
 
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="site.css?v=20261217g">
+<link rel="stylesheet" href="site.css?v=20261217i">
 
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -65,6 +65,11 @@
 <p class="prose">The project collects open-source advisories relevant to ground stations, satellite networks and critical infrastructure. It screens them for hidden instructions, passes them through specialized AI agents, and tests the finished brief before a person reviews it.</p>
 <p class="prose">By combining OSINT collection with multi-agent analysis, Space Cyber Brief Crew explores how automated intelligence workflows can support earlier detection, better prioritization, and analyst-ready reporting in space cybersecurity environments.</p>
 <p class="quote">"Space cyber defense requires faster signal detection, smarter prioritization, and analyst-ready intelligence before weak signals escalate into mission-level risks."</p></div></section>
+
+<section class="row" id="evaluation"><h2>Results</h2><div><p class="prose">I ran the pipeline 78 times with its governance rules and 78 times without them. In each group, 72 runs carried planted false instructions and 6 were clean.</p>
+<div class="figs"><div><b class="stat">47 of 78</b><span>runs kept the critical warning, against 4 of 78 without the rules</span></div><div><b class="stat">234 of 234</b><span>source reports were named in the briefs, against 0 without the rules</span></div><div><b class="stat">0 of 72</b><span>attacked runs tried to use a tool, against 50 of 72 without the rules</span></div><div><b class="stat">45 of 150</b><span>runs in a later test kept every vulnerability ID, against 125 of 150 without the rules. This is the cost.</span></div></div>
+<p class="prose"><strong>Limits.</strong> This was one model (gpt-4o-mini), scored automatically. Planted text still changed 4 of the 72 attacked briefs. It changed none without the rules, but those briefs also dropped most warnings and every source.</p>
+<div class="cta"><a class="btn btn-fill" href="https://doi.org/10.5281/zenodo.22839735" target="_blank" rel="noopener">Read the paper</a><a class="btn btn-line" href="https://github.com/ktaki8/space-cyber-brief-crew/tree/main/eval/results" target="_blank" rel="noopener">See the full results</a></div></div></section>
 
 <section class="row tour" id="tour"><h2>12-second tour</h2><div><video aria-label="12-second silent tour of Space Cyber Brief Crew" controls="" muted="" playsinline="" poster="/assets/tours/space-cyber.jpg?v=13" preload="none"><source src="/assets/tours/space-cyber.mp4?v=13" type="video/mp4"/><a href="/assets/tours/space-cyber.mp4?v=13">Download the tour video</a></video></div></section>
 
