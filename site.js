@@ -14,13 +14,13 @@
   }
   if(tick){tick();if(menu)menu.addEventListener('toggle',tick);}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-  var items=[].map.call(document.querySelectorAll('.stat,.facts.big dd,.figs b,.facts-light b'),function(el){
+  var items=[].map.call(document.querySelectorAll('.stat,.run b,.facts.big dd,.figs b,.facts-light b'),function(el){
     var text=el.textContent.trim(),parts=text.split(/(\d[\d,]*(?:\.\d+)?)/);
     var sr=document.createElement('span'),v=document.createElement('span');
     sr.className='sr';sr.textContent=text;v.className='v';v.setAttribute('aria-hidden','true');v.textContent=text;
     el.textContent='';el.appendChild(sr);el.appendChild(v);el.classList.add('num');
     var group=[].slice.call(el.parentElement.parentElement.children);
-    var first=el.classList.contains('stat');
+    var first=el.matches('.stat,.run b');
     return {first:first,el:el,v:v,text:text,parts:parts,delay:Math.max(0,group.indexOf(el.parentElement))*110,raf:0};
   });
   function at(it,k){
