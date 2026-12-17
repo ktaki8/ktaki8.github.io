@@ -146,6 +146,7 @@ a.tag:hover{background:var(--bg3);border-color:var(--accent)}
 <style>
 /* Survival tree: the tree unfolds from the trunk to one leaf per algorithm; a leaf's health shows its rating. */
 .fband{padding-top:20px}
+.tracker-guide{margin-bottom:12px;color:var(--mute)}
 .ftn{position:relative;height:300px;border:1px solid var(--line);border-radius:12px;background:radial-gradient(120% 90% at 50% 105%,var(--bg3) 0%,var(--bg2) 45%,var(--bg) 100%);overflow:hidden}
 .ftn canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #fcv{cursor:pointer}
@@ -161,6 +162,7 @@ a.tag:hover{background:var(--bg3);border-color:var(--accent)}
 @media (max-width:760px){.ftn{height:440px}.ftop{flex-direction:column-reverse;align-items:stretch;gap:6px}.fstat{font-size:12px}}
 </style>
 <div class="wrap fband">
+  <p class="tracker-guide">Explore the interactive tree, compare algorithms in the <a href="#board">status matrix</a>, and select a row to open its detailed assessment.</p>
   <div class="ftn" id="ftn">
     <canvas id="fcv" role="img" aria-label="Survival tree"></canvas>
     <div class="ftop">
