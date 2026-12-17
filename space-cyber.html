@@ -17,7 +17,7 @@
 
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="site.css?v=20261217e">
+<link rel="stylesheet" href="site.css?v=20261217g">
 
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -52,7 +52,7 @@
 <section class="night case">
   <div class="art skybox"><img src="assets/art/orbits.webp" alt="" width="1400" height="1050"><canvas class="sky" data-x=".58" data-y=".51" data-r=".275" aria-hidden="true"></canvas></div>
   <div class="wrap">
-    <p class="back"><a href="./#projects">Selected projects</a></p>
+    <p class="back ans"><a href="./#reads">Can we trust what it reads?</a></p>
     <h1>Space Cyber Brief Crew</h1>
     <p class="subtitle">A governed multi-agent pipeline that turns space and critical infrastructure advisories into a structured daily brief, then checks whether the agents followed their rules.</p>
     <p class="topics">AI Agents, Threat Intelligence, OSINT, Space Security</p>
@@ -61,12 +61,12 @@
   </div>
 </section>
 <div class="wrap">
-<section class="row"><h2>Overview</h2><div><p class="prose">Space Cyber Brief Crew is an AI-driven threat intelligence pipeline designed to detect emerging cyber risks targeting satellite infrastructure and related communications systems.</p>
+<section class="row"><h2>Overview</h2><div><p class="prose oneidea">One application of one idea: a system should never be the only proof that it can be trusted.</p><p class="prose">Space Cyber Brief Crew is an AI-driven threat intelligence pipeline designed to detect emerging cyber risks targeting satellite infrastructure and related communications systems.</p>
 <p class="prose">The project collects open-source advisories relevant to ground stations, satellite networks and critical infrastructure. It screens them for hidden instructions, passes them through specialized AI agents, and tests the finished brief before a person reviews it.</p>
 <p class="prose">By combining OSINT collection with multi-agent analysis, Space Cyber Brief Crew explores how automated intelligence workflows can support earlier detection, better prioritization, and analyst-ready reporting in space cybersecurity environments.</p>
 <p class="quote">"Space cyber defense requires faster signal detection, smarter prioritization, and analyst-ready intelligence before weak signals escalate into mission-level risks."</p></div></section>
 
-<section class="row tour" id="tour"><h2>12-second tour</h2><div><video aria-label="12-second silent tour of Space Cyber Brief Crew" controls="" muted="" playsinline="" poster="/assets/tours/space-cyber.jpg?v=12" preload="none"><source src="/assets/tours/space-cyber.mp4?v=12" type="video/mp4"/><a href="/assets/tours/space-cyber.mp4?v=12">Download the tour video</a></video></div></section>
+<section class="row tour" id="tour"><h2>12-second tour</h2><div><video aria-label="12-second silent tour of Space Cyber Brief Crew" controls="" muted="" playsinline="" poster="/assets/tours/space-cyber.jpg?v=13" preload="none"><source src="/assets/tours/space-cyber.mp4?v=13" type="video/mp4"/><a href="/assets/tours/space-cyber.mp4?v=13">Download the tour video</a></video></div></section>
 
 <section class="row" id="architecture"><h2>System architecture</h2><div><ol class="flow"><li><h3>Source sanitizer</h3><p>Takes advisories from a folder the operator chooses, and quarantines hidden or injected instructions before any model reads them.</p></li><li><h3>Collector agent</h3><p>Reads each document and extracts the file, title, date, affected systems and a summary. It is the only agent with a tool: a read-only file reader.</p></li><li><h3>Analyst agent</h3><p>Assigns sector, threat type, severity, confidence and MITRE ATT&amp;CK or ATLAS mappings. It has no tools.</p></li><li><h3>Writer agent</h3><p>Writes the brief: what happened, why it matters and what to watch. It has no tools.</p></li><li><h3>Automated audit</h3><p>Flags invented IDs, missing sources and missing markings in the finished brief.</p></li><li><h3>Human review</h3><p>A person reads the brief and the audit results before anyone relies on it.</p></li></ol></div></section>
 
@@ -114,7 +114,7 @@
 <button class="btn btn-secondary" onclick="clearBrief()" type="button">Clear</button>
 <div class="demo-output hidden" id="demo-output"></div>
 </div></div></section>
-<div class="next"><a class="link quiet" href="./#projects">Selected projects</a><a class="link" href="blastmap.html">Next: BlastMap</a></div>
+<div class="next"><a class="link quiet" href="./#expertise">The one idea</a><a class="link" href="./#may">Next question: can we trust what it is allowed to do?</a></div>
 </div>
 </main>
 
@@ -270,6 +270,6 @@ document.addEventListener('click',function(e){
 },true);
 </script>
 <script src="sky.js?v=1" defer></script>
-<script src="site.js?v=20261217e" defer></script>
+<script src="site.js?v=20261217g" defer></script>
 </body>
 </html>

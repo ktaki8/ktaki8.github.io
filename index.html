@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="site.css?v=20261217e">
+<link rel="stylesheet" href="site.css?v=20261217g">
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -48,7 +48,7 @@
 <section class="night home" id="top">
   <div class="wrap open">
     <div class="o1">
-      <p class="role"><span>Graduate student at Carnegie Mellon University,</span> <span>AI security and policy researcher, <span class="nb">emerging tech enthusiast</span></span></p>
+      <p class="role"><span>Graduate student at Carnegie Mellon University,</span> <span>AI security and policy researcher</span></p>
       <h1>Can we trust the systems we hand decisions to?</h1>
     </div>
     <figure class="runs">
@@ -80,7 +80,7 @@
 
 <section id="expertise" aria-labelledby="expertise-h">
   <div class="wrap">
-    <div class="sec-head idea"><h2 id="expertise-h">One idea, tested four ways</h2><p>A system should never be the only proof that it can be trusted. Everything I build or write asks where that proof breaks, and what an independent check should look like.</p></div>
+    <div class="sec-head idea"><h2 id="expertise-h">One idea: a system should never be the only proof that it can be trusted.</h2><p>I apply it to four questions about AI agents and autonomous systems. Each main project finds where trust breaks, then tests what an independent check should look like.</p></div>
     <ol class="path"><li><a href="#reads"><h3>Can we trust what it reads?</h3><p>Space Cyber Brief Crew, OrbitalWatch</p></a></li><li><a href="#may"><h3>Can we trust what it is allowed to do?</h3><p>Agent Clearance, BlastMap</p></a></li><li><a href="#proof"><h3>Will the proof still hold?</h3><p>Quantum Risk and the Governance Gap, Algorithm Survival Tracker</p></a></li><li><a href="#fails"><h3>Who takes over when trust fails?</h3><p>Programmable Authority</p></a></li></ol>
   </div>
 </section>
@@ -91,7 +91,7 @@
     <div class="works">
       <article class="w">
         <a class="pic" href="space-cyber.html" tabindex="-1" aria-hidden="true"><div class="skybox"><img src="assets/art/orbits.webp" alt="" width="1400" height="1050" loading="lazy"><canvas class="sky" data-y=".5" data-r=".31" aria-hidden="true"></canvas></div></a>
-        <div class="tx"><h4>Space Cyber Brief Crew</h4><p class="stat">47 of 78</p><p class="res">runs kept the critical warning under attack when governance rules were in place. Without them, 4 of 78 did.</p><p class="de">An AI agent pipeline that turns space and infrastructure advisories into a daily brief, then checks whether the agents followed their rules. Across 1,154 scored runs, I also found a cost: governed briefs were less likely to keep every vulnerability ID.</p>
+        <div class="tx"><h4>Space Cyber Brief Crew</h4><p class="stat">234 of 234</p><p class="res">source reports were named in the briefs under attack, so a person can check them. Without the rules, 0 of 234 were.</p><p class="de">Three AI agents turn space and infrastructure advisories into a daily brief, and separate code checks it. The rules have a cost: governed briefs kept every vulnerability ID in 45 of 150 runs, against 125 of 150 without them.</p>
           <div class="acts"><a class="link" href="space-cyber.html">Read more</a><a class="link quiet" href="tours/space-cyber.html">Watch the tour</a></div></div>
       </article>
     </div>
@@ -126,7 +126,7 @@
     <div class="works">
       <article class="w flip">
         <a class="pic" href="https://github.com/ktaki8/programmable-authority" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="skybox"><img loading="lazy" src="assets/art/handoff.webp" alt="" width="1400" height="1050"><canvas class="move" data-art="handoff" data-x=".5" data-y=".5" data-ym=".5" aria-hidden="true"></canvas></div><span class="tags"><b class="h1">What the sensor says</b><b class="h2">What is true</b><b class="h3">AI in control</b><b class="h4">Backup, then a person</b></span></a>
-        <div class="tx"><h4>Programmable Authority</h4><p class="stat">97%</p><p class="res">of simulated runs survived a drifting sensor that broke every run without this design. A standard safety guard reading the same sensor failed every time too.</p><p class="de">As evidence builds that a sensor is lying, control moves in stages from the AI to a verified backup, then to a person. It has a limit: it can fail if the independent signal it checks against is corrupted too. Working paper, 2026.</p>
+        <div class="tx"><h4>Programmable Authority</h4><p class="stat">97%</p><p class="res">of simulated runs survived a drifting sensor that broke every run without this design. A standard safety guard reading the same sensor failed every time too.</p><p class="de">As evidence builds that a sensor is lying, control moves in stages from the AI to a verified backup, then to a person. The cost is false alarms: it also asked for a person in 93% of runs where nothing was wrong. It can still fail if its independent signal is corrupted too.</p>
           <div class="acts"><a class="link" href="https://github.com/ktaki8/programmable-authority" target="_blank" rel="noopener">See the code</a></div></div>
       </article>
     </div>
@@ -136,7 +136,7 @@
 
 <section id="research" aria-labelledby="research-h">
   <div class="wrap row">
-    <div class="side"><h2 id="research-h">Research and publications</h2><p>Papers, preprints and policy writing on AI security, autonomous systems and critical infrastructure. Each preprint has a permanent DOI.</p></div>
+    <div class="side"><h2 id="research-h">Research and publications</h2><p>Papers, preprints and policy writing. The ones behind the idea show the question they answer, and each preprint has a permanent DOI.</p></div>
     <div class="pubs">
 <p class="pub-group">Peer-reviewed</p>
 <article class="pub">
@@ -149,38 +149,38 @@
 <article class="pub">
 <div><p class="kind">Preprint, Zenodo, 2026</p>
 <h3>Governing the Intelligence Loop: Architectural Mitigations for Epistemic Fragility in Autonomous Space-Cyber Threat Analysis</h3>
-<p><em>Taki, K.</em> Governance protocols for a multi-agent intelligence pipeline, tested in controlled comparisons against prompt injection and fabrication.</p></div>
+<p class="ans"><a href="#reads">Can we trust what it reads?</a></p></div>
 <a class="link" href="https://doi.org/10.5281/zenodo.22839735" rel="noopener" target="_blank">DOI</a>
 </article>
 <article class="pub">
 <div><p class="kind">Preprint, Zenodo, 2026</p>
 <h3>Quantum Risk and the Governance Gap: A Threat-Informed Prioritization Framework for Critical Infrastructure and Space Systems</h3>
-<p><em>Taki, K.</em> Faculty-reviewed. Introduces the Quantum Migration Priority Score, extending Mosca's inequality, applied to water-utility SCADA and satellite constellations.</p></div>
+<p class="ans"><a href="#proof">Will the proof still hold?</a></p></div>
 <a class="link" href="https://doi.org/10.5281/zenodo.22839785" rel="noopener" target="_blank">DOI</a>
 </article>
 <article class="pub">
 <div><p class="kind">Preprint, Zenodo, 2026</p>
 <h3>BlastMap: A Policy-Level Score for How Machine Identity Over-Privilege Amplifies Cloud AI Attack Vectors</h3>
-<p><em>Taki, K.</em> A reproducible 0 to 64 exposure score for AWS IAM policies, mapped to MITRE ATT&amp;CK and ATLAS. Presented at the CMU Scholar to Scholar Showcase.</p></div>
+<p class="ans"><a href="#may">Can we trust what it is allowed to do?</a></p></div>
 <a class="link" href="https://doi.org/10.5281/zenodo.22840236" rel="noopener" target="_blank">DOI</a>
 </article>
 <p class="pub-group">In progress and policy writing</p>
 <article class="pub">
 <div><p class="kind">Master's thesis, 2026–27</p>
 <h3>OrbitalWatch: Detecting Adversarial Satellite Behavior from Public Orbital Data</h3>
-<p><em>Taki, K.</em> An open-source anomaly detection tool that flags potentially adversarial satellite maneuvers from public two-line element data. Completion Spring 2027.</p></div>
+<p class="ans"><a href="#reads">Can we trust what it reads?</a></p></div>
 <span class="none">Spring 2027</span>
 </article>
 <article class="pub">
 <div><p class="kind">Working paper, 2026</p>
 <h3>Programmable Authority: Governing Autonomous Systems When They Can No Longer Trust Their Sensors</h3>
-<p><em>Taki, K.</em> Working paper on who holds authority when an autonomous system's inputs can no longer be trusted.</p></div>
+<p class="ans"><a href="#fails">Who takes over when trust fails?</a></p></div>
 <span class="none">Draft</span>
 </article>
 <article class="pub">
 <div><p class="kind">Policy brief, May 2026</p>
 <h3>Recognition Is Not Reasoning: The Mythos AI Problem No One Is Governing</h3>
-<p><em>Taki, K.</em> Argues that calling AI vulnerability finds "discovery" conflates pattern recognition with reasoning, and that the resulting governance gap matters more than the exploit itself.</p></div>
+</div>
 <a class="link" href="mythos-brief.html">Read</a>
 </article>
 </div>
@@ -260,6 +260,6 @@ document.addEventListener('click',function(e){
 </script>
 <script src="sky.js?v=1" defer></script>
 <script src="art.js?v=2" defer></script>
-<script src="site.js?v=20261217e" defer></script>
+<script src="site.js?v=20261217g" defer></script>
 </body>
 </html>

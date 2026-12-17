@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="site.css?v=20261217e">
+<link rel="stylesheet" href="site.css?v=20261217g">
 <script data-goatcounter="https://ktaki8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -47,7 +47,7 @@
 <section class="night case">
   <div class="art skybox"><img src="assets/art/blast.webp" alt="" width="1400" height="1050"><canvas class="move" data-art="blast" data-x=".56" data-y=".5" data-ym=".44" aria-hidden="true"></canvas></div>
   <div class="wrap">
-    <p class="back"><a href="./#projects">Selected projects</a></p>
+    <p class="back ans"><a href="./#may">Can we trust what it is allowed to do?</a></p>
     <h1>BlastMap</h1>
     <p class="subtitle">An identity-centric threat mapping framework for cloud AI infrastructure, mapping MITRE ATLAS attack tactics to machine identity over-privilege in AWS environments.</p>
     <p class="topics">Cloud Security, AI Infrastructure, Threat Modeling, MITRE ATLAS, AWS</p>
@@ -56,11 +56,11 @@
   </div>
 </section>
 <div class="wrap">
-<section class="row"><h2>Overview</h2><div><p class="prose">BlastMap addresses a growing blind spot in cloud AI security: <strong>machine identities</strong>. IAM roles, service accounts, and instance profiles are consistently over-privileged in AWS environments hosting AI workloads, creating a wide blast radius when compromised.</p>
+<section class="row"><h2>Overview</h2><div><p class="prose oneidea">One application of one idea: a system should never be the only proof that it can be trusted.</p><p class="prose">BlastMap addresses a growing blind spot in cloud AI security: <strong>machine identities</strong>. IAM roles, service accounts, and instance profiles are consistently over-privileged in AWS environments hosting AI workloads, creating a wide blast radius when compromised.</p>
 <p class="prose">The framework systematically maps MITRE ATLAS adversarial ML tactics to specific IAM misconfiguration patterns, enabling security teams to <strong>prioritize identity remediation based on realistic attack paths</strong> rather than theoretical vulnerability scores.</p>
 <p class="quote">"Most cloud AI security frameworks focus on model protection. BlastMap focuses on what attackers actually target first: the identity layer that gives them access to everything else."</p></div></section>
 
-<section class="row tour" id="tour"><h2>12-second tour</h2><div><video aria-label="12-second silent tour of BlastMap" controls="" muted="" playsinline="" poster="/assets/tours/blastmap.jpg?v=12" preload="none"><source src="/assets/tours/blastmap.mp4?v=12" type="video/mp4"/><a href="/assets/tours/blastmap.mp4?v=12">Download the tour video</a></video></div></section>
+<section class="row tour" id="tour"><h2>12-second tour</h2><div><video aria-label="12-second silent tour of BlastMap" controls="" muted="" playsinline="" poster="/assets/tours/blastmap.jpg?v=13" preload="none"><source src="/assets/tours/blastmap.mp4?v=13" type="video/mp4"/><a href="/assets/tours/blastmap.mp4?v=13">Download the tour video</a></video></div></section>
 
 <section class="row"><h2>Research phases</h2><div><ol class="items steps"><li><span class="n">1</span><div><h3>Attack Surface Enumeration</h3><p>Catalogued MITRE ATLAS tactics relevant to cloud-hosted AI pipelines, training data poisoning, model inversion, supply chain attacks, and mapped each to corresponding AWS IAM primitives (roles, policies, SCPs).</p></div></li><li><span class="n">2</span><div><h3>Over-Privilege Pattern Analysis</h3><p>Analyzed common IAM over-privilege patterns in ML environments: wildcard S3 permissions on SageMaker roles, cross-account trust misconfigurations, and excessive Lambda execution permissions.</p></div></li><li><span class="n">3</span><div><h3>Blast Radius Scoring</h3><p>Developed a scoring methodology combining CVSS-like severity with lateral movement potential, quantifying how far an attacker can move from a single compromised machine identity.</p></div></li><li><span class="n">4</span><div><h3>Regulatory Compliance Mapping</h3><p>Cross-referenced remediation recommendations with NIST 800-53 control families, SOC 2 Trust Services Criteria, and EU AI Act requirements for high-risk AI systems.</p></div></li></ol></div></section>
 
@@ -70,7 +70,7 @@
 <div><h3>MITRE ATLAS</h3><p>Full tactic coverage</p></div></div></div></section>
 
 <section class="row"><h2>Tools</h2><div><ul class="stack"><li>AWS IAM</li><li>MITRE ATLAS</li><li>AWS SageMaker</li><li>Python</li><li>AWS Policy Sim</li><li>NIST 800-53</li></ul></div></section>
-<div class="next"><a class="link quiet" href="./#projects">Selected projects</a><a class="link" href="space-cyber.html">Next: Space Cyber Brief Crew</a></div>
+<div class="next"><a class="link quiet" href="./#expertise">The one idea</a><a class="link" href="./#proof">Next question: will the proof still hold?</a></div>
 </div>
 </main>
 
@@ -93,6 +93,6 @@ document.addEventListener('click',function(e){
 },true);
 </script>
 <script src="art.js?v=2" defer></script>
-<script src="site.js?v=20261217e" defer></script>
+<script src="site.js?v=20261217g" defer></script>
 </body>
 </html>

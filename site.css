@@ -144,7 +144,10 @@ main>.wrap:last-child{padding-bottom:112px}
 .all{margin-top:32px}
 
 /* one idea: a line that runs through four questions */
-.idea p{max-width:38em;font-size:20px;line-height:1.5;color:var(--body)}
+.idea h2{max-width:17em;font-size:clamp(38px,4.6vw,66px);line-height:1.04}
+.ans a{color:var(--amber)!important}.ans a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.prose.oneidea{color:var(--ink);font-weight:500;margin-bottom:18px}
+.idea p{margin-top:24px;max-width:38em;font-size:20px;line-height:1.5;color:var(--body)}
 .path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;padding-top:34px}
 .path::before{content:'';position:absolute;left:0;right:0;top:5px;height:1px;background:linear-gradient(90deg,var(--glow),var(--glow) 72%,var(--amber))}
 .path::after{content:'';position:absolute;top:2px;left:0;width:64px;height:7px;background:linear-gradient(90deg,transparent,#eafffd);border-radius:0 4px 4px 0;animation:along 7s linear infinite}
@@ -380,7 +383,9 @@ sup{font-size:.68em;color:var(--teal);font-weight:600;line-height:0}
   .plist a{grid-template-columns:1fr}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts>div{padding:18px 16px 22px 0}
-  .facts.now{grid-template-columns:1fr;padding:10px 0 26px}.facts.now>div{padding:13px 0}
+  .facts.now{padding:10px 0 20px}.facts.now>div{padding:13px 14px 13px 0}.facts.now dd{font-size:17.5px}.facts.now dd small{font-size:15px}
+  .rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+  .pub{padding:16px 0 18px}.pub-group{margin-top:38px}.ask{margin-top:64px!important}
   .cve-compare{grid-template-columns:1fr;gap:18px}
   .cap-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.cap-bar-track{grid-column:1/-1;order:3}
   .output-card,.demo-output,.brief .callout,.diagram-wrap{padding:24px 22px}
