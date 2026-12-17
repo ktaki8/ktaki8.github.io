@@ -96,6 +96,18 @@
     }
   }};};
 
+  // Programmable Authority: the sensor drifts away from the truth, and control passes to a backup
+  S.handoff=function(){return {still:8,draw:function(g,w,h,t){
+    var u=t%11,head=Math.min(1,u/7),al=1-ease((u-10)/1),x0=w*.07,x1=w*.91,sw=.56,cy=h*.47,am=h*.032,i,x,X;
+    function tru(q){return cy+am*(Math.sin(q*31)+.5*Math.sin(q*17+1));}
+    function say(q){var d=Math.max(0,q-.2);return tru(q)-h*.34*Math.pow(d/.8,1.25)+am*.5*Math.sin(q*83);}
+    g.globalAlpha=.09;g.fillStyle=T;g.fillRect(x0,cy-h*.1,x1-x0,h*.2);g.globalAlpha=.35;g.strokeStyle=T;g.lineWidth=1;g.setLineDash([3,6]);g.beginPath();g.moveTo(x0,cy-h*.1);g.lineTo(x1,cy-h*.1);g.moveTo(x0,cy+h*.1);g.lineTo(x1,cy+h*.1);g.stroke();g.setLineDash([]);
+    g.strokeStyle=A;g.lineWidth=1;g.globalAlpha=.3*al;g.beginPath();for(i=0;i<=90;i++){x=i/90;if(x>head)break;X=x0+(x1-x0)*x;g.moveTo(X,tru(x));g.lineTo(X,say(x));}g.stroke();
+    [[say,A],[tru,'#8fe6e1']].forEach(function(f){g.strokeStyle=f[1];g.lineWidth=2.2;g.lineJoin='round';g.globalAlpha=al;g.beginPath();for(i=0;i<=300;i++){x=i/300;if(x>head)break;X=x0+(x1-x0)*x;if(i)g.lineTo(X,f[0](x));else g.moveTo(X,f[0](x));}g.stroke();});
+    X=x0+(x1-x0)*head;glow(g,X,say(head),22,.55*al);dot(g,X,say(head),4,'#ffd9b0',al);dot(g,X,tru(head),4,'#eafffd',al);
+    var by=h*.79,s=x0+(x1-x0)*sw;g.globalAlpha=.18;g.fillStyle=L;g.fillRect(x0,by,x1-x0,4);g.globalAlpha=al;g.fillStyle=A;g.fillRect(x0,by,Math.min(X,s)-x0,4);if(X>s){g.fillStyle=T;g.fillRect(s,by,X-s,4);var r=Math.min(1,(head-sw)/.1);g.strokeStyle=L;g.lineWidth=1.4;g.globalAlpha=al*(1-r*.35);g.beginPath();g.moveTo(s,by-4);g.lineTo(s,h*.22);g.stroke();if(r<1){g.globalAlpha=al*(1-r);g.beginPath();g.arc(s,by+2,4+r*26,0,7);g.stroke();}}
+  }};};
+
   // Closing band: traffic around a planet, one object leaving its track
   S.orbit=function(){
     var r=rng(21),s=[],i;for(i=0;i<320;i++){var k=r();s.push([k<.5?1.14+.03*r():k<.85?1.22+.06*r():1.9+.2*r(),k<.4?53:k<.6?72:k<.85?97:55,Math.floor(r()*24)/24*TAU,r()*TAU,.1+.3*r()*r(),.35+.65*r()]);}
