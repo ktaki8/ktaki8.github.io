@@ -13,6 +13,20 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+/* A refresh starts at the top. Links to a section and the Back button still go where they should. */
+(function(){
+  var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!n||n.type!=='reload')return;
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  var moved=false,up=function(){if(!moved)scrollTo({top:0,behavior:'instant'});};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true;},{once:true,passive:true});});
+  document.addEventListener('DOMContentLoaded',up);
+  addEventListener('load',function(){up();setTimeout(up,60);});
+  addEventListener('pagehide',function(){history.scrollRestoration='auto';});
+})();
+</script>
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css?v=20261217g">
@@ -86,7 +100,7 @@
 </section>
 
 <section id="projects" aria-label="Projects">
-  <div class="wrap works-wrap" id="results">
+  <div class="wrap works-wrap">
     <div class="ask" id="reads"><h3>Can we trust what it reads?</h3><p>An AI agent acts on reports, feeds and signals it did not write. I plant false instructions in them and measure what survives.</p></div>
     <div class="works">
       <article class="w">
