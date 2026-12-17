@@ -137,7 +137,8 @@ main>.wrap:last-child{padding-bottom:112px}
 .w h4{font-size:18px;font-weight:600;line-height:1.3;color:var(--soft)}
 .w .stat{font:400 clamp(60px,6.2vw,92px)/1 var(--serif);letter-spacing:-.04em;color:var(--amber);margin:12px 0 14px;white-space:nowrap}
 .w .res{font-size:20px;line-height:1.45}
-.w .de{font-size:16.5px;line-height:1.55;color:var(--dim);margin-top:14px}
+.w .stat.words{font-size:clamp(38px,3.7vw,54px);line-height:1.06;letter-spacing:-.03em;white-space:normal;text-wrap:balance}
+.w .de{font-size:17.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 .w .acts{margin-top:20px}
 .w .link{color:var(--cream)}.w .link.quiet{color:var(--dim)}
 .acts{display:flex;gap:6px 26px;flex-wrap:wrap}
